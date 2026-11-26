@@ -227,6 +227,166 @@
         }, { rootMargin: '-120px 0px 0px 0px' }).observe(sentinel);
     })();
 
+    // ══ VOID Lab — the lettering under an inspection light ════════════════
+    // Hover only, on a fine pointer, and never with the house's reduce-motion
+    // switch on; touch and calm visitors see the original artwork. The layers
+    // and glints are styled in void-artists.css; this decides when they move.
+    //
+    // One ignition per entry: a catchlight gathers on the V's upper-left
+    // stroke, then a pass follows the strokes through VOID and into LAB. While
+    // the pointer stays, slower glints keep moving inside the letters at their
+    // own speeds and phases. Leaving cools every layer from the frame it is on;
+    // coming back before it has cooled warms the same layers again without
+    // restarting anything, so nothing snaps, flashes or runs twice. The whole
+    // framed plate is the target, so crossing a letter's open counter cannot
+    // count as leaving.
+    (function labLight() {
+        var plate = document.querySelector('.ar-lab-plate');
+        var ink = plate && plate.querySelector('.ar-lab-ink');
+        if (!ink || typeof ink.animate !== 'function' || !window.matchMedia) return;
+        var css = window.CSS && CSS.supports;
+        if (!css || !(CSS.supports('mask-image', 'none') || CSS.supports('-webkit-mask-image', 'none')) ||
+            !CSS.supports('mix-blend-mode', 'multiply')) return;
+        var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+        var IGNITE = 950, WARM_FRESH = 140, WARM_BACK = 300, COOL = 500;
+        var layers = {}, glints = {}, built = false;
+        var running = [], masters = [], lit = false, inside = false;
+
+        // The pass, as [offset, x, y, scale, rotate°, opacity] with x and y in
+        // fractions of the ink box. It holds on the V for the first ~180ms
+        // while it gathers, runs down the V's arm, broadens across the O,
+        // catches the I's edge, crosses the D, then turns through the L, the
+        // A's flask and the B. Not a straight bar: it curves, narrows and
+        // widens as it meets a stroke or a face.
+        var PASS = [
+            [0,    0.045, -0.20, 0.30, -24, 0],
+            [0.12, 0.050, -0.22, 0.40, -24, 1],
+            [0.19, 0.060, -0.18, 0.48, -20, 1],
+            [0.30, 0.130,  0.04, 0.62,  -8, 1],
+            [0.40, 0.250, -0.06, 0.96,   6, 1],
+            [0.50, 0.370,  0.10, 0.70,  14, 1],
+            [0.58, 0.460, -0.04, 0.92,   4, 1],
+            [0.66, 0.570,  0.06, 0.80,  -6, 1],
+            [0.78, 0.720, -0.08, 1.06,   8, 1],
+            [0.90, 0.880,  0.08, 0.90,  -4, 1],
+            [1,    1.060, -0.02, 0.60, -10, 0]
+        ];
+        // Held hover: broad, low glints at different speeds and phases, so one
+        // face settles while a neighbouring edge brightens and the mark never
+        // pulses as a whole. Points are [x, y, scale, rotate°].
+        var HOLD = [
+            { name: 'veil',   peak: 0.55, ms: 7400,  phase: -1800, points: [[0.10, -0.05, 1, 0], [0.34, 0.10, 1.1, 8], [0.50, -0.08, 0.95, -6]] },
+            { name: 'ivory',  peak: 0.9,  ms: 10600, phase: -4200, points: [[0.42, 0.08, 0.9, 10], [0.22, -0.12, 1, -4], [0.06, 0.06, 0.85, 6]] },
+            { name: 'drift',  peak: 0.55, ms: 6100,  phase: 0,     points: [[0.60, -0.06, 1, -4], [0.80, 0.10, 1.08, 6], [0.97, -0.04, 0.95, 0]] },
+            { name: 'spark',  peak: 0.7,  ms: 8900,  phase: -3300, points: [[0.96, 0.12, 0.9, -14], [0.74, -0.10, 1, -6], [0.62, 0.08, 0.85, -18]] },
+            { name: 'settle', peak: 0.6,  ms: 7700,  phase: -2100, points: [[0.92, 0.08, 1, 0], [0.70, -0.06, 1.1, 6], [0.58, 0.10, 0.9, -4]] }
+        ];
+
+        function tf(x, y, s, r) {
+            var w = ink.offsetWidth, h = ink.offsetHeight;
+            return 'translate(' + (x * w).toFixed(1) + 'px,' + (y * h).toFixed(1) + 'px) translate(-50%,-50%) rotate(' + r + 'deg) scale(' + s + ')';
+        }
+        function pass(dx, ds, peak) {
+            return PASS.map(function (p) {
+                return { offset: p[0], transform: tf(p[1] + dx, p[2], p[3] * ds, p[4]), opacity: p[5] * peak };
+            });
+        }
+        function hold(points) {
+            return points.map(function (p) {
+                return { transform: tf(p[0], p[1], p[2], p[3]), easing: 'cubic-bezier(0.45, 0, 0.55, 1)' };
+            });
+        }
+
+        function make(tag, cls, parent) {
+            var node = document.createElement(tag);
+            node.className = cls;
+            parent.appendChild(node);
+            return node;
+        }
+        function build() {
+            if (built) return;
+            built = true;
+            var light = make('span', 'ar-lab-light', ink);
+            light.setAttribute('aria-hidden', 'true');
+            layers.pearl = make('span', 'ar-lab-layer ar-lab-layer--pearl', light);
+            layers.bronze = make('span', 'ar-lab-layer ar-lab-layer--bronze', light);
+            layers.bullion = make('span', 'ar-lab-layer ar-lab-layer--bullion', light);
+            [['catch', 'pearl'], ['veil', 'pearl'], ['ivory', 'pearl'],
+             ['trail', 'bronze'], ['settle', 'bronze'],
+             ['body', 'bullion'], ['core', 'bullion'], ['drift', 'bullion'], ['spark', 'bullion']
+            ].forEach(function (g) {
+                glints[g[0]] = make('i', 'ar-lab-glint ar-lab-glint--' + g[0], layers[g[1]]);
+            });
+        }
+
+        // Every layer's opacity is taken from wherever it is right now, so a
+        // cool-down that is interrupted, or a warm-up that is, carries on from
+        // that exact frame.
+        function fade(to, ms, easing) {
+            var names = ['pearl', 'bronze', 'bullion'];
+            var from = names.map(function (n) { return parseFloat(getComputedStyle(layers[n]).opacity) || 0; });
+            masters.forEach(function (a) { a.cancel(); });
+            masters = names.map(function (n, i) {
+                return layers[n].animate([{ opacity: from[i] }, { opacity: to }], { duration: ms, easing: easing, fill: 'forwards' });
+            });
+            return masters[0];
+        }
+
+        function ignite() {
+            running.forEach(function (a) { a.cancel(); });
+            var once = { duration: IGNITE, easing: 'linear', fill: 'forwards' };   // the keyframes own the pacing
+            running = [
+                glints.catch.animate(pass(0, 1, 1), once),
+                glints.body.animate(pass(0, 1.1, 1), once),       // bullion through the body
+                glints.core.animate(pass(0.025, 0.9, 1), once),   // the champagne core, just ahead
+                glints.trail.animate(pass(-0.13, 1, 0.9), once)   // antique gold deepening behind
+            ];
+            HOLD.forEach(function (g) {
+                var node = glints[g.name];
+                running.push(node.animate(hold(g.points), { duration: g.ms, delay: g.phase, iterations: Infinity, direction: 'alternate' }));
+                running.push(node.animate([{ opacity: 0 }, { opacity: g.peak }], { duration: 900, delay: 600, easing: 'ease-out', fill: 'both' }));
+            });
+        }
+
+        function rest() {
+            running.forEach(function (a) { a.cancel(); });
+            running = [];
+            lit = false;
+        }
+
+        plate.addEventListener('pointerenter', function (event) {
+            if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+            if (!fine.matches || calm()) return;
+            build();
+            inside = true;
+            if (!lit) {
+                lit = true;
+                ignite();
+                fade(1, WARM_FRESH, 'ease-out');
+            } else {
+                fade(1, WARM_BACK, 'cubic-bezier(0.25, 0.1, 0.25, 1)');
+            }
+        });
+        plate.addEventListener('pointerleave', function () {
+            if (!inside) return;
+            inside = false;
+            var cool = fade(0, COOL, 'cubic-bezier(0.4, 0, 0.2, 1)');
+            cool.onfinish = function () { if (!inside && masters[0] === cool) rest(); };
+        });
+
+        // Build ahead of time, near the section, so the masks are loaded
+        // before the first hover rather than fetched by it.
+        if ('IntersectionObserver' in window) {
+            var near = new IntersectionObserver(function (entries) {
+                if (!entries[0].isIntersecting) return;
+                near.disconnect();
+                if (fine.matches && !calm()) build();
+            }, { rootMargin: '900px 0px' });
+            near.observe(plate);
+        }
+    })();
+
     // ══ Scroll reveals ════════════════════════════════════════════════════
     // Once, on first sight, and nothing that could still be moving while
     // someone is reading terms or filling in a field.
