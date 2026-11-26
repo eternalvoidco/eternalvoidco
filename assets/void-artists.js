@@ -387,6 +387,142 @@
         }
     })();
 
+    // ══ VOID Lab — the gallery frame ══════════════════════════════════════
+    // One antique-gold perimeter around the whole Lab, drawn as SVG on the
+    // frame's own pixels so the softened corners, the angled brackets inside
+    // them and the bottom diamond keep one size however tall the gallery
+    // grows. A single reflection — a narrow champagne core with a longer,
+    // softer antique-gold trail — runs clockwise round the same path from the
+    // top centre: along the top, down the right, through the diamond at the
+    // exact half-lap (which catches the light), up the left and home. Dash
+    // offsets move at constant arc length, so it rounds every corner at the
+    // same speed, and the dash pattern's period is the path's own length, so
+    // the loop point is invisible. The lap is timed to the approved reference:
+    // 9s for its frame, i.e. ~450px/s, kept as the gallery grows longer. With
+    // the house's reduce-motion switch on, the finished frame stands still.
+    (function labFrame() {
+        var frame = document.querySelector('.ar-lab-frame');
+        if (!frame || !document.createElementNS || typeof frame.animate !== 'function') return;
+        var NS = 'http://www.w3.org/2000/svg';
+        var SPEED = 450, MIN_LAP = 9000;
+        // The reflection is a stack of 1px dashes that all end at the same
+        // head: the longest and faintest are antique gold, the shortest are
+        // champagne, so it reads as a bright core grading into a soft trail.
+        // A wider glow would show square ends on a 1px line, so there is none.
+        var CORE = 30;
+        var TRAIL = [
+            [330, 'rgba(199, 169, 108, 0.07)'], [290, 'rgba(201, 170, 109, 0.08)'],
+            [250, 'rgba(205, 173, 111, 0.09)'], [212, 'rgba(210, 177, 114, 0.10)'],
+            [176, 'rgba(217, 183, 120, 0.11)'], [142, 'rgba(225, 191, 128, 0.13)'],
+            [112, 'rgba(233, 203, 145, 0.15)'], [84, 'rgba(241, 215, 164, 0.18)'],
+            [60, 'rgba(247, 226, 184, 0.22)'], [42, 'rgba(252, 236, 202, 0.28)']
+        ];
+        var svg, base, brackets, diamond, glint, core, trails = [];
+        var anims = [], len = 0, lap = 0, size = '', onScreen = true;
+
+        function el(name, attrs, parent) {
+            var node = document.createElementNS(NS, name);
+            for (var k in attrs) node.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(node);
+            return node;
+        }
+        function build() {
+            svg = el('svg', { 'class': 'ar-lab-outline', 'aria-hidden': 'true', focusable: 'false' });
+            var line = { fill: 'none', 'stroke-width': 1, 'stroke-linecap': 'butt' };
+            base = el('path', Object.assign({ stroke: 'rgba(199, 169, 108, 0.55)' }, line), svg);
+            brackets = el('path', Object.assign({ stroke: 'rgba(199, 169, 108, 0.45)', 'stroke-linejoin': 'miter' }, line), svg);
+            TRAIL.forEach(function (t) {
+                trails.push({ node: el('path', Object.assign({ stroke: t[1] }, line), svg), length: t[0] });
+            });
+            core = el('path', Object.assign({}, line, { stroke: 'rgb(255, 243, 218)', 'stroke-width': 1.2 }), svg);
+            diamond = el('polygon', { fill: 'rgba(199, 169, 108, 0.85)' }, svg);
+            glint = el('polygon', { fill: 'rgb(255, 241, 212)', opacity: 0 }, svg);
+            frame.insertBefore(svg, frame.firstChild);
+            frame.classList.add('is-drawn');
+        }
+
+        function draw() {
+            var w = frame.offsetWidth, h = frame.offsetHeight;
+            if (!w || !h || w + 'x' + h === size) return;
+            size = w + 'x' + h;
+            var small = w < 600, i = 0.5, r = small ? 14 : 20;
+            var k = (small ? 6 : 8) + i, leg = small ? 7 : 10, d = small ? 12 : 16, dm = small ? 5 : 6;
+            svg.setAttribute('width', w);
+            svg.setAttribute('height', h + dm + 2);
+            svg.setAttribute('viewBox', '0 0 ' + w + ' ' + (h + dm + 2));
+            var path = 'M' + w / 2 + ' ' + i +
+                'H' + (w - i - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (w - i) + ' ' + (i + r) +
+                'V' + (h - i - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (w - i - r) + ' ' + (h - i) +
+                'H' + (i + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + i + ' ' + (h - i - r) +
+                'V' + (i + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (i + r) + ' ' + i + 'Z';
+            [base, core].concat(trails.map(function (t) { return t.node; })).forEach(function (p) { p.setAttribute('d', path); });
+            // An angled bracket just inside each corner: a short leg, a 45°
+            // line across the corner, a short leg.
+            function bracket(sx, sy, x0, y0) {
+                return 'M' + x0 + ' ' + (y0 + sy * (d + leg)) + 'V' + (y0 + sy * d) +
+                    'L' + (x0 + sx * d) + ' ' + y0 + 'H' + (x0 + sx * (d + leg));
+            }
+            brackets.setAttribute('d', bracket(1, 1, k, k) + bracket(-1, 1, w - k, k) +
+                bracket(1, -1, k, h - k) + bracket(-1, -1, w - k, h - k));
+            var cx = w / 2, cy = h - i;
+            var points = cx + ',' + (cy - dm) + ' ' + (cx + dm) + ',' + cy + ' ' + cx + ',' + (cy + dm) + ' ' + (cx - dm) + ',' + cy;
+            diamond.setAttribute('points', points);
+            glint.setAttribute('points', points);
+            len = base.getTotalLength();
+            run();
+        }
+
+        function run() {
+            var phase = 0;
+            if (anims.length && lap) phase = ((anims[0].currentTime || 0) % lap) / lap;
+            anims.forEach(function (a) { a.cancel(); });
+            anims = [];
+            if (calm() || !len) return;
+            lap = Math.max(MIN_LAP, len / SPEED * 1000);
+            var opts = { duration: lap, iterations: Infinity, easing: 'linear' };
+            // Each dash ends at the same head, so the trail fades behind it.
+            function travel(node, length) {
+                node.setAttribute('stroke-dasharray', length + ' ' + (len - length));
+                anims.push(node.animate([{ strokeDashoffset: length }, { strokeDashoffset: length - len }], opts));
+            }
+            trails.forEach(function (t) { travel(t.node, t.length); });
+            travel(core, CORE);
+            // The diamond sits at exactly half the lap.
+            var before = 40 / len, peak = 6 / len, after = 170 / len;
+            anims.push(glint.animate([
+                { offset: 0, opacity: 0 },
+                { offset: 0.5 - before, opacity: 0 },
+                { offset: 0.5 + peak, opacity: 0.95 },
+                { offset: 0.5 + after, opacity: 0 },
+                { offset: 1, opacity: 0 }
+            ], opts));
+            var now = document.timeline ? document.timeline.currentTime : null;
+            anims.forEach(function (a) {
+                if (now != null) a.startTime = now - phase * lap;
+                if (!onScreen) a.pause();
+            });
+        }
+
+        build();
+        draw();
+        if ('ResizeObserver' in window) {
+            var pending = 0;
+            new ResizeObserver(function () {
+                if (pending) return;
+                pending = requestAnimationFrame(function () { pending = 0; draw(); });
+            }).observe(frame);
+        } else {
+            window.addEventListener('resize', draw);
+        }
+        // Nothing to animate while the gallery is off screen.
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                onScreen = entries[0].isIntersecting;
+                anims.forEach(function (a) { if (onScreen) a.play(); else a.pause(); });
+            }, { rootMargin: '200px 0px' }).observe(frame);
+        }
+    })();
+
     // ══ Scroll reveals ════════════════════════════════════════════════════
     // Once, on first sight, and nothing that could still be moving while
     // someone is reading terms or filling in a field.

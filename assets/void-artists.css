@@ -1269,9 +1269,9 @@ html:not([data-intake="open"]) .ar-guide-note { max-width: 68ch; }
 /* ── VOID Lab ─────────────────────────────────────────────────────────────
    The house's private sample room, on the same matte atelier black as the
    rest of the page — one continuous ground from Chapter III, through the Lab
-   and into the artist programme. Two marks bound it: a quiet gold frame
-   around the supplied wordmark and a short gold hairline under the final
-   study. The light on this part of the page comes from the garment
+   and into the artist programme. One antique-gold frame encloses it, from
+   above the wordmark to beneath the final caption, with a single reflection
+   travelling round it. The light on this part of the page comes from the garment
    photography and, under the pointer, from the lettering itself.
 
    (An ambient graphite field once sat behind the gallery on ::before. Its
@@ -1289,37 +1289,63 @@ html:not([data-intake="open"]) .ar-guide-note { max-width: 68ch; }
     /* The logo is measured by its ink, not its file: --lab-w is the visible
        width of the artwork. */
     --lab-w: 232px;
-    --lab-px: 28px;
+    --lab-px: 28px;              /* the heading's invisible hover margin */
     --lab-py: 17px;
-    --lab-lead-in: 86px;         /* last L'Insigne line → frame */
-    --lab-to-lead: 21px;         /* frame → introduction */
+    --lab-lead-in: 56px;         /* last L'Insigne line → gallery frame */
+    --lab-clear-top: 46px;       /* frame → top of the wordmark's ink */
+    --lab-clear: 40px;           /* frame ↔ nearest content, sides and bottom */
+    --lab-edge: 24px;            /* the frame's least distance from the viewport */
+    --lab-to-lead: 26px;         /* wordmark ink → introduction */
     --lab-to-study: 48px;        /* introduction → first study */
-    --lab-to-close: 43px;        /* final caption → hairline */
-    --lab-close-w: 84px;
 
     padding-top: var(--lab-lead-in);
 }
 
-.ar-lab-head,
-.ar-lab-gallery {
-    width: min(var(--lab-max), calc(100% - 2 * var(--ar-pad)));
+/* ── The gallery frame ──
+   One antique-gold perimeter around the whole Lab: above the wordmark, beside
+   all three studies, closed under the last caption, with the L'Insigne
+   colourways above it and the artist CTA below it both outside. It is drawn
+   by void-artists.js (labFrame) as an SVG on the frame's own pixels, so the
+   rounded corners, the corner brackets and the bottom diamond keep one size
+   however tall the gallery grows in any language; the moving reflection runs
+   on the same path. Without scripting the border below is the frame.
+
+   It sits in the page gutter where there is room, so the editorial keeps its
+   full width: on a wide screen the frame stands --lab-clear outside the
+   1180px gallery, and on a narrower one it moves out to --lab-edge from the
+   viewport edge before the content is asked to give up any width. */
+.ar-lab-frame {
+    position: relative;
+    width: min(calc(var(--lab-max) + 2 * var(--lab-clear) + 2px),
+               calc(100% - 2 * max(var(--lab-edge), var(--ar-pad) - var(--lab-clear))));
     margin-inline: auto;
+    padding: calc(var(--lab-clear-top) - var(--lab-py)) var(--lab-clear) 0;
+    border: 1px solid rgba(199, 169, 108, 0.55);
+    border-radius: 20px;
+}
+.ar-lab-frame.is-drawn { border-color: transparent; }
+.ar-lab-outline {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    overflow: visible;
+    pointer-events: none;
 }
 
 /* ── The entrance ── */
 .ar-lab-head { text-align: center; }
 
-/* A static section heading: an open, square-cornered frame, quieter than the
-   gold of "LAB" — no fill, so the light passes through it — and no glow,
-   shadow, hover or pointer. */
+/* The wordmark stands directly on the page: no box, rule, fill or shadow.
+   The padding is invisible — it only keeps the hover target the size of the
+   mark plus a margin, so the pointer never falls through an open counter. */
 .ar-lab-plate {
     display: flex;
     width: fit-content;
     margin: 0 auto;
     padding: var(--lab-py) var(--lab-px);
-    border: 1px solid rgba(199, 169, 108, 0.3);
-    border-color: color-mix(in srgb, var(--ar-gold) 30%, transparent);
+    border: 0;
     background: none;
+    box-shadow: none;
     line-height: 0;
 }
 /* The artwork is cropped to its ink. In the 2172×724 file the visible marks
@@ -1445,7 +1471,7 @@ html.reduce-motion .ar-lab-light { display: none; }
 
 .ar-lab-lead {
     max-width: 38ch;
-    margin: var(--lab-to-lead) auto 0;
+    margin: calc(var(--lab-to-lead) - var(--lab-py)) auto 0;
     font-size: clamp(1rem, 0.4vw + 0.94rem, 1.12rem);
     line-height: 1.7;
     color: var(--ar-ivory-dim);
@@ -1453,12 +1479,12 @@ html.reduce-motion .ar-lab-light { display: none; }
 }
 
 /* ── The gallery ──
-   One column of three studies with one interval between them. The pause
-   after the last one is the gallery's own bottom padding. */
+   One column of three studies with one interval between them. Its bottom
+   padding is the clearance between the last caption and the frame. */
 .ar-lab-gallery {
     display: grid;
     row-gap: clamp(4.5rem, 12vh, 8.5rem);
-    padding: var(--lab-to-study) 0 var(--lab-to-close);
+    padding: var(--lab-to-study) 0 calc(var(--lab-clear) - 4px);
 }
 
 /* Every study names itself a concept before its title. */
@@ -1572,29 +1598,17 @@ html.reduce-motion .ar-lab-light { display: none; }
     .ar-study--solo .ar-study-copy { padding-bottom: calc(24% + 2.2rem); }
 }
 
-/* ── The exit ──
-   One short hairline, centred under the last study: muted gold at its middle,
-   gone at both ends. The light has finished receding by here, so the black
-   runs on unbroken into the artist programme. */
-.ar-lab-exit {
-    width: var(--lab-close-w);
-    height: 1px;
-    margin: 0 auto;
-    background: linear-gradient(90deg,
-        rgba(199, 169, 108, 0),
-        rgba(199, 169, 108, 0.72) 50%,
-        rgba(199, 169, 108, 0));
-}
-
 @media (max-width: 860px) {
     .ar-lab {
         --lab-w: 196px;
         --lab-px: 24px;
         --lab-py: 15px;
-        --lab-lead-in: 72px;
-        --lab-to-lead: 19px;
+        --lab-lead-in: 48px;
+        --lab-clear-top: 36px;
+        --lab-clear: 26px;
+        --lab-edge: 16px;
+        --lab-to-lead: 22px;
         --lab-to-study: 42px;
-        --lab-close-w: 72px;
     }
 }
 @media (max-width: 599px) {
@@ -1602,17 +1616,19 @@ html.reduce-motion .ar-lab-light { display: none; }
         --lab-w: 164px;
         --lab-px: 20px;
         --lab-py: 12px;
-        --lab-lead-in: 54px;
-        --lab-to-lead: 16px;
+        --lab-lead-in: 40px;
+        --lab-clear-top: 20px;
+        --lab-clear: 18px;
+        --lab-edge: 10px;
+        --lab-to-lead: 18px;
         --lab-to-study: 34px;
-        --lab-to-close: 40px;
-        --lab-close-w: 64px;
     }
+    .ar-lab-frame { border-radius: 14px; }
 }
 
 /* Back on the atelier black and part of the programme: close under the
-   hairline, and close above the divider that opens "What happens next",
-   rather than floating in a band of its own. */
+   gallery frame, and close above the divider that opens "What happens
+   next", rather than floating in a band of its own. */
 .ar-atelier-cta {
     --cta-above: 52px;
     --cta-below: 56px;
