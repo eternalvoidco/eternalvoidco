@@ -1267,45 +1267,141 @@ html:not([data-intake="open"]) .ar-guide-note { max-width: 68ch; }
 }
 
 /* ── VOID Lab ─────────────────────────────────────────────────────────────
-   Concepts, not releases, and the page has to say so rather than imply it.
-   The heading is the supplied artwork itself: the file, on the black ground,
-   in its own colours and proportions. Its visible edge is aligned with the
-   concept titles and photographs below, not its file edge — the artwork
-   sits inside transparent margins, and those are taken back with negative
-   margins measured from its alpha: in a 2172×724 file the ink begins 85px
-   from the left, 170px from the top, and ends 157px above the bottom. Each
-   is written as a fraction of the rendered width, so the alignment holds at
-   every size the clamp can produce.
+   The house's private sample room, entered after Chapter III and left before
+   the artist programme resumes. Three things mark it and none of them moves
+   except the plate, once: a full-width change of ground, the supplied
+   wordmark set in a square-cornered plate on that ground's upper edge, and a
+   quieter gold line along its lower edge. Everything else in the room is the
+   photography.
 
-   Sized well under the hero: its letters stand at about half the height of
-   the hero title's capitals on desktop, and a little above a chapter name. */
+   The ground is the house graphite (--void-graphite on the main site), matte,
+   with one broad, static pool of warmer light behind the garments that falls
+   off toward ink at the sides. The top and bottom edges are left crisp —
+   they are the boundary, and the gold lines sit exactly on them.
+
+   Gold stays in three places: the artwork, the plate, and the two boundary
+   lines with their registration ticks. */
 .ar-lab {
-    max-width: var(--ar-max);
-    margin: 0 auto;
-    padding: clamp(3.2rem, 9vh, 6.5rem) var(--ar-pad) clamp(1rem, 3vh, 2rem);
-    border-top: 1px solid var(--ar-rule);
+    --lab-ground: #141416;
+    --lab-edge: rgba(7, 6, 5, 0.86);            /* --void-ink */
+    --lab-falloff: 24%;
+    --lab-line: rgba(199, 169, 108, 0.74);
+    --lab-line-quiet: var(--ar-gold-deep);
+    --lab-max: 1180px;
+    /* The plate. The logo is measured by its ink, not its file: --lab-w is the
+       visible width of the artwork. The plate's height is odd so that the
+       1px rule at its midpoint lands on a whole pixel, on the room's edge. */
+    --lab-w: 232px;
+    --lab-px: 34px;
+    --lab-plate-h: 93px;
+    --lab-tick: 11px;
+
+    display: flow-root;
+    margin-top: clamp(3.5rem, 9vh, 6rem);
+    background:
+        radial-gradient(ellipse 60% 44% at 50% 50%,
+            rgba(222, 192, 134, 0.075) 0%,
+            rgba(222, 192, 134, 0.035) 48%,
+            rgba(222, 192, 134, 0) 100%),
+        linear-gradient(90deg,
+            var(--lab-edge) 0%,
+            rgba(7, 6, 5, 0) var(--lab-falloff),
+            rgba(7, 6, 5, 0) calc(100% - var(--lab-falloff)),
+            var(--lab-edge) 100%),
+        var(--lab-ground);
 }
+
+/* One container for everything in the room, so the entrance rules, the
+   gallery and the exit line share the same two margins. */
+.ar-lab-head,
+.ar-lab-gallery,
+.ar-lab-exit {
+    width: min(var(--lab-max), calc(100% - 2 * var(--ar-pad)));
+    margin-inline: auto;
+}
+
+/* ── The entrance ──
+   The plate is pulled up by half its height, so its midpoint — and the rules
+   that leave it — sit on the first pixel row of the graphite. */
 .ar-lab-head {
-    max-width: 44rem;
-    margin: 0 0 clamp(1.4rem, 3.4vh, 2.4rem);
+    margin-top: calc((var(--lab-plate-h) - 1px) / -2);
+    text-align: center;
 }
-.ar-lab-title {
+.ar-lab-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+}
+.ar-lab-rule {
+    position: relative;
+    height: 1px;
+    background: var(--lab-line);
+}
+/* Registration ticks at the outer ends, like the alignment marks on a
+   cutting table. */
+.ar-lab-rule::before,
+.ar-lab-exit::before,
+.ar-lab-exit::after {
+    content: '';
+    position: absolute;
+    top: calc((1px - var(--lab-tick)) / 2);
+    width: 1px;
+    height: var(--lab-tick);
+    background: var(--lab-line);
+}
+.ar-lab-rule:first-child::before { left: 0; }
+.ar-lab-rule:last-child::before { right: 0; }
+
+/* A static section heading: no hover, no pointer. Its upper half is filled
+   with the room's own ground, so the plate reads as set into the edge and
+   the area behind the lettering is one quiet tone. */
+.ar-lab-plate {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--lab-plate-h);
     margin: 0;
+    padding: 0 var(--lab-px);
+    border: 1px solid var(--lab-line);
+    background: linear-gradient(to bottom, var(--lab-ground) 50%, rgba(20, 20, 22, 0) 50%);
     line-height: 0;
 }
-.ar-lab-logo {
-    --lab-w: clamp(176px, 25vw, 370px);
+/* The artwork is cropped to its ink. In the 2172×724 file the visible marks
+   run from x 84 to 2107 and y 170 to 567 — 2024×398 — with 84px of empty
+   margin on the left and 64 on the right, 170 above and 156 below. Centring
+   the file would set the lettering off-axis; centring this box does not. */
+.ar-lab-ink {
+    position: relative;
     display: block;
     width: var(--lab-w);
+    height: calc(var(--lab-w) * 0.19664);      /* 398 / 2024 */
+    overflow: hidden;
+}
+.ar-lab-logo {
+    position: absolute;
+    left: calc(var(--lab-w) * -0.041502);      /* 84 / 2024 */
+    top: calc(var(--lab-w) * -0.083992);       /* 170 / 2024 */
+    width: calc(var(--lab-w) * 1.073123);      /* 2172 / 2024 */
     max-width: none;
     height: auto;
-    margin: calc(var(--lab-w) * -0.0783) 0 calc(var(--lab-w) * -0.0723) calc(var(--lab-w) * -0.0391);
 }
 .ar-lab-lead {
-    margin: clamp(1rem, 2.4vh, 1.4rem) 0 0;
-    max-width: 44ch;
+    max-width: 38ch;
+    margin: clamp(1.1rem, 2.6vh, 1.6rem) auto 0;
     font-size: clamp(1rem, 0.4vw + 0.94rem, 1.12rem);
+    line-height: 1.7;
     color: var(--ar-ivory-dim);
+    text-wrap: balance;
+}
+
+/* ── The gallery ──
+   One column of three studies with one interval between them. The pause
+   after the last one is the gallery's own bottom padding. */
+.ar-lab-gallery {
+    display: grid;
+    row-gap: clamp(4.5rem, 12vh, 8.5rem);
+    padding: clamp(2.8rem, 7.5vh, 4.8rem) 0 clamp(4.5rem, 12vh, 8rem);
 }
 
 /* Every study names itself a concept before its title. */
@@ -1319,61 +1415,138 @@ html:not([data-intake="open"]) .ar-guide-note { max-width: 68ch; }
     letter-spacing: 0.28em;
     text-transform: uppercase;
 }
-
-.ar-study {
-    padding: clamp(2.4rem, 6.5vh, 4.6rem) 0;
-    border-top: 1px solid var(--ar-rule);
-}
-.ar-study-head {
-    max-width: 40rem;
-    margin: 0 0 clamp(1.5rem, 3.5vh, 2.4rem);
-}
 .ar-study-name {
-    margin: 0 0 0.75rem;
+    margin: 0;
     font-family: 'Bodoni Moda', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(1.25rem, 2.2vw, 1.62rem);
+    font-size: clamp(1.3rem, 2.2vw, 1.66rem);
     line-height: 1.2;
     color: var(--ar-ivory);
 }
 .ar-study-copy {
     margin: 0;
+    max-width: 40ch;
     color: var(--ar-ivory-dim);
 }
-.ar-study-plates {
+
+/* Phone: each concept is its own short column — title, photograph or pair,
+   then the sentence — before the next begins. The detail is given the full
+   width, so the stitching is still worth looking at. */
+.ar-study {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1rem, 2.6vw, 2.1rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.1rem, 2.8vh, 1.5rem);
     align-items: start;
 }
 
-/* Engraved Current reverses on desktop so the sequence does not become a
-   rhythm: the sleeve is met first and the garment it belongs to follows.
-   The markup order is the mobile order, where the full front must lead. */
-.ar-study--flip .ar-study-plates > :first-child { order: 2; }
-.ar-study--flip .ar-study-plates > :last-child { order: 1; }
+/* The photographs carry their own studio backdrops — warm grey behind
+   Gilded Gothic, near-black behind Engraved Current — so the frame line is
+   a little firmer here than in the chapters, where the ground is black and
+   the black tee's backdrop would otherwise meet the graphite edge to edge. */
+.ar-lab .ar-shot img { border-color: rgba(243, 240, 234, 0.13); }
+.ar-lab .ar-shot figcaption { margin-top: 0.75rem; }
 
-/* Indigo Porcelain is a single frame, and a single 4:5 frame run the width
-   of the column would dwarf the paired studies on either side of it. It
-   takes half the row instead, with its sentence beside it. */
-.ar-study--solo .ar-study-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(1.6rem, 5vw, 4.2rem);
-    align-items: center;
-}
-.ar-study--solo .ar-study-head {
-    margin-bottom: 0;
-}
-.ar-study--solo .ar-study-plates {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 30rem;
+/* Tablet: the pairs sit side by side, weighted to the full garment; Indigo
+   Porcelain's sentence moves beside the sleeve, down by the cuff. */
+@media (min-width: 600px) {
+    .ar-study { column-gap: clamp(1.1rem, 3vw, 2rem); }
+    .ar-study-head { grid-area: head; }
+    .ar-study-major { grid-area: major; }
+    .ar-study-minor { grid-area: minor; align-self: end; }
+    .ar-study-copy { grid-area: copy; }
+    .ar-study--lead {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        grid-template-areas: "head head" "major minor" "copy copy";
+    }
+    .ar-study--close {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        grid-template-areas: "head head" "minor major" "copy copy";
+    }
+    .ar-study--solo {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        grid-template-areas: "head head" "major copy";
+    }
+    /* Percentage padding resolves against the column's width; the frame is
+       4:5 at 1.25× that width, so 25% plus the caption lifts the sentence's
+       last line to the cuff. */
+    .ar-study--solo .ar-study-copy {
+        align-self: end;
+        padding-bottom: calc(25% + 2.2rem);
+    }
 }
 
+/* Desktop. Gilded Gothic opens with the full tee dominant and its words and
+   gold detail in the column beside it, so the sentence about the linework
+   sits directly over the close-up of it. Indigo Porcelain gives its single
+   sleeve the room and sets a compact block of text level with the signature
+   and the cuff. Engraved Current answers the opening from the other side.
+   Not below 1180px: narrower, the side column's words and detail together
+   outgrow the full tee beside them, and the pair would no longer end level. */
+@media (min-width: 1180px) {
+    .ar-study {
+        column-gap: clamp(2rem, 3.8vw, 3.6rem);
+        row-gap: 0;
+    }
+    .ar-study-major { align-self: start; }
+    .ar-study-head,
+    .ar-study-copy { width: min(100%, 23rem); }
+    .ar-study-copy { margin-top: 1rem; }
+
+    .ar-study--lead {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas: "major head" "major copy" "major minor";
+    }
+    .ar-study--close {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas: "head major" "copy major" "minor major";
+    }
+    .ar-study--lead .ar-study-minor,
+    .ar-study--close .ar-study-minor { margin-top: 1.25rem; }
+
+    .ar-study--solo {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-rows: 1fr auto auto;
+        grid-template-areas: "major ." "major head" "major copy";
+    }
+    /* 1.2 × 1.25 = 1.5 column-widths of frame: 24% of the column is the
+       sixth of the frame below the cuff's stitching, plus the caption. */
+    .ar-study--solo .ar-study-copy { padding-bottom: calc(24% + 2.2rem); }
+}
+
+/* ── The exit ──
+   A single line on the room's last pixel row, aligned to the entrance and
+   quieter than it. The graphite ends here. */
+.ar-lab-exit {
+    position: relative;
+    height: 1px;
+    background: var(--lab-line-quiet);
+}
+.ar-lab-exit::before,
+.ar-lab-exit::after { background: var(--lab-line-quiet); }
+.ar-lab-exit::before { left: 0; }
+.ar-lab-exit::after { right: 0; }
+
+@media (max-width: 860px) {
+    .ar-lab { --lab-w: 196px; --lab-px: 28px; --lab-plate-h: 81px; }
+}
+@media (max-width: 599px) {
+    .ar-lab {
+        --lab-w: 164px;
+        --lab-px: 24px;
+        --lab-plate-h: 67px;
+        --lab-tick: 9px;
+        --lab-falloff: 9%;
+    }
+}
+
+/* Back on the atelier ground, and set nearer to what follows than to the
+   Lab's closing line, so the button reads as the programme's. */
 .ar-atelier-cta {
     max-width: var(--ar-max);
     margin: 0 auto;
-    padding: clamp(2.4rem, 7vh, 4.5rem) var(--ar-pad) clamp(4rem, 11vh, 7.5rem);
+    padding: clamp(4.6rem, 13vh, 8rem) var(--ar-pad) clamp(3.4rem, 9vh, 6rem);
     display: flex;
     justify-content: center;
 }
@@ -1397,7 +1570,7 @@ html.ar-js .ar-reveal {
    are held to roughly half the page's default so nothing is still arriving
    under the eye. */
 html.ar-js .ar-chapter.ar-reveal,
-html.ar-js .ar-lab.ar-reveal,
+html.ar-js .ar-lab-head.ar-reveal,
 html.ar-js .ar-atelier.ar-reveal {
     transition-duration: 0.44s, 0.54s;
 }
@@ -1446,26 +1619,16 @@ html.ar-js .ar-submit.is-in * { transition-duration: 0s; }
     .ar-intro-head,
     .ar-atelier-head { gap: 0.9rem; }
 
-    /* The editorial goes to one column. Every chapter keeps the order it is
+    /* The chapters go to one column. Every chapter keeps the order it is
        written in, which is the order that reads: the words, the subject,
-       then what answers it — including Engraved Current, where the markup
-       leads with the full front and the desktop reversal is simply dropped. */
+       then what answers it. VOID Lab sets its own breakpoints, by width. */
     .ar-aside,
-    .ar-trio,
-    .ar-study-plates,
-    .ar-study--solo .ar-study-body { grid-template-columns: minmax(0, 1fr); }
+    .ar-trio { grid-template-columns: minmax(0, 1fr); }
     .ar-spread {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
         grid-template-areas: "head" "major" "minor";
     }
-    .ar-study--flip .ar-study-plates > :first-child,
-    .ar-study--flip .ar-study-plates > :last-child { order: 0; }
-    .ar-study--solo .ar-study-plates { max-width: none; }
-    .ar-study--solo .ar-study-head { margin-bottom: clamp(1.5rem, 3.5vh, 2.4rem); }
-    /* A 4:5 frame is tall on a phone; two of them in a row would be most of
-       a screen each. Held in so a study is still one glance. */
-    .ar-study-plates .ar-shot img { max-height: 76vh; width: auto; margin-inline: auto; }
     .ar-atelier-cta .ar-btn { width: 100%; }
 }
 

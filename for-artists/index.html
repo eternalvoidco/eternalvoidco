@@ -99,7 +99,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
     <!-- /assets is served immutable for a year: bump ?v= with every change. -->
     <link rel="stylesheet" href="/assets/void-passage.css?v=20261120-atelier">
-    <link rel="stylesheet" href="/assets/void-artists.css?v=20261121-optin">
+    <link rel="stylesheet" href="/assets/void-artists.css?v=20261126-lab">
     <!-- The house scrollbar, as the homepage draws it. -->
     <link rel="stylesheet" href="/assets/void-scrollbar.css?v=20261120-scrollbar">
 </head>
@@ -351,105 +351,106 @@
         </section>
 
         <!-- ── VOID Lab ────────────────────────────────────────────────────
-             Concepts. The supplied artwork is the heading — the file itself,
-             transparent, in its own colours and proportions, with "VOID Lab"
-             as its alt so the heading is named once and in every language.
-             The section takes no label of its own: a region named after the
-             heading inside it would be announced twice. -->
-        <section class="ar-lab ar-reveal" id="void-lab">
-            <header class="ar-lab-head">
-                <h3 class="ar-lab-title"><img class="ar-lab-logo" src="/assets/EV%20for%20Artists/VOID%20Lab/VOID%20LAB%20logo%20with%20flask-inspired%20A.png" alt="VOID Lab" width="2172" height="724" loading="lazy" decoding="async"></h3>
+             The house's sample room: a full-width graphite ground that begins
+             after Chapter III and ends before the artist programme resumes.
+             The supplied artwork is the heading — the file itself, in its own
+             white and gold, cropped to its ink so it sits on the page's true
+             centre — set in a square-cornered plate on the room's upper edge.
+             Its alt is "VOID Lab", so the heading is named once and in every
+             language; the section takes no label of its own, as a region named
+             after the heading inside it would be announced twice. The rules,
+             registration ticks and the closing line are decoration only.
+
+             Each study is written in the order a phone reads it — the title,
+             the photographs, then the sentence — and the desktop compositions
+             are grid placements, so the source order never changes. -->
+        <section class="ar-lab" id="void-lab">
+            <header class="ar-lab-head ar-reveal">
+                <div class="ar-lab-entry">
+                    <span class="ar-lab-rule" aria-hidden="true"></span>
+                    <h3 class="ar-lab-plate"><span class="ar-lab-ink"><img class="ar-lab-logo" src="/assets/EV%20for%20Artists/VOID%20Lab/VOID%20LAB%20logo%20with%20flask-inspired%20A.png" alt="VOID Lab" width="2172" height="724" loading="lazy" decoding="async"></span></h3>
+                    <span class="ar-lab-rule" aria-hidden="true"></span>
+                </div>
                 <p class="ar-lab-lead" data-i18n="labLead">Three garment concepts in development, explored through print, placement, and detail.</p>
             </header>
 
-            <article class="ar-study" aria-labelledby="arStudyGothic">
-                <div class="ar-study-body">
+            <div class="ar-lab-gallery">
+                <article class="ar-study ar-study--lead" aria-labelledby="arStudyGothic">
                     <header class="ar-study-head">
                         <p class="ar-study-tag" data-i18n="conceptTag">Concept</p>
                         <h4 class="ar-study-name" id="arStudyGothic">Gilded Gothic</h4>
-                        <p class="ar-study-copy" data-i18n="studyGothicCopy">Antique-gold linework crosses the shoulder and returns at the hem. At the neckline, a black woven VOID label is finished with fine gold stitching.</p>
                     </header>
-                    <div class="ar-study-plates">
-                        <figure class="ar-shot">
-                            <img src="/assets/artists/study-gothic-front-860.webp"
-                                 srcset="/assets/artists/study-gothic-front-600.webp 600w,
-                                         /assets/artists/study-gothic-front-860.webp 860w,
-                                         /assets/artists/study-gothic-front-1122.webp 1122w"
-                                 sizes="(max-width: 860px) calc(100vw - 2.8rem), (max-width: 1460px) 45vw, 640px"
-                                 alt="" data-i18n-alt="studyGothicFrontAlt" loading="lazy" decoding="async"
-                                 width="1122" height="1402">
-                            <figcaption data-i18n="studyGothicFrontCap">Full tee. Gilded Gothic concept.</figcaption>
-                        </figure>
-                        <figure class="ar-shot">
-                            <img src="/assets/artists/study-gothic-sleeve-860.webp"
-                                 srcset="/assets/artists/study-gothic-sleeve-600.webp 600w,
-                                         /assets/artists/study-gothic-sleeve-860.webp 860w,
-                                         /assets/artists/study-gothic-sleeve-1122.webp 1122w"
-                                 sizes="(max-width: 860px) calc(100vw - 2.8rem), (max-width: 1460px) 45vw, 640px"
-                                 alt="" data-i18n-alt="studyGothicSleeveAlt" loading="lazy" decoding="async"
-                                 width="1122" height="1402">
-                            <figcaption data-i18n="studyGothicSleeveCap">Gold shoulder and sleeve detail, with the woven label.</figcaption>
-                        </figure>
-                    </div>
-                </div>
-            </article>
+                    <figure class="ar-shot ar-study-major">
+                        <img src="/assets/artists/study-gothic-front-860.webp"
+                             srcset="/assets/artists/study-gothic-front-600.webp 600w,
+                                     /assets/artists/study-gothic-front-860.webp 860w,
+                                     /assets/artists/study-gothic-front-1122.webp 1122w"
+                             sizes="(max-width: 599px) calc(100vw - 2.8rem), (max-width: 1320px) 52vw, 680px"
+                             alt="" data-i18n-alt="studyGothicFrontAlt" loading="lazy" decoding="async"
+                             width="1122" height="1402">
+                        <figcaption data-i18n="studyGothicFrontCap">Full tee. Gilded Gothic concept.</figcaption>
+                    </figure>
+                    <figure class="ar-shot ar-study-minor">
+                        <img src="/assets/artists/study-gothic-sleeve-860.webp"
+                             srcset="/assets/artists/study-gothic-sleeve-600.webp 600w,
+                                     /assets/artists/study-gothic-sleeve-860.webp 860w,
+                                     /assets/artists/study-gothic-sleeve-1122.webp 1122w"
+                             sizes="(max-width: 599px) calc(100vw - 2.8rem), (max-width: 1320px) 37vw, 470px"
+                             alt="" data-i18n-alt="studyGothicSleeveAlt" loading="lazy" decoding="async"
+                             width="1122" height="1402">
+                        <figcaption data-i18n="studyGothicSleeveCap">Gold shoulder and sleeve detail, with the woven label.</figcaption>
+                    </figure>
+                    <p class="ar-study-copy" data-i18n="studyGothicCopy">Antique-gold linework crosses the shoulder and returns at the hem. At the neckline, a black woven VOID label is finished with fine gold stitching.</p>
+                </article>
 
-            <article class="ar-study ar-study--solo" aria-labelledby="arStudyIndigo">
-                <div class="ar-study-body">
+                <article class="ar-study ar-study--solo" aria-labelledby="arStudyIndigo">
                     <header class="ar-study-head">
                         <p class="ar-study-tag" data-i18n="conceptTag">Concept</p>
                         <h4 class="ar-study-name" id="arStudyIndigo">Indigo Porcelain</h4>
-                        <p class="ar-study-copy" data-i18n="studyIndigoCopy">Indigo linework turns from the shoulder onto the sleeve. A handwritten VOID signature sits just above the double-stitched cuff.</p>
                     </header>
-                    <div class="ar-study-plates">
-                        <figure class="ar-shot">
-                            <img src="/assets/artists/study-indigo-sleeve-860.webp"
-                                 srcset="/assets/artists/study-indigo-sleeve-600.webp 600w,
-                                         /assets/artists/study-indigo-sleeve-860.webp 860w,
-                                         /assets/artists/study-indigo-sleeve-1122.webp 1122w"
-                                 sizes="(max-width: 860px) calc(100vw - 2.8rem), 560px"
-                                 alt="" data-i18n-alt="studyIndigoAlt" loading="lazy" decoding="async"
-                                 width="1122" height="1402">
-                            <figcaption data-i18n="studyIndigoCap">White-and-indigo sleeve study. Indigo Porcelain concept.</figcaption>
-                        </figure>
-                    </div>
-                </div>
-            </article>
+                    <figure class="ar-shot ar-study-major">
+                        <img src="/assets/artists/study-indigo-sleeve-860.webp"
+                             srcset="/assets/artists/study-indigo-sleeve-600.webp 600w,
+                                     /assets/artists/study-indigo-sleeve-860.webp 860w,
+                                     /assets/artists/study-indigo-sleeve-1122.webp 1122w"
+                             sizes="(max-width: 599px) calc(100vw - 2.8rem), (max-width: 1320px) 50vw, 640px"
+                             alt="" data-i18n-alt="studyIndigoAlt" loading="lazy" decoding="async"
+                             width="1122" height="1402">
+                        <figcaption data-i18n="studyIndigoCap">White-and-indigo sleeve study. Indigo Porcelain concept.</figcaption>
+                    </figure>
+                    <p class="ar-study-copy" data-i18n="studyIndigoCopy">Indigo linework turns from the shoulder onto the sleeve. A handwritten VOID signature sits just above the double-stitched cuff.</p>
+                </article>
 
-            <article class="ar-study ar-study--flip" aria-labelledby="arStudyCurrent">
-                <div class="ar-study-body">
+                <article class="ar-study ar-study--close" aria-labelledby="arStudyCurrent">
                     <header class="ar-study-head">
                         <p class="ar-study-tag" data-i18n="conceptTag">Concept</p>
                         <h4 class="ar-study-name" id="arStudyCurrent">Engraved Current</h4>
-                        <p class="ar-study-copy" data-i18n="studyCurrentCopy">Sapphire currents sweep across black cotton. At the sleeve, the print curves around a handwritten VOID signature just above the cuff.</p>
                     </header>
-                    <!-- The full front is written first because that is the
-                         order a phone reads; the desktop reversal is a CSS
-                         `order`, so the markup never stops leading with it. -->
-                    <div class="ar-study-plates">
-                        <figure class="ar-shot">
-                            <img src="/assets/artists/study-current-front-860.webp"
-                                 srcset="/assets/artists/study-current-front-600.webp 600w,
-                                         /assets/artists/study-current-front-860.webp 860w,
-                                         /assets/artists/study-current-front-1122.webp 1122w"
-                                 sizes="(max-width: 860px) calc(100vw - 2.8rem), (max-width: 1460px) 45vw, 640px"
-                                 alt="" data-i18n-alt="studyCurrentFrontAlt" loading="lazy" decoding="async"
-                                 width="1122" height="1402">
-                            <figcaption data-i18n="studyCurrentFrontCap">Full tee. Engraved Current concept.</figcaption>
-                        </figure>
-                        <figure class="ar-shot">
-                            <img src="/assets/artists/study-current-sleeve-860.webp"
-                                 srcset="/assets/artists/study-current-sleeve-600.webp 600w,
-                                         /assets/artists/study-current-sleeve-860.webp 860w,
-                                         /assets/artists/study-current-sleeve-1122.webp 1122w"
-                                 sizes="(max-width: 860px) calc(100vw - 2.8rem), (max-width: 1460px) 45vw, 640px"
-                                 alt="" data-i18n-alt="studyCurrentSleeveAlt" loading="lazy" decoding="async"
-                                 width="1122" height="1402">
-                            <figcaption data-i18n="studyCurrentSleeveCap">Matching sleeve detail, signature and cuff.</figcaption>
-                        </figure>
-                    </div>
-                </div>
-            </article>
+                    <figure class="ar-shot ar-study-major">
+                        <img src="/assets/artists/study-current-front-860.webp"
+                             srcset="/assets/artists/study-current-front-600.webp 600w,
+                                     /assets/artists/study-current-front-860.webp 860w,
+                                     /assets/artists/study-current-front-1122.webp 1122w"
+                             sizes="(max-width: 599px) calc(100vw - 2.8rem), (max-width: 1320px) 52vw, 680px"
+                             alt="" data-i18n-alt="studyCurrentFrontAlt" loading="lazy" decoding="async"
+                             width="1122" height="1402">
+                        <figcaption data-i18n="studyCurrentFrontCap">Full tee. Engraved Current concept.</figcaption>
+                    </figure>
+                    <figure class="ar-shot ar-study-minor">
+                        <img src="/assets/artists/study-current-sleeve-860.webp"
+                             srcset="/assets/artists/study-current-sleeve-600.webp 600w,
+                                     /assets/artists/study-current-sleeve-860.webp 860w,
+                                     /assets/artists/study-current-sleeve-1122.webp 1122w"
+                             sizes="(max-width: 599px) calc(100vw - 2.8rem), (max-width: 1320px) 37vw, 470px"
+                             alt="" data-i18n-alt="studyCurrentSleeveAlt" loading="lazy" decoding="async"
+                             width="1122" height="1402">
+                        <figcaption data-i18n="studyCurrentSleeveCap">Matching sleeve detail, signature and cuff.</figcaption>
+                    </figure>
+                    <p class="ar-study-copy" data-i18n="studyCurrentCopy">Sapphire currents sweep across black cotton. At the sleeve, the print curves around a handwritten VOID signature just above the cuff.</p>
+                </article>
+            </div>
+
+            <div class="ar-lab-exit" aria-hidden="true"></div>
         </section>
 
         <div class="ar-atelier-cta ar-reveal">
