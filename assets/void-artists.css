@@ -1267,104 +1267,103 @@ html:not([data-intake="open"]) .ar-guide-note { max-width: 68ch; }
 }
 
 /* ── VOID Lab ─────────────────────────────────────────────────────────────
-   The house's private sample room, entered after Chapter III and left before
-   the artist programme resumes. Three things mark it and none of them moves
-   except the plate, once: a full-width change of ground, the supplied
-   wordmark set in a square-cornered plate on that ground's upper edge, and a
-   quieter gold line along its lower edge. Everything else in the room is the
-   photography.
+   The house's private sample room. Soft studio light across a black cutting
+   table: the page's own black never changes, and a warm graphite light rises
+   behind the heading, carries through the three studies and falls away after
+   the last. Two marks bound it — a quiet gold frame around the supplied
+   wordmark and a short gold hairline under the final study — and between
+   them the garments carry the emphasis.
 
-   The ground is the house graphite (--void-graphite on the main site), matte,
-   with one broad, static pool of warmer light behind the garments that falls
-   off toward ink at the sides. The top and bottom edges are left crisp —
-   they are the boundary, and the gold lines sit exactly on them.
+   The light is the only thing that changes the surface, and it is painted on
+   ::before, behind the content and independent of the gallery's max-width:
+   a broad radial that is fully transparent at the left and right edges, and
+   a vertical mask that eases it in over the space above the heading and out
+   across the last study. The mask is on that layer alone, so the artwork,
+   type and photographs are never faded. Nothing here moves: what is seen
+   scrolling down, scrolling up or stopped halfway is the same composition.
 
-   Gold stays in three places: the artwork, the plate, and the two boundary
-   lines with their registration ticks. */
+   Spacing is set between visible edges. Chapter III gives up its bottom
+   padding here and the Lab's top padding is the whole interval from the last
+   L'Insigne line to the frame. */
+#chapter-eternal { padding-bottom: 0; }
+
 .ar-lab {
-    --lab-ground: #141416;
-    --lab-edge: rgba(7, 6, 5, 0.86);            /* --void-ink */
-    --lab-falloff: 24%;
-    --lab-line: rgba(199, 169, 108, 0.74);
-    --lab-line-quiet: var(--ar-gold-deep);
     --lab-max: 1180px;
-    /* The plate. The logo is measured by its ink, not its file: --lab-w is the
-       visible width of the artwork. The plate's height is odd so that the
-       1px rule at its midpoint lands on a whole pixel, on the room's edge. */
+    /* The logo is measured by its ink, not its file: --lab-w is the visible
+       width of the artwork. */
     --lab-w: 232px;
-    --lab-px: 34px;
-    --lab-plate-h: 93px;
-    --lab-tick: 11px;
+    --lab-px: 28px;
+    --lab-py: 17px;
+    --lab-lead-in: 86px;         /* last L'Insigne line → frame */
+    --lab-to-lead: 21px;         /* frame → introduction */
+    --lab-to-study: 48px;        /* introduction → first study */
+    --lab-to-close: 43px;        /* final caption → hairline */
+    --lab-fade-in: 200px;        /* depth of the light's arrival */
+    --lab-fade-out: 560px;       /* depth of its departure, across the last row */
+    --lab-close-w: 84px;
 
-    display: flow-root;
-    margin-top: clamp(3.5rem, 9vh, 6rem);
-    background:
-        radial-gradient(ellipse 60% 44% at 50% 50%,
-            rgba(222, 192, 134, 0.075) 0%,
-            rgba(222, 192, 134, 0.035) 48%,
-            rgba(222, 192, 134, 0) 100%),
-        linear-gradient(90deg,
-            var(--lab-edge) 0%,
-            rgba(7, 6, 5, 0) var(--lab-falloff),
-            rgba(7, 6, 5, 0) calc(100% - var(--lab-falloff)),
-            var(--lab-edge) 100%),
-        var(--lab-ground);
+    position: relative;
+    z-index: 0;                  /* the light layer sits behind this section's content only */
+    padding-top: var(--lab-lead-in);
+    background-color: var(--ar-ground);
+}
+.ar-lab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* Tall enough that it hardly changes from top to bottom — the mask owns
+       the vertical — and exactly as wide as the viewport, so the light is
+       gone by the left and right edges. */
+    background: radial-gradient(ellipse 50% 160% at 50% 50%,
+        rgba(24, 22, 20, 1) 0%,
+        rgba(22, 20, 18, 0.95) 38%,
+        rgba(17, 16, 14, 0.7) 66%,
+        rgba(10, 9, 8, 0.3) 86%,
+        rgba(3, 3, 2, 0) 100%);
+    /* Smoothstep in both directions, so neither end has a visible row. */
+    --lab-mask: linear-gradient(to bottom,
+        rgba(0, 0, 0, 0) 0,
+        rgba(0, 0, 0, 0.028) calc(var(--lab-fade-in) * 0.1),
+        rgba(0, 0, 0, 0.156) calc(var(--lab-fade-in) * 0.25),
+        rgba(0, 0, 0, 0.352) calc(var(--lab-fade-in) * 0.4),
+        rgba(0, 0, 0, 0.575) calc(var(--lab-fade-in) * 0.55),
+        rgba(0, 0, 0, 0.784) calc(var(--lab-fade-in) * 0.7),
+        rgba(0, 0, 0, 0.939) calc(var(--lab-fade-in) * 0.85),
+        #000 var(--lab-fade-in),
+        #000 calc(100% - var(--lab-fade-out)),
+        rgba(0, 0, 0, 0.939) calc(100% - var(--lab-fade-out) * 0.85),
+        rgba(0, 0, 0, 0.784) calc(100% - var(--lab-fade-out) * 0.7),
+        rgba(0, 0, 0, 0.575) calc(100% - var(--lab-fade-out) * 0.55),
+        rgba(0, 0, 0, 0.352) calc(100% - var(--lab-fade-out) * 0.4),
+        rgba(0, 0, 0, 0.156) calc(100% - var(--lab-fade-out) * 0.25),
+        rgba(0, 0, 0, 0.028) calc(100% - var(--lab-fade-out) * 0.1),
+        rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image: var(--lab-mask);
+    mask-image: var(--lab-mask);
 }
 
-/* One container for everything in the room, so the entrance rules, the
-   gallery and the exit line share the same two margins. */
 .ar-lab-head,
-.ar-lab-gallery,
-.ar-lab-exit {
+.ar-lab-gallery {
     width: min(var(--lab-max), calc(100% - 2 * var(--ar-pad)));
     margin-inline: auto;
 }
 
-/* ── The entrance ──
-   The plate is pulled up by half its height, so its midpoint — and the rules
-   that leave it — sit on the first pixel row of the graphite. */
-.ar-lab-head {
-    margin-top: calc((var(--lab-plate-h) - 1px) / -2);
-    text-align: center;
-}
-.ar-lab-entry {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-}
-.ar-lab-rule {
-    position: relative;
-    height: 1px;
-    background: var(--lab-line);
-}
-/* Registration ticks at the outer ends, like the alignment marks on a
-   cutting table. */
-.ar-lab-rule::before,
-.ar-lab-exit::before,
-.ar-lab-exit::after {
-    content: '';
-    position: absolute;
-    top: calc((1px - var(--lab-tick)) / 2);
-    width: 1px;
-    height: var(--lab-tick);
-    background: var(--lab-line);
-}
-.ar-lab-rule:first-child::before { left: 0; }
-.ar-lab-rule:last-child::before { right: 0; }
+/* ── The entrance ── */
+.ar-lab-head { text-align: center; }
 
-/* A static section heading: no hover, no pointer. Its upper half is filled
-   with the room's own ground, so the plate reads as set into the edge and
-   the area behind the lettering is one quiet tone. */
+/* A static section heading: an open, square-cornered frame, quieter than the
+   gold of "LAB" — no fill, so the light passes through it — and no glow,
+   shadow, hover or pointer. */
 .ar-lab-plate {
-    box-sizing: border-box;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    height: var(--lab-plate-h);
-    margin: 0;
-    padding: 0 var(--lab-px);
-    border: 1px solid var(--lab-line);
-    background: linear-gradient(to bottom, var(--lab-ground) 50%, rgba(20, 20, 22, 0) 50%);
+    width: fit-content;
+    margin: 0 auto;
+    padding: var(--lab-py) var(--lab-px);
+    border: 1px solid rgba(199, 169, 108, 0.3);
+    border-color: color-mix(in srgb, var(--ar-gold) 30%, transparent);
+    background: none;
     line-height: 0;
 }
 /* The artwork is cropped to its ink. In the 2172×724 file the visible marks
@@ -1388,7 +1387,7 @@ html:not([data-intake="open"]) .ar-guide-note { max-width: 68ch; }
 }
 .ar-lab-lead {
     max-width: 38ch;
-    margin: clamp(1.1rem, 2.6vh, 1.6rem) auto 0;
+    margin: var(--lab-to-lead) auto 0;
     font-size: clamp(1rem, 0.4vw + 0.94rem, 1.12rem);
     line-height: 1.7;
     color: var(--ar-ivory-dim);
@@ -1401,7 +1400,7 @@ html:not([data-intake="open"]) .ar-guide-note { max-width: 68ch; }
 .ar-lab-gallery {
     display: grid;
     row-gap: clamp(4.5rem, 12vh, 8.5rem);
-    padding: clamp(2.8rem, 7.5vh, 4.8rem) 0 clamp(4.5rem, 12vh, 8rem);
+    padding: var(--lab-to-study) 0 var(--lab-to-close);
 }
 
 /* Every study names itself a concept before its title. */
@@ -1516,39 +1515,61 @@ html:not([data-intake="open"]) .ar-guide-note { max-width: 68ch; }
 }
 
 /* ── The exit ──
-   A single line on the room's last pixel row, aligned to the entrance and
-   quieter than it. The graphite ends here. */
+   One short hairline, centred under the last study: muted gold at its middle,
+   gone at both ends. The light has finished receding by here, so the black
+   runs on unbroken into the artist programme. */
 .ar-lab-exit {
-    position: relative;
+    width: var(--lab-close-w);
     height: 1px;
-    background: var(--lab-line-quiet);
+    margin: 0 auto;
+    background: linear-gradient(90deg,
+        rgba(199, 169, 108, 0),
+        rgba(199, 169, 108, 0.72) 50%,
+        rgba(199, 169, 108, 0));
 }
-.ar-lab-exit::before,
-.ar-lab-exit::after { background: var(--lab-line-quiet); }
-.ar-lab-exit::before { left: 0; }
-.ar-lab-exit::after { right: 0; }
 
 @media (max-width: 860px) {
-    .ar-lab { --lab-w: 196px; --lab-px: 28px; --lab-plate-h: 81px; }
+    .ar-lab {
+        --lab-w: 196px;
+        --lab-px: 24px;
+        --lab-py: 15px;
+        --lab-lead-in: 72px;
+        --lab-to-lead: 19px;
+        --lab-to-study: 42px;
+        --lab-fade-in: 180px;
+        --lab-fade-out: 460px;
+        --lab-close-w: 72px;
+    }
 }
 @media (max-width: 599px) {
     .ar-lab {
         --lab-w: 164px;
-        --lab-px: 24px;
-        --lab-plate-h: 67px;
-        --lab-tick: 9px;
-        --lab-falloff: 9%;
+        --lab-px: 20px;
+        --lab-py: 12px;
+        --lab-lead-in: 54px;
+        --lab-to-lead: 16px;
+        --lab-to-study: 34px;
+        --lab-to-close: 40px;
+        --lab-fade-in: 150px;
+        --lab-fade-out: 380px;
+        --lab-close-w: 64px;
     }
 }
 
-/* Back on the atelier ground, and set nearer to what follows than to the
-   Lab's closing line, so the button reads as the programme's. */
+/* Back on the atelier black and part of the programme: close under the
+   hairline, and close above the divider that opens "What happens next",
+   rather than floating in a band of its own. */
 .ar-atelier-cta {
+    --cta-above: 52px;
+    --cta-below: 56px;
     max-width: var(--ar-max);
     margin: 0 auto;
-    padding: clamp(4.6rem, 13vh, 8rem) var(--ar-pad) clamp(3.4rem, 9vh, 6rem);
+    padding: var(--cta-above) var(--ar-pad) var(--cta-below);
     display: flex;
     justify-content: center;
+}
+@media (max-width: 599px) {
+    .ar-atelier-cta { --cta-above: 44px; --cta-below: 48px; }
 }
 
 /* ═══ Scroll reveals ══════════════════════════════════════════════════════
@@ -1570,7 +1591,6 @@ html.ar-js .ar-reveal {
    are held to roughly half the page's default so nothing is still arriving
    under the eye. */
 html.ar-js .ar-chapter.ar-reveal,
-html.ar-js .ar-lab-head.ar-reveal,
 html.ar-js .ar-atelier.ar-reveal {
     transition-duration: 0.44s, 0.54s;
 }
