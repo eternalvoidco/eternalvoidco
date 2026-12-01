@@ -14066,152 +14066,424 @@
             outline: none;
         }
 
-        /* Settings rows */
-        .void-set-list { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 1.4rem; }
+        /* ── Preferences: a child layer of the Menu ───────────────────────────
+           The Account folio's proportions (36/64, square corners, a faint
+           warm-grey perimeter, a fine gold divider) carrying the Menu's warm
+           ivory and gold rules, the Collection's display serif and the
+           storefront's own buttons. Opened from the drawer it adds no second
+           backdrop: the Menu's dim and scroll lock carry on beneath, and only
+           the drawer itself is veiled while it is inert. The shutters are
+           driven by voidPrefs on the size guide's curve; nothing here fades. */
+        .void-modal.void-prefs-modal {
+            padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px));
+            background: transparent;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            opacity: 1;
+            transition: visibility 0s linear 0.32s;
+        }
+        .void-modal.void-prefs-modal.active { transition: visibility 0s; }
+        /* From the first frame of Back or Close the layer lets go of the
+           pointer, so the drawer is usable while the shutters run home. */
+        .void-modal.void-prefs-modal.is-leaving,
+        .void-modal.void-prefs-modal.is-leaving * { pointer-events: none !important; }
+        /* Standalone (no Menu open beneath): it brings its own dim. */
+        .void-modal.void-prefs-modal.is-standalone { background: rgba(0, 0, 0, 0.62); }
+        /* The drawer, veiled while Preferences holds the interaction. */
+        .void-prefs-modal::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: var(--drawer-w);
+            background: rgba(3, 3, 2, 0.62);
+            opacity: 0;
+            transition: opacity 0.26s ease;
+            pointer-events: none;
+        }
+        body.prefs-open .void-prefs-modal.active::before { opacity: 1; }
 
-        .void-set-row {
+        .void-modal-panel.void-prefs {
+            --pr-line: rgba(214, 204, 186, 0.18);
+            --pr-rule: rgba(199, 169, 108, 0.24);
+            --pr-ivory: rgba(242, 239, 233, 0.94);
+            --pr-dim: rgba(242, 239, 233, 0.6);
+            --pr-focus: #e7d4a6;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: min(87vw, 1240px);
+            max-height: calc(100dvh - 32px);
+            padding: 0;
+            overflow: hidden;
+            text-align: left;
+            border: 1px solid var(--pr-line);
+            border-radius: 0;
+            background: #090807;
+            box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+            opacity: 1;
+            transform: none;
+            transition: none;
+            color: var(--pr-ivory);
+        }
+        .void-modal.active .void-modal-panel.void-prefs { transform: none; }
+        /* The shutters' edge: a pair of gold hairlines riding the clip. */
+        .void-prefs-edge {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            right: 50%;
+            z-index: 6;
+            border-left: 1px solid rgba(199, 169, 108, 0.75);
+            border-right: 1px solid rgba(199, 169, 108, 0.75);
+            box-shadow: 0 0 18px 1px rgba(199, 169, 108, 0.12);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Header: the two exits, always on screen. */
+        .void-prefs-bar {
+            position: relative;
+            z-index: 3;
+            flex: 0 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            padding: 0.9rem 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            gap: 16px;
+            padding: 10px clamp(16px, 2.8vw, 36px);
+            border-bottom: 1px solid var(--pr-rule);
+            background: #090807;
         }
+        .void-prefs-exit {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7em;
+            min-height: 44px;
+            padding: 0 2px;
+            border: 0;
+            background: none;
+            color: var(--pr-ivory);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .void-prefs-exit[hidden] { display: none; }
+        .void-prefs-close { margin-left: auto; }
+        .void-prefs-exit-mark { font-size: 1.1em; letter-spacing: 0; }
+        svg.void-prefs-exit-mark { width: 16px; height: 16px; }
+        /* The house's gold underline, drawn in from the left. */
+        .void-prefs-exit::after,
+        .void-prefs-text::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 8px;
+            height: 1px;
+            background: var(--void-accent, #c7a96c);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.36s var(--ease-lux);
+        }
+        .void-prefs-exit:hover,
+        .void-prefs-exit:focus-visible { color: #fdf2da; }
+        .void-prefs-exit:hover::after,
+        .void-prefs-exit:focus-visible::after,
+        .void-prefs-text:hover::after,
+        .void-prefs-text:focus-visible::after { transform: scaleX(1); }
 
-        .void-set-row:first-child { border-top: none; }
-        .void-set-block { flex-direction: column; align-items: stretch; gap: 0.7rem; }
-
-        .void-set-label {
+        .void-prefs-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(199, 169, 108, 0.5) transparent;
+        }
+        .void-prefs-intro {
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
-            color: var(--void-white);
-            font-size: 0.82rem;
-            letter-spacing: 0.02em;
+            gap: 14px;
+            padding: clamp(28px, 5vh, 54px) clamp(26px, 3.4vw, 52px) clamp(28px, 5vh, 52px);
+            border-right: 1px solid rgba(199, 169, 108, 0.3);
         }
+        .void-prefs-settings { padding: clamp(18px, 3.6vh, 40px) clamp(26px, 4.4vw, 64px) clamp(24px, 4.6vh, 48px); }
 
-        .void-set-hint {
-            color: rgba(245, 242, 236, 0.45);
-            font-size: 0.66rem;
-            letter-spacing: 0.04em;
-        }
-
-        .void-set-btn {
-            flex: 0 0 auto;
-            padding: 0.5rem 1rem;
-            border: 1px solid rgba(199, 169, 108, 0.5);
-            background: rgba(14, 12, 8, 0.6);
-            color: var(--void-gold-soft);
+        .void-prefs-eyebrow {
+            margin: 0;
+            color: rgba(199, 169, 108, 0.78);
             font-family: 'Jost', sans-serif;
             font-size: 0.62rem;
             font-weight: 600;
-            letter-spacing: 0.18em;
+            letter-spacing: 0.42em;
             text-transform: uppercase;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: border-color 0.24s ease, background 0.24s ease, color 0.24s ease;
+        }
+        /* The Collection's display serif, set as it is there. */
+        .void-prefs-title {
+            margin: 0 0 clamp(8px, 2vh, 18px);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 4.2vw, 4rem);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: 0.08em;
+            color: var(--void-white);
         }
 
-        .void-set-btn:hover,
-        .void-set-btn:focus-visible {
-            border-color: rgba(199, 169, 108, 0.95);
-            background: rgba(24, 19, 10, 0.85);
-            color: var(--void-gold-bright);
-            outline: none;
-        }
-
-        .void-set-seg { display: flex; gap: 0.4rem; }
-
-        .void-set-seg button {
-            flex: 1;
-            padding: 0.55rem 0.4rem;
-            border: 1px solid rgba(199, 169, 108, 0.3);
-            background: rgba(10, 10, 10, 0.6);
-            color: rgba(245, 242, 236, 0.7);
-            font-family: 'Jost', sans-serif;
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: border-color 0.24s ease, background 0.24s ease, color 0.24s ease;
-        }
-
-        .void-set-seg button:hover { border-color: rgba(199, 169, 108, 0.7); color: var(--void-white); }
-
-        .void-set-seg button[aria-pressed="true"] {
-            background: var(--void-gold-gradient);
-            border-color: var(--void-accent);
-            color: #0a0a0a;
-        }
-
-        .void-set-switch {
-            flex: 0 0 auto;
+        /* Enter the Void: the canonical emblem on pure black, gilded while on. */
+        .void-prefs-gate { display: flex; flex-direction: column; gap: 16px; margin-top: auto; }
+        .void-prefs-preview {
             position: relative;
-            width: 46px;
-            height: 24px;
-            border-radius: 20px;
-            border: 1px solid rgba(199, 169, 108, 0.5);
-            background: rgba(10, 10, 10, 0.7);
-            cursor: pointer;
-            transition: background 0.28s ease, border-color 0.28s ease;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border: 1px solid rgba(199, 169, 108, 0.2);
+            background: #000;
+        }
+        .vpg-mark {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 46%;
+            aspect-ratio: 594 / 500;
+            transform: translate(-50%, -50%);
+            -webkit-mask: url('/assets/ev-emblem.png') center / contain no-repeat;
+            mask: url('/assets/ev-emblem.png') center / contain no-repeat;
+            pointer-events: none;
+        }
+        .vpg-white { background: #f4f0e8; }
+        .vpg-gold {
+            background: linear-gradient(115deg, #7d5f2e 0%, #b8955a 22%, #e9d3a1 46%, #f6e6bd 52%, #c7a96c 66%, #8a6a35 100%);
+            clip-path: inset(0 100% 0 0);
+        }
+        .vpg-sheen {
+            background: linear-gradient(100deg, rgba(255, 246, 222, 0) 36%, rgba(255, 246, 222, 0.9) 50%, rgba(255, 246, 222, 0) 64%);
+            opacity: 0;
+            mix-blend-mode: screen;
         }
 
+        .void-prefs-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 56px;
+        }
+        .void-prefs-label {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+            color: var(--pr-ivory);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+        .void-prefs-hint {
+            color: var(--pr-dim);
+            font-size: 0.92rem;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+            text-transform: none;
+            overflow-wrap: anywhere;
+        }
+
+        /* Groups: Pre-order and Newsletter together; the rest each alone. */
+        .void-prefs-group { padding: clamp(14px, 2.4vh, 22px) 0; border-top: 1px solid var(--pr-rule); }
+        .void-prefs-group:first-child { border-top: 0; padding-top: 0; }
+        .void-prefs-group[hidden] { display: none; }
+        .void-prefs-group .void-prefs-row + .void-prefs-row { border-top: 1px solid rgba(242, 239, 233, 0.06); }
+
+        /* The storefront's buttons, weighted to the action: the outlined
+           secondary for opening things, the gold primary for committing a
+           change, a text action for leaving. Hover reveals the gold border or
+           underline; keyboard focus gets a clear ring. */
+        .void-prefs-btn {
+            position: relative;
+            flex: 0 0 auto;
+            overflow: hidden;
+            isolation: isolate;
+            min-height: 40px;
+            padding: 0.55rem 1.15rem;
+            border: 1px solid rgba(199, 169, 108, 0.52);
+            border-radius: 0;
+            background: rgba(10, 10, 10, 0.88);
+            color: #f6e9cc;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.63rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: border-color 0.28s var(--ease-lux), background 0.28s var(--ease-lux), color 0.28s var(--ease-lux), box-shadow 0.4s var(--ease-lux);
+        }
+        .void-prefs-btn:hover,
+        .void-prefs-btn:focus-visible {
+            border-color: rgba(199, 169, 108, 0.92);
+            background: rgba(27, 21, 12, 0.92);
+            color: #fdf2da;
+        }
+        .void-prefs-btn.is-primary {
+            border-color: var(--void-accent);
+            background: var(--void-gold-gradient);
+            color: #080808;
+            box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.35);
+        }
+        .void-prefs-btn.is-primary::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            z-index: -1;
+            background: var(--void-gold-sheen);
+            transform: translateX(-130%) skewX(-12deg);
+            transition: transform 0.9s var(--ease-lux);
+            pointer-events: none;
+        }
+        .void-prefs-btn.is-primary:hover,
+        .void-prefs-btn.is-primary:focus-visible {
+            background: transparent;
+            border-color: var(--void-accent);
+            color: var(--void-gold-soft);
+            box-shadow: 0 0 20px rgba(199, 169, 108, 0.16);
+        }
+        .void-prefs-btn.is-primary:hover::after,
+        .void-prefs-btn.is-primary:focus-visible::after { transform: translateX(130%) skewX(-12deg); }
+        .void-prefs-btn:disabled,
+        .void-prefs-btn[aria-busy="true"] { cursor: progress; opacity: 0.72; }
+        .void-prefs-text {
+            position: relative;
+            flex: 0 0 auto;
+            min-height: 40px;
+            padding: 0 2px;
+            border: 0;
+            background: none;
+            color: var(--void-gold-soft);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.63rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .void-prefs-text::after { bottom: 9px; }
+        .void-prefs-btn:focus-visible,
+        .void-prefs-text:focus-visible,
+        .void-prefs-exit:focus-visible,
+        .void-set-switch:focus-visible { outline: 1px solid var(--pr-focus); outline-offset: 3px; }
+
+        /* Inline editors unfold in place. */
+        .void-prefs-unfold {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.42s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.3s ease;
+        }
+        .void-prefs-unfold.is-open { grid-template-rows: 1fr; opacity: 1; }
+        .void-prefs-editor { min-height: 0; overflow: hidden; }
+        .void-prefs-unfold.is-open .void-prefs-editor { padding-top: 8px; }
+        .void-prefs-field { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+        .void-prefs-field-label {
+            color: rgba(216, 192, 138, 0.86);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 400;
+        }
+        .void-prefs .void-set-pw-input {
+            width: 100%;
+            min-height: 44px;
+            padding: 6px 2px 8px;
+            border: 0;
+            border-bottom: 1px solid rgba(245, 242, 236, 0.24);
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: var(--void-white);
+            font-family: 'Jost', sans-serif;
+            font-size: max(16px, 1.06rem);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .void-prefs .void-set-pw-input:focus { border-bottom-color: var(--pr-focus); box-shadow: 0 1px 0 var(--pr-focus); }
+        .void-prefs .void-set-pw-input[aria-invalid="true"] { border-bottom-color: #e0a090; box-shadow: 0 1px 0 #e0a090; }
+        .void-prefs .void-set-pw-input::placeholder { color: rgba(242, 239, 233, 0.38); }
+        .void-prefs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 16px; }
+        /* Feedback lives in the row it belongs to. */
+        .void-prefs-note {
+            margin: 6px 0 0;
+            color: var(--pr-dim);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        .void-prefs-note[hidden] { display: none; }
+        .void-prefs-note[data-kind="ok"] { color: var(--void-gold-soft); }
+        .void-prefs-note[data-kind="error"] { color: #e8aa98; }
+
+        /* The switch, in the house gold. */
+        .void-set-switch {
+            position: relative;
+            flex: 0 0 auto;
+            width: 52px;
+            height: 28px;
+            padding: 0;
+            border: 1px solid rgba(199, 169, 108, 0.45);
+            border-radius: 999px;
+            background: rgba(245, 242, 236, 0.05);
+            cursor: pointer;
+            transition: background 0.3s var(--ease-lux), border-color 0.3s var(--ease-lux);
+        }
         .void-set-knob {
             position: absolute;
             top: 50%;
-            left: 3px;
-            width: 16px;
-            height: 16px;
+            left: 4px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
-            background: rgba(245, 242, 236, 0.7);
+            background: #e9e3d8;
             transform: translateY(-50%);
-            transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
+            transition: left 0.34s cubic-bezier(0.45, 0, 0.25, 1), background 0.3s ease;
         }
-
         .void-set-switch[aria-checked="true"] { background: var(--void-gold-gradient); border-color: var(--void-accent); }
-        .void-set-switch[aria-checked="true"] .void-set-knob { left: 26px; background: #0a0a0a; }
+        .void-set-switch[aria-checked="true"] .void-set-knob { left: 28px; background: #0a0a0a; }
 
-        .void-set-note {
-            margin: -0.2rem 0 0.5rem;
-            padding: 0.6rem 0.7rem;
-            border-left: 2px solid rgba(199, 169, 108, 0.55);
-            background: rgba(199, 169, 108, 0.06);
-            color: rgba(245, 242, 236, 0.72);
-            font-size: 0.74rem;
-            line-height: 1.55;
+        @media (max-width: 860px) {
+            .void-modal-panel.void-prefs { width: min(94vw, 760px); }
+            .void-prefs-body { grid-template-columns: minmax(0, 1fr); }
+            .void-prefs-intro { border-right: 0; border-bottom: 1px solid rgba(199, 169, 108, 0.3); }
+            .void-prefs-gate { margin-top: 6px; flex-direction: row; align-items: center; gap: 18px; }
+            .void-prefs-preview { flex: 0 0 auto; width: min(40%, 200px); }
+            .void-prefs-gate-row { flex: 1 1 auto; }
+        }
+        @media (max-width: 600px) {
+            .void-modal.void-prefs-modal { padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px)); }
+            .void-modal-panel.void-prefs { width: 100%; max-height: calc(100dvh - 16px); }
+            .void-prefs-bar { padding: 4px 14px; }
+            .void-prefs-exit { font-size: 0.64rem; letter-spacing: 0.2em; }
+            .void-prefs-intro { padding: 22px 20px 20px; gap: 10px; }
+            .void-prefs-settings { padding: 8px 20px 24px; }
+            .void-prefs-title { font-size: clamp(2.2rem, 10vw, 2.7rem); letter-spacing: 0.06em; }
+            .void-prefs-gate { flex-direction: column; align-items: stretch; }
+            .void-prefs-preview { width: 100%; aspect-ratio: 16 / 9; }
+            .vpg-mark { width: 30%; }
+            .void-prefs-row { gap: 14px; }
+            .void-prefs-hint { font-size: 0.88rem; }
         }
 
-        .void-set-note[hidden] { display: none; }
-
-        .void-set-pw {
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-            margin: -0.2rem 0 0.6rem;
-            padding: 0.7rem;
-            border: 1px solid rgba(199, 169, 108, 0.22);
-            background: rgba(199, 169, 108, 0.05);
-        }
-
-        .void-set-pw[hidden] { display: none; }
-
-        .void-set-pw-input {
-            width: 100%;
-            background: rgba(8, 8, 8, 0.8);
-            border: 1px solid rgba(199, 169, 108, 0.3);
-            color: var(--void-white);
-            font-family: 'Jost', sans-serif;
-            font-size: 0.84rem;
-            padding: 0.6rem 0.7rem;
-            border-radius: 6px;
-            outline: none;
-            transition: border-color 0.22s ease, box-shadow 0.22s ease;
-        }
-
-        .void-set-pw-input:focus { border-color: rgba(199, 169, 108, 0.7); box-shadow: 0 0 0 2px rgba(199, 169, 108, 0.1); }
-        .void-set-pw-save { align-self: flex-start; }
+        html.reduce-motion .void-modal.void-prefs-modal { opacity: 0; transition: opacity 0.18s ease, visibility 0s linear 0.18s; }
+        html.reduce-motion .void-modal.void-prefs-modal.active { opacity: 1; transition: opacity 0.18s ease, visibility 0s; }
+        html.reduce-motion .void-prefs-unfold,
+        html.reduce-motion .void-set-knob,
+        html.reduce-motion .void-prefs-exit::after,
+        html.reduce-motion .void-prefs-text::after { transition: none; }
         .void-set-pw .void-set-note { margin: 0.2rem 0 0; }
         .void-set-pw .void-set-note.ok { border-left-color: var(--void-gold-soft); color: var(--void-gold-soft); }
 
@@ -15994,47 +16266,88 @@
         </div>
     </div>
 
-    <!-- Settings modal -->
-    <div class="void-modal" id="voidSettings" aria-hidden="true">
-        <div class="void-modal-panel void-modal-lg" role="dialog" aria-modal="true" aria-labelledby="voidSettingsTitle">
-            <button type="button" class="void-modal-close" data-close-modal aria-label="Close">✕</button>
-            <p class="void-auth-eyebrow">Settings</p>
-            <h2 class="void-modal-title" id="voidSettingsTitle">Preferences</h2>
-            <div class="void-set-list">
-                <div class="void-set-row">
-                    <span class="void-set-label">Pre-order access<span class="void-set-hint">Reserve the next drop</span></span>
-                    <button type="button" class="void-set-btn" data-set-action="preorder">Open</button>
-                </div>
-                <div class="void-set-row">
-                    <span class="void-set-label">Newsletter<span class="void-set-hint">Drop updates &amp; early access</span></span>
-                    <button type="button" class="void-set-btn" data-set-action="newsletter">Subscribe</button>
-                </div>
-                <div class="void-set-row">
-                    <span class="void-set-label">Change password<span class="void-set-hint">Account security</span></span>
-                    <button type="button" class="void-set-btn" data-set-action="password">Manage</button>
-                </div>
-                <div class="void-set-pw" id="voidSetPwForm" hidden>
-                    <input type="password" id="voidSetPwNew" class="void-set-pw-input" placeholder="New password" autocomplete="new-password" minlength="6">
-                    <input type="password" id="voidSetPwConfirm" class="void-set-pw-input" placeholder="Confirm new password" autocomplete="new-password" minlength="6">
-                    <button type="button" class="void-set-btn void-set-pw-save" id="voidSetPwSave">Update password</button>
-                    <p class="void-set-note" id="voidSetPwMsg" aria-live="polite" hidden></p>
-                </div>
-                <div class="void-set-row void-set-block">
-                    <span class="void-set-label">Phone number<span class="void-set-hint">For order updates &amp; delivery</span></span>
-                    <div class="void-set-pw">
-                        <input type="tel" id="voidSetPhone" class="void-set-pw-input" placeholder="+36 20 123 4567" autocomplete="tel" inputmode="tel">
-                        <button type="button" class="void-set-btn void-set-pw-save" id="voidSetPhoneSave">Save number</button>
-                        <p class="void-set-note" id="voidSetPhoneMsg" aria-live="polite" hidden></p>
+    <!-- Settings → Preferences: a child of the open Menu. The drawer stays
+         mounted, veiled and inert behind it, so Back to Menu returns to the
+         same drawer at the same scroll; Close dismisses both. The layer is
+         driven by voidPrefs (initVoidAccount); every id the existing actions
+         use is kept. The intro preview is decorative. -->
+    <div class="void-modal void-prefs-modal" id="voidSettings" aria-hidden="true">
+        <div class="void-modal-panel void-prefs" role="dialog" aria-modal="true" aria-labelledby="voidSettingsTitle">
+            <span class="void-prefs-edge" aria-hidden="true"></span>
+            <header class="void-prefs-bar">
+                <button type="button" class="void-prefs-exit void-prefs-back" id="voidPrefsBack"><span class="void-prefs-exit-mark" aria-hidden="true">&#8592;</span><span data-i18n="prefsBack">Back to menu</span></button>
+                <button type="button" class="void-prefs-exit void-prefs-close" id="voidPrefsClose"><svg class="void-prefs-exit-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg><span data-i18n="closeLabel">Close</span></button>
+            </header>
+            <div class="void-prefs-body">
+                <section class="void-prefs-intro">
+                    <p class="void-prefs-eyebrow" data-prefs-in data-i18n="settingsLabel">Settings</p>
+                    <h2 class="void-prefs-title" id="voidSettingsTitle" data-prefs-in data-i18n="prefsTitle">Preferences</h2>
+                    <div class="void-prefs-gate" data-prefs-in>
+                        <div class="void-prefs-preview" id="voidPrefsPreview" aria-hidden="true">
+                            <span class="vpg-mark vpg-white"></span>
+                            <span class="vpg-mark vpg-gold"></span>
+                            <span class="vpg-mark vpg-sheen"></span>
+                        </div>
+                        <div class="void-prefs-row void-prefs-gate-row">
+                            <span class="void-prefs-label"><span id="voidPrefsGateLabel" data-i18n="prefsGate">Enter the Void</span><span class="void-prefs-hint" data-i18n="prefsGateHint">Play the cinematic entry on load</span></span>
+                            <button type="button" class="void-set-switch" id="voidSetGate" role="switch" aria-checked="true" aria-labelledby="voidPrefsGateLabel"><span class="void-set-knob" aria-hidden="true"></span></button>
+                        </div>
                     </div>
-                </div>
-                <div class="void-set-row">
-                    <span class="void-set-label">ENTER THE VOID intro gate<span class="void-set-hint">Play the cinematic entry on load</span></span>
-                    <button type="button" class="void-set-switch" id="voidSetGate" role="switch" aria-checked="true" aria-label="Toggle the ENTER THE VOID intro gate"><span class="void-set-knob" aria-hidden="true"></span></button>
-                </div>
-                <div class="void-set-row" id="voidSetSignoutRow" hidden>
-                    <span class="void-set-label">Session<span class="void-set-hint" id="voidSetSignedInAs">Signed in</span></span>
-                    <button type="button" class="void-set-btn" data-set-action="signout">Sign out</button>
-                </div>
+                </section>
+
+                <section class="void-prefs-settings">
+                    <div class="void-prefs-group" data-prefs-in>
+                        <div class="void-prefs-row">
+                            <span class="void-prefs-label"><span data-i18n="prefsPreorder">Pre-order access</span><span class="void-prefs-hint" data-i18n="prefsPreorderHint">Reserve the next drop</span></span>
+                            <button type="button" class="void-prefs-btn" data-set-action="preorder" data-i18n="prefsOpen">Open</button>
+                        </div>
+                        <div class="void-prefs-row">
+                            <span class="void-prefs-label"><span data-i18n="prefsNewsletter">Newsletter</span><span class="void-prefs-hint" data-i18n="prefsNewsletterHint">Drop updates &amp; early access</span></span>
+                            <button type="button" class="void-prefs-btn" data-set-action="newsletter" data-i18n="prefsSubscribe">Subscribe</button>
+                        </div>
+                    </div>
+
+                    <div class="void-prefs-group" data-prefs-in>
+                        <div class="void-prefs-row">
+                            <span class="void-prefs-label"><span data-i18n="prefsPassword">Change password</span><span class="void-prefs-hint" data-i18n="prefsPasswordHint">Account security</span></span>
+                            <button type="button" class="void-prefs-btn" data-set-action="password" aria-expanded="false" aria-controls="voidSetPwForm" data-i18n="prefsManage">Manage</button>
+                        </div>
+                        <div class="void-prefs-unfold" id="voidSetPwForm" aria-hidden="true" inert>
+                            <div class="void-prefs-editor">
+                                <label class="void-prefs-field"><span class="void-prefs-field-label" data-i18n="prefsNewPw">New password</span><input type="password" id="voidSetPwNew" class="void-set-pw-input" autocomplete="new-password" minlength="6"></label>
+                                <label class="void-prefs-field"><span class="void-prefs-field-label" data-i18n="prefsConfirmPw">Confirm new password</span><input type="password" id="voidSetPwConfirm" class="void-set-pw-input" autocomplete="new-password" minlength="6"></label>
+                                <div class="void-prefs-actions">
+                                    <button type="button" class="void-prefs-btn is-primary" id="voidSetPwSave" data-i18n="prefsUpdatePw">Update password</button>
+                                </div>
+                                <p class="void-prefs-note" id="voidSetPwMsg" role="status" aria-live="polite" hidden></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="void-prefs-group" data-prefs-in>
+                        <div class="void-prefs-row">
+                            <span class="void-prefs-label"><span data-i18n="prefsPhone">Phone number</span><span class="void-prefs-hint" id="voidSetPhoneValue">For order updates &amp; delivery</span></span>
+                            <button type="button" class="void-prefs-btn" id="voidSetPhoneEdit" aria-expanded="false" aria-controls="voidSetPhoneEditor" data-i18n="prefsEdit">Edit</button>
+                        </div>
+                        <p class="void-prefs-note" id="voidSetPhoneMsg" role="status" aria-live="polite" hidden></p>
+                        <div class="void-prefs-unfold" id="voidSetPhoneEditor" aria-hidden="true" inert>
+                            <div class="void-prefs-editor">
+                                <label class="void-prefs-field"><span class="void-prefs-field-label" data-i18n="prefsPhoneField">Phone, with country code</span><input type="tel" id="voidSetPhone" class="void-set-pw-input" placeholder="+36 20 123 4567" autocomplete="tel" inputmode="tel" aria-describedby="voidSetPhoneMsg"></label>
+                                <div class="void-prefs-actions">
+                                    <button type="button" class="void-prefs-btn is-primary" id="voidSetPhoneSave" data-i18n="prefsSaveNumber">Save number</button>
+                                    <button type="button" class="void-prefs-text" id="voidSetPhoneCancel" data-i18n="prefsCancel">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="void-prefs-group" id="voidSetSignoutRow" data-prefs-in hidden>
+                        <div class="void-prefs-row">
+                            <span class="void-prefs-label"><span data-i18n="prefsSession">Session</span><span class="void-prefs-hint" id="voidSetSignedInAs">Signed in</span></span>
+                            <button type="button" class="void-prefs-text" data-set-action="signout" data-i18n="prefsSignOut">Sign out</button>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
     </div>
@@ -16261,6 +16574,51 @@
         Object.assign(translations.fr, { selectLanguage: 'Sélectionner la langue', countryOther: 'Autre', countryTheme: 'Thème pays', switchCountryTheme: 'Changer le thème pays' });
         Object.assign(translations.it, { selectLanguage: 'Seleziona lingua', countryOther: 'Altro', countryTheme: 'Tema paese', switchCountryTheme: 'Cambia tema paese' });
         Object.assign(translations.de, { selectLanguage: 'Sprache auswählen', countryOther: 'Andere', countryTheme: 'Länder-Theme', switchCountryTheme: 'Länder-Theme wechseln' });
+        // Preferences (Menu → Settings).
+        Object.assign(translations.en, {
+            prefsBack: 'Back to menu', prefsTitle: 'Preferences', prefsGate: 'Enter the Void', prefsGateHint: 'Play the cinematic entry on load',
+            prefsPreorder: 'Pre-order access', prefsPreorderHint: 'Reserve the next drop', prefsOpen: 'Open',
+            prefsNewsletter: 'Newsletter', prefsNewsletterHint: 'Drop updates & early access', prefsSubscribe: 'Subscribe',
+            prefsPassword: 'Change password', prefsPasswordHint: 'Account security', prefsManage: 'Manage',
+            prefsNewPw: 'New password', prefsConfirmPw: 'Confirm new password', prefsUpdatePw: 'Update password', prefsUpdating: 'Updating…',
+            prefsPwShort: 'Password must be at least 6 characters.', prefsPwMismatch: 'The passwords do not match.', prefsPwUnavailable: 'Password change is unavailable right now.',
+            prefsPhone: 'Phone number', prefsPhoneNone: 'No number added yet', prefsPhoneField: 'Phone, with country code', prefsEdit: 'Edit', prefsAdd: 'Add',
+            prefsSaveNumber: 'Save number', prefsSaving: 'Saving…', prefsCancel: 'Cancel', prefsPhoneSaved: 'Phone number saved.', prefsPhoneCleared: 'Phone number cleared.',
+            prefsPhoneInvalid: 'Please enter a valid phone number.', prefsSession: 'Session', prefsSignOut: 'Sign out'
+        });
+        Object.assign(translations.fr, {
+            prefsBack: 'Retour au menu', prefsTitle: 'Vos préférences', prefsGate: 'Enter the Void', prefsGateHint: 'Lancer l’entrée cinématique au chargement',
+            prefsPreorder: 'Accès précommande', prefsPreorderHint: 'Réserver le prochain drop', prefsOpen: 'Ouvrir',
+            prefsNewsletter: 'Newsletter', prefsNewsletterHint: 'Nouveautés et accès anticipé', prefsSubscribe: 'S’inscrire',
+            prefsPassword: 'Changer le mot de passe', prefsPasswordHint: 'Sécurité du compte', prefsManage: 'Gérer',
+            prefsNewPw: 'Nouveau mot de passe', prefsConfirmPw: 'Confirmer le mot de passe', prefsUpdatePw: 'Mettre à jour', prefsUpdating: 'Mise à jour…',
+            prefsPwShort: 'Le mot de passe doit contenir au moins 6 caractères.', prefsPwMismatch: 'Les mots de passe ne correspondent pas.', prefsPwUnavailable: 'Le changement de mot de passe est indisponible pour le moment.',
+            prefsPhone: 'Numéro de téléphone', prefsPhoneNone: 'Aucun numéro enregistré', prefsPhoneField: 'Téléphone, avec l’indicatif', prefsEdit: 'Modifier', prefsAdd: 'Ajouter',
+            prefsSaveNumber: 'Enregistrer', prefsSaving: 'Enregistrement…', prefsCancel: 'Annuler', prefsPhoneSaved: 'Numéro enregistré.', prefsPhoneCleared: 'Numéro supprimé.',
+            prefsPhoneInvalid: 'Veuillez saisir un numéro de téléphone valide.', prefsSession: 'Session', prefsSignOut: 'Se déconnecter'
+        });
+        Object.assign(translations.it, {
+            prefsBack: 'Torna al menu', prefsTitle: 'Preferenze', prefsGate: 'Enter the Void', prefsGateHint: 'Riproduci l’ingresso cinematografico all’apertura',
+            prefsPreorder: 'Accesso al preordine', prefsPreorderHint: 'Riserva il prossimo drop', prefsOpen: 'Apri',
+            prefsNewsletter: 'Newsletter', prefsNewsletterHint: 'Novità e accesso anticipato', prefsSubscribe: 'Iscriviti',
+            prefsPassword: 'Cambia password', prefsPasswordHint: 'Sicurezza dell’account', prefsManage: 'Gestisci',
+            prefsNewPw: 'Nuova password', prefsConfirmPw: 'Conferma la nuova password', prefsUpdatePw: 'Aggiorna password', prefsUpdating: 'Aggiornamento…',
+            prefsPwShort: 'La password deve avere almeno 6 caratteri.', prefsPwMismatch: 'Le password non coincidono.', prefsPwUnavailable: 'Il cambio password non è disponibile al momento.',
+            prefsPhone: 'Numero di telefono', prefsPhoneNone: 'Nessun numero aggiunto', prefsPhoneField: 'Telefono, con prefisso', prefsEdit: 'Modifica', prefsAdd: 'Aggiungi',
+            prefsSaveNumber: 'Salva numero', prefsSaving: 'Salvataggio…', prefsCancel: 'Annulla', prefsPhoneSaved: 'Numero salvato.', prefsPhoneCleared: 'Numero rimosso.',
+            prefsPhoneInvalid: 'Inserisci un numero di telefono valido.', prefsSession: 'Sessione', prefsSignOut: 'Esci'
+        });
+        Object.assign(translations.de, {
+            prefsBack: 'Zurück zum Menü', prefsTitle: 'Präferenzen', prefsGate: 'Enter the Void', prefsGateHint: 'Den filmischen Einstieg beim Laden abspielen',
+            prefsPreorder: 'Vorbestellzugang', prefsPreorderHint: 'Den nächsten Drop reservieren', prefsOpen: 'Öffnen',
+            prefsNewsletter: 'Newsletter', prefsNewsletterHint: 'Drop-Updates & früher Zugang', prefsSubscribe: 'Abonnieren',
+            prefsPassword: 'Passwort ändern', prefsPasswordHint: 'Kontosicherheit', prefsManage: 'Verwalten',
+            prefsNewPw: 'Neues Passwort', prefsConfirmPw: 'Neues Passwort bestätigen', prefsUpdatePw: 'Passwort aktualisieren', prefsUpdating: 'Wird aktualisiert…',
+            prefsPwShort: 'Das Passwort muss mindestens 6 Zeichen haben.', prefsPwMismatch: 'Die Passwörter stimmen nicht überein.', prefsPwUnavailable: 'Die Passwortänderung ist gerade nicht verfügbar.',
+            prefsPhone: 'Telefonnummer', prefsPhoneNone: 'Noch keine Nummer hinterlegt', prefsPhoneField: 'Telefon, mit Ländervorwahl', prefsEdit: 'Bearbeiten', prefsAdd: 'Hinzufügen',
+            prefsSaveNumber: 'Nummer speichern', prefsSaving: 'Wird gespeichert…', prefsCancel: 'Abbrechen', prefsPhoneSaved: 'Telefonnummer gespeichert.', prefsPhoneCleared: 'Telefonnummer entfernt.',
+            prefsPhoneInvalid: 'Bitte geben Sie eine gültige Telefonnummer ein.', prefsSession: 'Sitzung', prefsSignOut: 'Abmelden'
+        });
         // Your details (the account folio).
         Object.assign(translations.en, {
             pfTitle: 'Your details', pfFullName: 'Full name', pfAddress1: 'Address line 1', pfAddress2: 'Address line 2 (optional)',
@@ -17977,6 +18335,7 @@
                 // The fit archive renders its table and fit names from JS, so
                 // it has to be re-rendered rather than re-labelled in place.
                 if (typeof window.voidFitArchiveRefresh === 'function') window.voidFitArchiveRefresh();
+                if (typeof window.voidPrefsRefresh === 'function') window.voidPrefsRefresh();
                 // The account folio composes its sign-in line in JS.
                 if (typeof window.voidProfileRefresh === 'function') window.voidProfileRefresh();
             };
@@ -19224,6 +19583,9 @@
 
             mobileMenuBackdrop.addEventListener('click', () => setMobileMenu(false));
 
+            // Preferences (a child layer of the drawer) closes the drawer with it.
+            window.voidMenu = { close: () => setMobileMenu(false), isOpen: () => document.body.classList.contains('mobile-menu-open') };
+
             // Single-open accordion: gold is only meaningful as an active state
             // if exactly one category can ever be wearing it.
             menuGroups.forEach((group) => {
@@ -19240,7 +19602,7 @@
             // own handler — scroll, pre-order, product — still runs). Category
             // toggles, the language row and the region control are excluded:
             // all are meant to be used while the drawer stays open.
-            mobileMenu.querySelectorAll('a, button:not(.mm-cat):not(.language-option):not(.mm-region-row):not(.mm-switch)').forEach((el) => {
+            mobileMenu.querySelectorAll('a, button:not(.mm-cat):not(.language-option):not(.mm-region-row):not(.mm-switch):not([data-dock="settings"])').forEach((el) => {
                 el.addEventListener('click', () => setMobileMenu(false));
             });
 
@@ -19255,6 +19617,7 @@
 
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape' || !document.body.classList.contains('mobile-menu-open')) return;
+                if (document.body.classList.contains('prefs-open')) return;   // Preferences takes this Escape
                 setMobileMenu(false);
                 focusElementSafely(navMenuToggle);
             });
@@ -25761,7 +26124,7 @@
             }
             window.voidModalOpen = openModal;
             window.voidModalClose = closeModal;
-            document.querySelectorAll('.void-modal').forEach((modal) => {
+            document.querySelectorAll('.void-modal:not(.void-prefs-modal)').forEach((modal) => {
                 modal.addEventListener('mousedown', (e) => { if (e.target === modal) closeModal(modal); });
                 modal.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', () => closeModal(modal)));
             });
@@ -25769,7 +26132,7 @@
                 const open = document.querySelector('.void-modal.active');
                 if (!open) return;
                 if (e.key === 'Escape') {
-                    closeModal(open);
+                    if (!open.classList.contains('void-prefs-modal')) closeModal(open);
                 } else if (e.key === 'Tab') {
                     const items = focusables(open);
                     if (!items.length) { e.preventDefault(); return; }
@@ -25781,8 +26144,14 @@
 
             const profileModal = document.getElementById('voidProfile');
             const settingsModal = document.getElementById('voidSettings');
+            const prefsPanel = settingsModal ? settingsModal.querySelector('.void-prefs') : null;
+            const prefsEdge = settingsModal ? settingsModal.querySelector('.void-prefs-edge') : null;
+            const prefsBack = document.getElementById('voidPrefsBack');
+            const prefsClose = document.getElementById('voidPrefsClose');
             const gateSwitch = document.getElementById('voidSetGate');
+            const gatePreview = document.getElementById('voidPrefsPreview');
             const pwForm = document.getElementById('voidSetPwForm');
+            const pwToggle = settingsModal ? settingsModal.querySelector('[data-set-action="password"]') : null;
             const pwNew = document.getElementById('voidSetPwNew');
             const pwConfirm = document.getElementById('voidSetPwConfirm');
             const pwSave = document.getElementById('voidSetPwSave');
@@ -25792,41 +26161,138 @@
             const phoneInput = document.getElementById('voidSetPhone');
             const phoneSave = document.getElementById('voidSetPhoneSave');
             const phoneMsg = document.getElementById('voidSetPhoneMsg');
+            const phoneEdit = document.getElementById('voidSetPhoneEdit');
+            const phoneCancel = document.getElementById('voidSetPhoneCancel');
+            const phoneEditor = document.getElementById('voidSetPhoneEditor');
+            const phoneValue = document.getElementById('voidSetPhoneValue');
+            // The page's dictionary when it is loaded; English otherwise.
+            const PREFS_EN = {
+                prefsSaving: 'Saving…', prefsSaveNumber: 'Save number', prefsPhoneSaved: 'Phone number saved.', prefsPhoneCleared: 'Phone number cleared.',
+                prefsPhoneInvalid: 'Please enter a valid phone number.', prefsPhoneNone: 'No number added yet', prefsEdit: 'Edit', prefsAdd: 'Add',
+                prefsUpdating: 'Updating…', prefsUpdatePw: 'Update password', prefsPwShort: 'Password must be at least 6 characters.',
+                prefsPwMismatch: 'The passwords do not match.', prefsPwUnavailable: 'Password change is unavailable right now.',
+                prefsSignedIn: 'Signed in', pfSignedOutTitle: 'Signed out', pfSignedOutBody: 'You have been signed out on this device.'
+            };
+            const tp = (key) => { let s = (typeof t === 'function') ? t(key) : null; if (!s || s === key) s = PREFS_EN[key] || key; return s; };
+            const savedPhone = () => { try { return localStorage.getItem('void-phone') || ''; } catch (e) { return ''; } };
 
-            function setPhoneMsg(text, ok) {
-                if (!phoneMsg) return;
-                phoneMsg.textContent = text || '';
-                phoneMsg.hidden = !text;
-                phoneMsg.classList.toggle('ok', !!ok);
+            // ── Inline editors: unfold in place, closed ones are inert ──
+            function setUnfold(el, toggle, open) {
+                if (!el) return;
+                el.classList.toggle('is-open', open);
+                el.setAttribute('aria-hidden', open ? 'false' : 'true');
+                if (open) el.removeAttribute('inert'); else el.setAttribute('inert', '');
+                if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) window.setTimeout(() => keepInView(el.closest('.void-prefs-group')), reduce() ? 0 : 440);
             }
+
+            function setNote(el, text, kind) {
+                if (!el) return;
+                el.textContent = text || '';
+                el.hidden = !text;
+                el.dataset.kind = kind || '';
+                if (text) keepInView(el.closest('.void-prefs-group'));
+            }
+            // An editor that opens, or a message that lands, near the bottom of
+            // the scrolling panel is brought fully into view, actions included.
+            function keepInView(el) {
+                if (!el) return;
+                window.requestAnimationFrame(() => { try { el.scrollIntoView({ block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' }); } catch (e) {} });
+            }
+            const setPhoneMsg = (text, ok) => setNote(phoneMsg, text, text ? (ok ? 'ok' : 'error') : '');
+            const setPwMsg = (text, ok) => setNote(pwMsg, text, text ? (ok ? 'ok' : 'error') : '');
+
+            function renderPhoneRow() {
+                const ph = savedPhone();
+                if (phoneValue) phoneValue.textContent = ph || tp('prefsPhoneNone');
+                if (phoneEdit) phoneEdit.textContent = ph ? tp('prefsEdit') : tp('prefsAdd');
+            }
+
+            let phoneFoldTimer = 0;
+            let phoneBusy = false;   // a flag, not :disabled, so focus stays on the button while it saves
+            if (phoneEdit) phoneEdit.addEventListener('click', () => {
+                const open = !phoneEditor.classList.contains('is-open');
+                window.clearTimeout(phoneFoldTimer);
+                setPhoneMsg('', false);
+                if (open && phoneInput) phoneInput.value = savedPhone();
+                setUnfold(phoneEditor, phoneEdit, open);
+                if (open && phoneInput) window.setTimeout(() => { try { phoneInput.focus(); } catch (e) {} }, 60);
+            });
+            if (phoneCancel) phoneCancel.addEventListener('click', () => {
+                setUnfold(phoneEditor, phoneEdit, false);
+                setPhoneMsg('', false);
+                if (phoneInput) phoneInput.removeAttribute('aria-invalid');
+                try { phoneEdit.focus(); } catch (e) {}
+            });
+            if (phoneInput) phoneInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); phoneSave.click(); } });
             if (phoneSave) phoneSave.addEventListener('click', async () => {
+                if (phoneBusy) return;
                 const val = (phoneInput && phoneInput.value || '').trim();
-                if (val && !/^[+()\-\s0-9]{6,20}$/.test(val)) { setPhoneMsg('Please enter a valid phone number.', false); return; }
-                phoneSave.disabled = true; phoneSave.textContent = 'Saving…';
-                try { localStorage.setItem('void-phone', val); } catch (e) {}
+                if (val && !/^[+()\-\s0-9]{6,20}$/.test(val)) {
+                    setPhoneMsg(tp('prefsPhoneInvalid'), false);
+                    phoneInput.setAttribute('aria-invalid', 'true');
+                    try { phoneInput.focus(); } catch (e) {}
+                    return;
+                }
+                phoneInput.removeAttribute('aria-invalid');
+                phoneBusy = true; phoneSave.setAttribute('aria-busy', 'true'); phoneSave.setAttribute('aria-disabled', 'true'); phoneSave.textContent = tp('prefsSaving');
+                setNote(phoneMsg, tp('prefsSaving'), 'busy');
+                let stored = true;
+                try { localStorage.setItem('void-phone', val); } catch (e) { stored = false; }
                 try { if (typeof window.voidUpdatePhone === 'function') await window.voidUpdatePhone(val); } catch (e) {}
-                setPhoneMsg(val ? 'Phone number saved.' : 'Phone number cleared.', true);
-                phoneSave.disabled = false; phoneSave.textContent = 'Save number';
+                phoneBusy = false; phoneSave.removeAttribute('aria-busy'); phoneSave.removeAttribute('aria-disabled'); phoneSave.textContent = tp('prefsSaveNumber');
+                if (!stored) { setPhoneMsg(tp('prefsPhoneInvalid'), false); return; }
+                renderPhoneRow();
+                setPhoneMsg(val ? tp('prefsPhoneSaved') : tp('prefsPhoneCleared'), true);
+                // The editor folds once the confirmation has been read; focus
+                // returns to the row's own control.
+                phoneFoldTimer = window.setTimeout(() => {
+                    if (!phoneEditor.classList.contains('is-open')) return;
+                    const hadFocus = phoneEditor.contains(document.activeElement);
+                    setUnfold(phoneEditor, phoneEdit, false);
+                    if (hadFocus) { try { phoneEdit.focus(); } catch (e) {} }
+                }, 1300);
             });
 
-            function setPwMsg(text, ok) {
-                if (!pwMsg) return;
-                pwMsg.textContent = text || '';
-                pwMsg.hidden = !text;
-                pwMsg.classList.toggle('ok', !!ok);
-            }
             if (pwSave) pwSave.addEventListener('click', async () => {
                 const a = (pwNew && pwNew.value) || '';
                 const b = (pwConfirm && pwConfirm.value) || '';
-                if (a.length < 6) { setPwMsg('Password must be at least 6 characters.', false); return; }
-                if (a !== b) { setPwMsg('The passwords do not match.', false); return; }
-                pwSave.disabled = true; pwSave.textContent = 'Updating…';
-                let res = { ok: false, message: 'Password change is unavailable right now.' };
-                try { if (typeof window.voidUpdatePassword === 'function') res = await window.voidUpdatePassword(a); } catch (e) { res = { ok: false, message: 'Could not update the password.' }; }
+                if (a.length < 6) { setPwMsg(tp('prefsPwShort'), false); return; }
+                if (a !== b) { setPwMsg(tp('prefsPwMismatch'), false); return; }
+                pwSave.disabled = true; pwSave.textContent = tp('prefsUpdating');
+                let res = { ok: false, message: tp('prefsPwUnavailable') };
+                try { if (typeof window.voidUpdatePassword === 'function') res = await window.voidUpdatePassword(a); } catch (e) { res = { ok: false, message: tp('prefsPwUnavailable') }; }
                 setPwMsg(res.message, res.ok);
                 if (res.ok && pwNew && pwConfirm) { pwNew.value = ''; pwConfirm.value = ''; }
-                pwSave.disabled = false; pwSave.textContent = 'Update password';
+                pwSave.disabled = false; pwSave.textContent = tp('prefsUpdatePw');
             });
+
+            // ── Enter the Void preview: the canonical emblem on black, gilded
+            //    while the sequence is on. A change animates; opening shows the
+            //    saved state at once. ──
+            let gildAnim = null;
+            function setGild(active, animate) {
+                if (!gatePreview) return;
+                const gold = gatePreview.querySelector('.vpg-gold'), sheen = gatePreview.querySelector('.vpg-sheen');
+                if (gildAnim) { gildAnim.forEach((a) => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); gildAnim = null; }
+                gatePreview.classList.toggle('is-gilded', active);
+                if (!animate || reduce() || typeof gold.animate !== 'function') {
+                    gold.style.clipPath = active ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)';
+                    sheen.style.opacity = '0';
+                    return;
+                }
+                const from = gold.style.clipPath || (active ? 'inset(0 100% 0 0)' : 'inset(0 0% 0 0)');
+                const to = active ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)';
+                const ms = active ? 1150 : 720;
+                gildAnim = [
+                    gold.animate([{ clipPath: from }, { clipPath: to }], { duration: ms, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' }),
+                    sheen.animate(active
+                        ? [{ opacity: 0, transform: 'translateX(-60%)' }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.8 }, { opacity: 0, transform: 'translateX(60%)' }]
+                        : [{ opacity: 0, transform: 'translateX(60%)' }, { opacity: 0.6, offset: 0.25 }, { opacity: 0, transform: 'translateX(-60%)' }],
+                        { duration: ms, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' })
+                ];
+                gildAnim[0].finished.then(() => { gold.style.clipPath = to; }).catch(() => {});
+            }
 
             function currentThemeMode() {
                 if (document.body.classList.contains('mode-cart')) return 'cart';
@@ -25834,8 +26300,9 @@
                 return 'full';
             }
             function syncSettings() {
-                const mode = currentThemeMode();
-                if (gateSwitch) gateSwitch.setAttribute('aria-checked', window.voidEntrySequence.get() ? 'true' : 'false');
+                const active = window.voidEntrySequence.get();
+                if (gateSwitch) gateSwitch.setAttribute('aria-checked', active ? 'true' : 'false');
+                setGild(active, false);
                 // Signed-in state (Supabase account or local email).
                 Promise.resolve(typeof window.voidGetIdentity === 'function' ? window.voidGetIdentity() : null).then((id) => {
                     const who = id ? (id.email || id.name) : null;
@@ -25844,12 +26311,160 @@
                         if (who && signedInAs) signedInAs.textContent = who;
                     }
                 });
-                if (pwForm) pwForm.hidden = true;
+                setUnfold(pwForm, pwToggle, false);
                 setPwMsg('', false);
-                // Load the saved phone number for this device.
-                if (phoneInput) { let ph = ''; try { ph = localStorage.getItem('void-phone') || ''; } catch (e) {} phoneInput.value = ph; }
+                window.clearTimeout(phoneFoldTimer);
+                setUnfold(phoneEditor, phoneEdit, false);
+                if (phoneInput) { phoneInput.value = savedPhone(); phoneInput.removeAttribute('aria-invalid'); }
                 setPhoneMsg('', false);
+                renderPhoneRow();
             }
+            window.voidPrefsRefresh = () => { renderPhoneRow(); };
+
+            // ── Preferences as a layer of the Menu ───────────────────────────
+            // Opening from Settings keeps the drawer open beneath, veiled and
+            // inert, with its backdrop and scroll lock carrying straight on:
+            // one backdrop, one lock. A fine gold edge appears at the centre,
+            // the shutters part on the house's mechanical curve (the size
+            // guide's), and the heading and groups follow on a short stagger.
+            // Back to Menu runs the shutters home briskly and hands the drawer
+            // back at once, focus on Settings; Close takes both layers down
+            // together and returns focus to the Menu trigger. Escape dismisses
+            // one layer at a time.
+            const voidPrefs = (function () {
+                const MECH = 'cubic-bezier(0.45, 0, 0.25, 1)';
+                const ARRIVE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+                const OPEN = 'inset(0% 0% 0% 0%)', SHUT = 'inset(0% 50% 0% 50%)';
+                const S = { open: false, child: false, opener: null, anims: [], rise: [], gen: 0, timer: 0 };
+                const menu = document.getElementById('mobileMenu');
+                const menuToggle = document.getElementById('navMenuToggle');
+                const menuIsOpen = () => document.body.classList.contains('mobile-menu-open') && !document.body.classList.contains('mobile-menu-closing');
+
+                function stop() {
+                    S.anims.forEach((a) => { try { a.commitStyles(); } catch (e) {} a.cancel(); });
+                    S.anims = [];
+                    // The stagger is never committed: an interrupted rise would
+                    // otherwise leave its opacity: 0 written inline for good.
+                    S.rise.forEach((a) => a.cancel());
+                    S.rise = [];
+                    if (settingsModal) settingsModal.querySelectorAll('[data-prefs-in]').forEach((el) => { el.style.opacity = ''; el.style.transform = ''; });
+                    window.clearTimeout(S.timer);
+                }
+
+                function shutter(to, ms, delay) {
+                    if (!prefsPanel || typeof prefsPanel.animate !== 'function') return null;
+                    const from = prefsPanel.style.clipPath || (to === OPEN ? SHUT : OPEN);
+                    const share = (v) => v === OPEN ? '0%' : '50%';
+                    const a = prefsPanel.animate([{ clipPath: from }, { clipPath: to }], { duration: ms, delay, easing: MECH, fill: 'both' });
+                    S.anims.push(a);
+                    if (prefsEdge) {
+                        const lf = from === OPEN ? '0%' : '50%';
+                        S.anims.push(prefsEdge.animate([
+                            { left: lf, right: lf, opacity: to === OPEN ? 0 : 1 },
+                            { left: lf, right: lf, opacity: 1, offset: delay ? Math.min(0.4, delay / (ms + delay)) : 0.05 },
+                            { left: share(to), right: share(to), opacity: to === OPEN ? 1 : 0.9, offset: 0.92 },
+                            { left: share(to), right: share(to), opacity: 0 }
+                        ], { duration: ms + delay, easing: 'linear', fill: 'both' }));
+                    }
+                    return a;
+                }
+
+                function open(opener) {
+                    if (!settingsModal || S.open) return;
+                    const gen = ++S.gen;
+                    stop();
+                    S.open = true;
+                    settingsModal.classList.remove('is-leaving');
+                    S.child = menuIsOpen();
+                    S.opener = opener || null;
+                    syncSettings();
+                    settingsModal.classList.toggle('is-standalone', !S.child);
+                    if (prefsBack) prefsBack.hidden = !S.child;
+                    if (S.child && menu) { menu.setAttribute('inert', ''); document.body.classList.add('prefs-open'); }
+                    else document.body.classList.add('void-auth-open');
+                    settingsModal.classList.add('active');
+                    settingsModal.setAttribute('aria-hidden', 'false');
+
+                    if (!reduce() && prefsPanel && typeof prefsPanel.animate === 'function') {
+                        prefsPanel.style.clipPath = SHUT;
+                        shutter(OPEN, 520, 110);
+                        Array.prototype.slice.call(settingsModal.querySelectorAll('[data-prefs-in]'))
+                            .filter((el) => !el.hidden)
+                            .forEach((el, i) => S.rise.push(el.animate(
+                                [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+                                { duration: 420, delay: 380 + i * 60, easing: ARRIVE, fill: 'backwards' })));
+                    } else if (prefsPanel) {
+                        prefsPanel.style.clipPath = '';
+                    }
+                    window.requestAnimationFrame(() => {
+                        if (gen !== S.gen) return;
+                        const first = (S.child && prefsBack && !prefsBack.hidden) ? prefsBack : prefsClose;
+                        try { first.focus({ preventScroll: true }); } catch (e) {}
+                    });
+                }
+
+                function finish(gen) {
+                    if (gen !== S.gen) return;
+                    stop();
+                    settingsModal.classList.remove('active', 'is-leaving');
+                    settingsModal.setAttribute('aria-hidden', 'true');
+                    if (prefsPanel) prefsPanel.style.clipPath = '';
+                    const authEl = document.getElementById('voidAuth');
+                    if (!document.querySelector('.void-modal.active') && !(authEl && authEl.classList.contains('active'))) document.body.classList.remove('void-auth-open');
+                }
+
+                function dismiss(ms) {
+                    const gen = ++S.gen;
+                    S.open = false;
+                    stop();
+                    settingsModal.classList.add('is-leaving');
+                    if (reduce() || !prefsPanel || typeof prefsPanel.animate !== 'function') { finish(gen); return; }
+                    const a = shutter(SHUT, ms, 0);
+                    S.timer = window.setTimeout(() => finish(gen), ms + 30);
+                    if (a) a.finished.then(() => finish(gen)).catch(() => {});
+                }
+
+                // ← Back to Menu: the drawer is live again at once, Settings focused.
+                function back() {
+                    if (!S.open) return;
+                    if (!S.child) { closeAll(); return; }
+                    if (menu) menu.removeAttribute('inert');
+                    document.body.classList.remove('prefs-open');
+                    const settingsItem = (S.opener && S.opener.isConnected) ? S.opener : (menu && menu.querySelector('[data-dock="settings"]'));
+                    dismiss(260);
+                    if (settingsItem) { try { settingsItem.focus({ preventScroll: true }); } catch (e) {} }
+                }
+
+                // × Close: both layers in one movement, back to the page.
+                function closeAll() {
+                    if (!S.open) return;
+                    const wasChild = S.child;
+                    if (menu) menu.removeAttribute('inert');
+                    document.body.classList.remove('prefs-open');
+                    dismiss(300);
+                    if (wasChild && window.voidMenu) window.voidMenu.close();
+                    if (menuToggle && menuToggle.getClientRects().length) { try { menuToggle.focus({ preventScroll: true }); } catch (e) {} }
+                    else if (S.opener && S.opener.isConnected && S.opener.getClientRects().length) { try { S.opener.focus({ preventScroll: true }); } catch (e) {} }
+                }
+
+                if (prefsBack) prefsBack.addEventListener('click', back);
+                if (prefsClose) prefsClose.addEventListener('click', closeAll);
+                // Pointer outside the panel dismisses one layer, as Escape does.
+                // preventDefault keeps the browser from moving focus to the page
+                // on this mousedown, which would undo Back's return to Settings.
+                if (settingsModal) settingsModal.addEventListener('mousedown', (e) => { if (e.target === settingsModal && S.open) { e.preventDefault(); back(); } });
+                // Captured ahead of the Menu's and the generic modal's handlers,
+                // so one Escape is one layer.
+                document.addEventListener('keydown', (e) => {
+                    if (e.key !== 'Escape' || !S.open) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    back();
+                }, true);
+
+                return { open, back, closeAll, isOpen: () => S.open };
+            })();
+            window.voidPrefs = voidPrefs;
 
             // Delegated from the document so the header's Account control — and
             // any future entry point — reaches the same actions.
@@ -25874,8 +26489,7 @@
                     }
                     openModal(profileModal);
                 } else if (action === 'settings') {
-                    syncSettings();
-                    openModal(settingsModal);
+                    voidPrefs.open(btn);
                 }
             });
 
@@ -25889,36 +26503,55 @@
                 // aria-checked on click would flip it the wrong way.
                 window.voidEntrySequence.onChange((active) => {
                     gateSwitch.setAttribute('aria-checked', active ? 'true' : 'false');
+                    setGild(active, settingsModal && settingsModal.classList.contains('active'));
                 });
                 gateSwitch.addEventListener('click', () => {
                     window.voidEntrySequence.set(gateSwitch.getAttribute('aria-checked') !== 'true');
                 });
             }
 
-            // Settings action buttons.
+            // Settings action buttons. The two that lead somewhere else close
+            // Preferences and the Menu first, like any other Menu choice.
+            function afterLayersClose(fn) {
+                const body = document.body;
+                if (!body.classList.contains('mobile-menu-open') && !body.classList.contains('void-auth-open')) { fn(); return; }
+                const mo = new MutationObserver(() => {
+                    if (body.classList.contains('mobile-menu-open')) return;
+                    mo.disconnect();
+                    window.setTimeout(fn, 60);
+                });
+                mo.observe(body, { attributes: true, attributeFilter: ['class'] });
+                window.setTimeout(() => { mo.disconnect(); fn(); }, 1400);
+            }
             if (settingsModal) settingsModal.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-set-action]');
                 if (!b) return;
                 const action = b.getAttribute('data-set-action');
                 if (action === 'preorder') {
-                    closeModal(settingsModal);
-                    const trg = document.querySelector('[data-preorder-trigger]');
-                    if (trg) trg.click();
+                    voidPrefs.closeAll();
+                    const trg = document.querySelector('.collection-preorder-trigger[data-preorder-trigger]') || document.querySelector('[data-preorder-trigger]');
+                    let done = false;
+                    afterLayersClose(() => { if (done) return; done = true; if (trg) trg.click(); });
                 } else if (action === 'newsletter') {
-                    closeModal(settingsModal);
-                    const sec = document.getElementById('newsletter');
-                    const email = document.getElementById('newsletterEmail');
-                    if (sec) sec.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'center' });
-                    if (email) window.setTimeout(() => { try { email.focus(); } catch (e) {} }, 500);
+                    voidPrefs.closeAll();
+                    let done = false;
+                    afterLayersClose(() => {
+                        if (done) return; done = true;
+                        const sec = document.getElementById('newsletter');
+                        const email = document.getElementById('newsletterEmail');
+                        if (sec) sec.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'center' });
+                        if (email) window.setTimeout(() => { try { email.focus({ preventScroll: true }); } catch (err) {} }, 600);
+                    });
                 } else if (action === 'password') {
-                    if (pwForm) {
-                        pwForm.hidden = !pwForm.hidden;
-                        if (!pwForm.hidden) { setPwMsg('', false); if (pwNew) { try { pwNew.focus(); } catch (e) {} } }
-                    }
+                    const open = !pwForm.classList.contains('is-open');
+                    setUnfold(pwForm, pwToggle, open);
+                    setPwMsg('', false);
+                    if (open && pwNew) window.setTimeout(() => { try { pwNew.focus(); } catch (err) {} }, 60);
                 } else if (action === 'signout') {
                     Promise.resolve(typeof window.voidSignOut === 'function' ? window.voidSignOut() : null).then(() => {
                         syncSettings();
-                        if (typeof window.voidToast === 'function') window.voidToast('Signed out', 'You have been signed out on this device.');
+                        if (typeof window.voidToast === 'function') window.voidToast(tp('pfSignedOutTitle'), tp('pfSignedOutBody'));
+                        try { prefsClose.focus({ preventScroll: true }); } catch (err) {}
                     });
                 }
             });
