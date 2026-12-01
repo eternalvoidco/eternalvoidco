@@ -55,9 +55,14 @@
     caret-color: var(--void-accent, #c7a96c);
 }
 
-/* Applied only while our caret is on this field, and removed on blur. */
+/* Applied only while our caret is on this field, and removed on blur.
+   !important because this is the one rule that must win: any field that sets
+   its own caret-color (a dialog's input styles, an :-webkit-autofill rule)
+   would otherwise outrank a single class and bring the native caret back
+   beside ours — two vertical lines at the insertion point. The colour of the
+   native caret when ours is NOT running is still each field's own. */
 .void-caret-host {
-    caret-color: transparent;
+    caret-color: transparent !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13359,27 +13359,43 @@
             background: radial-gradient(118% 92% at 0% 100%, rgba(5, 5, 4, 0.74) 0%, rgba(5, 5, 4, 0.48) 36%, rgba(5, 5, 4, 0) 72%);
             pointer-events: none;
         }
+        /* The brand lockup: the canonical emblem over the storefront's own
+           ETERNAL VOID wordmark. There is no standalone wordmark file — it
+           exists only inside assets/ev-eternalvoid.png — so it was cut from
+           that lockup once (assets/account/wordmark-eternal-void.png, its ink
+           plus 2px, the soft alpha halo steepened) and is painted here in ivory
+           through a mask. No webfont reproduces it: the closest Cormorant or
+           Bodoni setting overlaps its letters by under half.
+           Optical centring: the emblem's ink box is centred in its file, but
+           its weight is not — the heavy E pulls its centre of mass to 42.6% of
+           the width. The wordmark is centred on the midpoint of the two
+           (46.4%), the point the eye takes as the emblem's middle. The gap is
+           measured ink to ink: 15% of the emblem's width. */
         .void-folio-brand {
+            --em: clamp(60px, 5.6vw, 88px);
+            --wm: calc(var(--em) * 2.05);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: clamp(12px, 1.6vh, 18px);
+            align-items: flex-start;
             width: fit-content;
             color: var(--void-white);
         }
-        .void-folio-emblem { display: block; width: clamp(60px, 5.6vw, 88px); height: auto; }
+        .void-folio-emblem {
+            display: block;
+            width: var(--em);
+            height: auto;
+            margin-left: calc(var(--wm) / 2 - var(--em) * 0.464);
+        }
         .void-folio-wordmark {
-            /* The tracking's trailing space is taken back so the word centres
-               under the emblem and its left edge is the block's left edge. */
-            margin-right: -0.44em;
-            font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
-            font-size: clamp(12px, 1.12vw, 17px);
-            font-weight: 400;
-            letter-spacing: 0.44em;
-            line-height: 1;
-            text-transform: uppercase;
-            color: rgba(245, 242, 236, 0.92);
-            white-space: nowrap;
+            display: block;
+            width: var(--wm);
+            height: calc(var(--wm) * 73 / 717);
+            /* ink-to-ink gap, less the emblem's empty bottom (29/500 of its
+               height) and the mask's 2px top margin */
+            margin-top: calc(var(--em) * 0.15 - var(--em) * 500 / 594 * 0.058 - var(--wm) * 2 / 717);
+            background-color: rgba(245, 242, 236, 0.94);
+            -webkit-mask: url('/assets/account/wordmark-eternal-void.png') center / 100% 100% no-repeat;
+            mask: url('/assets/account/wordmark-eternal-void.png') center / 100% 100% no-repeat;
         }
         .void-folio-id { max-width: 100%; }
         .void-folio-name.is-long { font-size: clamp(1.3rem, 1.7vw, 1.75rem); }
@@ -13448,14 +13464,22 @@
             scrollbar-width: thin;
             scrollbar-color: rgba(199, 169, 108, 0.5) transparent;
         }
+        /* Set like the storefront's chapter names (.collection-chapter-name):
+           Cormorant Garamond 500, tracked. Cormorant runs small on the body,
+           so the size is a step up from the chapter scale; the tracking is
+           eased from 0.12em to 0.07em because a two-word title at this size
+           would otherwise come apart; the line height keeps the descenders
+           (the g of Angaben) inside the line, as the chapter names do. */
         .void-folio-title {
-            margin: 0 0 clamp(18px, 3.2vh, 34px);
+            margin: 0 0 clamp(16px, 3vh, 30px);
             padding-right: 52px;
-            font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
-            font-size: clamp(2.4rem, 4.6vw, 4.5rem);
-            font-weight: 400;
-            line-height: 1.04;
-            letter-spacing: -0.005em;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.7rem, 4.9vw, 4.6rem);
+            font-weight: 500;
+            line-height: 1.12;
+            letter-spacing: 0.07em;
+            font-kerning: normal;
+            font-feature-settings: 'kern' 1, 'liga' 1;
             color: var(--void-white);
         }
         .void-folio .void-profile-form { margin: 0; }
@@ -13551,11 +13575,13 @@
             border-radius: 0;
             background: linear-gradient(100deg, #ad8f5c 0%, #d2ba89 30%, #e9d8b0 54%, #d4b982 76%, #b09159 100%);
             color: #16130e;
+            /* The storefront's uppercase button type (.void-auth-submit):
+               Jost 600, tracked 0.2em; the label stays translated. */
             font-family: 'Jost', sans-serif;
-            font-size: clamp(1rem, 1.2vw, 1.15rem);
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
             box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.4);
         }
         .void-folio .void-folio-save:hover,
@@ -13619,7 +13645,7 @@
             .void-modal-panel.void-folio { --folio-max-h: calc(100dvh - 24px); }
             .void-modal.void-folio-modal { padding-top: 12px; padding-bottom: 12px; }
             .void-folio-sheet { padding-top: 34px; padding-bottom: 30px; }
-            .void-folio-title { font-size: clamp(2.3rem, 4vw, 3.6rem); margin-bottom: 16px; }
+            .void-folio-title { font-size: clamp(2.5rem, 4.3vw, 3.8rem); margin-bottom: 14px; }
             .void-folio .void-pf-grid,
             .void-folio .void-pf-pair { row-gap: 10px; }
             .void-folio-foot { margin-top: 24px; }
@@ -13656,9 +13682,11 @@
             .void-folio-photo { object-position: 72% 40%; }
             .void-folio-cloth::after { top: 0; height: auto; background: linear-gradient(90deg, rgba(5, 5, 4, 0.8) 0%, rgba(5, 5, 4, 0.56) 46%, rgba(5, 5, 4, 0) 80%); }
             .void-folio-name.is-long { font-size: 1.2rem; }
-            .void-folio-brand { flex-direction: row; align-items: center; gap: 12px; }
-            .void-folio-emblem { width: 38px; }
-            .void-folio-wordmark { font-size: 10.5px; letter-spacing: 0.4em; margin-right: -0.4em; }
+            /* Side by side in the shallow header: the same two marks, the
+               wordmark set on the emblem's optical middle line. */
+            .void-folio-brand { --em: 38px; --wm: 112px; flex-direction: row; align-items: center; gap: 12px; }
+            .void-folio-emblem { margin-left: 0; }
+            .void-folio-wordmark { margin-top: 2px; }
             .void-folio-name { font-size: 1.4rem; }
             .void-folio-method { margin-top: 0.15rem; font-size: 0.88rem; }
             .void-folio-guest { font-size: 0.98rem; max-width: none; }
@@ -13672,7 +13700,7 @@
                 border-left: 0;
                 border-top: 1px solid rgba(199, 169, 108, 0.3);
             }
-            .void-folio-title { font-size: clamp(2rem, 9vw, 2.5rem); margin-bottom: 14px; padding-right: 0; }
+            .void-folio-title { font-size: clamp(2.3rem, 10.4vw, 2.8rem); letter-spacing: 0.06em; line-height: 1.1; margin-bottom: 12px; padding-right: 0; }
             .void-folio .void-pf-grid,
             .void-folio .void-pf-pair { row-gap: 12px; }
             .void-folio-foot { margin-top: 26px; }
@@ -14206,7 +14234,7 @@
     </script>
     <!-- The house typing mark. Deferred: it enhances fields that already
          work without it, and never blocks first paint. -->
-    <link rel="stylesheet" href="/assets/void-smooth-caret.css?v=20260916a">
+    <link rel="stylesheet" href="/assets/void-smooth-caret.css?v=20261201a">
     <script defer src="/assets/void-smooth-caret.js?v=20260916a"></script>
     <!-- THE PASSAGE. The header's EV for Artists link is a door rather than a
          page load: one near-black panel crosses the viewport, the route
@@ -16275,7 +16303,7 @@
         });
         Object.assign(translations.de, {
             pfTitle: 'Ihre Angaben', pfFullName: 'Vollständiger Name', pfAddress1: 'Adresszeile 1', pfAddress2: 'Adresszeile 2 (optional)',
-            pfCity: 'Stadt', pfPostcode: 'Postleitzahl', pfCountry: 'Land', pfCountryPlaceholder: 'Land suchen…', pfPhone: 'Telefon (optional)', pfAddress1Placeholder: 'Straße und Hausnummer', pfAddress2Placeholder: 'Wohnung, Etage usw.', pfPhonePlaceholder: 'Telefonnummer hinzufügen',
+            pfCity: 'Stadt', pfPostcode: 'Postleitzahl', pfCountry: 'Land', pfCountryPlaceholder: 'Land suchen…', pfPhone: 'Telefon (optional)', pfAddress1Placeholder: 'Straße und Hausnummer', pfAddress2Placeholder: 'Wohnung, Etage usw.', pfPhonePlaceholder: 'Nummer hinzufügen',
             pfSave: 'Angaben speichern', pfSaving: 'Wird gespeichert…', pfViewAccount: 'Vollständiges Konto ansehen', pfSignOut: 'Abmelden', pfSignIn: 'Anmelden',
             pfSigninNote: 'Melden Sie sich an, um diese Angaben auf allen Ihren Geräten zu speichern.',
             pfGuestNote: 'Speichern Sie Ihre Lieferdaten für einen schnelleren, diskreten Checkout.',
