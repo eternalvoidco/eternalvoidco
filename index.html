@@ -13186,35 +13186,316 @@
             text-align: left;
         }
 
-        /* Profile shipping form */
-        .void-profile-form { margin-top: 1.4rem; text-align: left; }
-        .void-pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 0.9rem; margin-bottom: 1.3rem; }
-        .void-pf-full { grid-column: 1 / -1; }
-        .void-pf-field { display: flex; flex-direction: column; gap: 0.35rem; }
-
-        .void-pf-field label {
-            color: var(--void-gold-soft);
-            font-size: 0.56rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
+        /* ── Your details: the atelier folio ──────────────────────────────────
+           One wide dialog in two leaves: embroidered cloth carrying the
+           customer's identity (36%), and a matte editing surface for their
+           details (64%). Square corners, one faint warm-grey perimeter, a fine
+           gold divider. The storefront stays visible behind a dark scrim. On a
+           phone the cloth becomes a shallow header above the form and the
+           whole folio is the one scroll area. The overrides are written as
+           .void-modal-panel.void-folio so they outrank the generic panel. */
+        .void-modal.void-folio-modal {
+            padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px));
+            background: rgba(3, 3, 2, 0.72);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
         }
+        .void-modal-panel.void-folio {
+            --folio-line: rgba(214, 204, 186, 0.18);
+            --folio-rule: rgba(245, 242, 236, 0.24);
+            --folio-focus: rgba(222, 199, 148, 0.95);
+            --folio-label: rgba(216, 192, 138, 0.86);
+            --folio-pad: clamp(28px, 4.6vw, 72px);
+            --folio-max-h: calc(100dvh - 32px);
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+            width: min(87vw, 1450px);
+            max-height: var(--folio-max-h);
+            padding: 0;
+            overflow: hidden;
+            text-align: left;
+            border: 1px solid var(--folio-line);
+            border-radius: 0;
+            background: #090807;
+            box-shadow: 0 40px 120px rgba(0, 0, 0, 0.66);
+            /* One short fade and a slight settle, on the whole folio. */
+            transform: translateY(10px);
+            transition: transform 0.42s var(--ease-lux), opacity 0.3s ease;
+        }
+        .void-modal.active .void-modal-panel.void-folio { transform: none; }
 
-        .void-pf-field label span { color: rgba(245, 242, 236, 0.35); letter-spacing: 0.06em; }
+        .void-folio-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 4;
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: rgba(245, 242, 236, 0.82);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .void-folio-close svg { width: 24px; height: 24px; }
+        .void-folio-close:hover { color: var(--void-gold-soft); }
+        .void-folio-close:focus-visible { outline: 1px solid var(--folio-focus); outline-offset: -4px; color: var(--void-gold-soft); }
 
-        .void-pf-field input {
+        /* The cloth. The photograph is decorative and fills the leaf edge to
+           edge; the emblem, wordmark and customer text sit over it on their
+           own. The crop keeps the raised fold sweeping up to the right with the
+           embroidery strongest on the right and the cloth quiet behind the
+           emblem. */
+        .void-folio-cloth {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 32px;
+            min-height: 0;
+            padding: clamp(40px, 8vh, 78px) clamp(30px, 4vw, 60px) clamp(34px, 6.5vh, 62px);
+            background: #050504;
+        }
+        .void-folio-photo {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
             width: 100%;
-            background: rgba(8, 8, 8, 0.8);
-            border: 1px solid rgba(199, 169, 108, 0.28);
-            color: var(--void-white);
-            font-family: 'Jost', sans-serif;
-            font-size: 0.86rem;
-            padding: 0.6rem 0.7rem;
-            border-radius: 6px;
-            outline: none;
-            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+            height: 100%;
+            object-fit: cover;
+            object-position: 72% 50%;
+            pointer-events: none;
+            user-select: none;
         }
+        /* A localized shade under the customer block only, so the text reads
+           over the cloth while the embroidery elsewhere keeps its gold. */
+        .void-folio-cloth::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 56%;
+            z-index: -1;
+            background: radial-gradient(118% 92% at 0% 100%, rgba(5, 5, 4, 0.74) 0%, rgba(5, 5, 4, 0.48) 36%, rgba(5, 5, 4, 0) 72%);
+            pointer-events: none;
+        }
+        .void-folio-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(12px, 1.6vh, 18px);
+            width: fit-content;
+            color: var(--void-white);
+        }
+        .void-folio-emblem { display: block; width: clamp(60px, 5.6vw, 88px); height: auto; }
+        .void-folio-wordmark {
+            /* The tracking's trailing space is taken back so the word centres
+               under the emblem and its left edge is the block's left edge. */
+            margin-right: -0.44em;
+            font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
+            font-size: clamp(12px, 1.12vw, 17px);
+            font-weight: 400;
+            letter-spacing: 0.44em;
+            line-height: 1;
+            text-transform: uppercase;
+            color: rgba(245, 242, 236, 0.92);
+            white-space: nowrap;
+        }
+        .void-folio-id { max-width: 100%; }
+        .void-folio-name.is-long { font-size: clamp(1.3rem, 1.7vw, 1.75rem); }
+        .void-folio-name {
+            margin: 0;
+            font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
+            font-size: clamp(1.55rem, 2.2vw, 2.25rem);
+            font-weight: 400;
+            line-height: 1.14;
+            color: var(--void-white);
+            overflow-wrap: anywhere;
+        }
+        .void-folio-method,
+        .void-folio-guest,
+        .void-folio-note {
+            margin: 0.45rem 0 0;
+            font-family: 'Jost', sans-serif;
+            font-size: clamp(0.92rem, 1vw, 1.02rem);
+            font-weight: 400;
+            line-height: 1.5;
+            color: rgba(245, 242, 236, 0.86);
+        }
+        .void-folio-guest { margin-top: 0; max-width: 26ch; font-size: clamp(1rem, 1.2vw, 1.15rem); color: var(--void-white); }
+        .void-folio-note { max-width: 26ch; color: rgba(245, 242, 236, 0.72); font-size: 0.9rem; }
+        .void-folio-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-top: clamp(14px, 2.4vh, 24px);
+        }
+        .void-folio-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3em;
+            min-height: 44px;
+            margin: -4px 0;
+            padding: 0 2px;
+            border: 0;
+            background: none;
+            color: rgba(245, 242, 236, 0.92);
+            font-family: 'Jost', sans-serif;
+            font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            text-decoration: underline;
+            text-decoration-color: rgba(245, 242, 236, 0.5);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.42em;
+            cursor: pointer;
+            transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        }
+        .void-folio-action[hidden] { display: none; }
+        .void-folio-action:hover { color: var(--void-gold-soft); text-decoration-color: currentColor; }
+        .void-folio-action:focus-visible { outline: 1px solid var(--folio-focus); outline-offset: 2px; color: var(--void-gold-soft); }
+        .void-folio-arrow { font-size: 0.95em; text-decoration: none; }
 
-        .void-pf-field input:focus { border-color: rgba(199, 169, 108, 0.7); box-shadow: 0 0 0 2px rgba(199, 169, 108, 0.1); }
+        /* The editing surface. */
+        .void-folio-sheet {
+            position: relative;
+            min-width: 0;
+            max-height: calc(var(--folio-max-h) - 2px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: clamp(40px, 7.4vh, 70px) var(--folio-pad) clamp(34px, 6.4vh, 62px);
+            border-left: 1px solid rgba(199, 169, 108, 0.3);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(199, 169, 108, 0.5) transparent;
+        }
+        .void-folio-title {
+            margin: 0 0 clamp(18px, 3.2vh, 34px);
+            padding-right: 52px;
+            font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
+            font-size: clamp(2.4rem, 4.6vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: -0.005em;
+            color: var(--void-white);
+        }
+        .void-folio .void-profile-form { margin: 0; }
+        .void-folio .void-pf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 2.3vh, 24px); margin: 0; }
+        .void-folio .void-pf-pair {
+            display: grid;
+            /* Paired while both columns can hold a label and a value; a narrow
+               phone or a long translation stacks them. */
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
+            gap: clamp(10px, 2.3vh, 24px) clamp(20px, 4vw, 68px);
+            align-items: start;   /* a message under one field must not stretch its neighbour */
+        }
+        .void-folio .void-pf-field { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .void-folio .void-pf-field label {
+            color: var(--folio-label);
+            font-family: 'Jost', sans-serif;
+            font-size: clamp(0.88rem, 0.98vw, 1.02rem);
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: 0.01em;
+            text-transform: none;
+        }
+        .void-folio .void-pf-field input {
+            width: 100%;
+            min-height: 46px;
+            padding: 6px 2px 8px;
+            border: 0;
+            border-bottom: 1px solid var(--folio-rule);
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: var(--void-white);
+            caret-color: var(--void-gold-soft);
+            font-family: 'Jost', sans-serif;
+            font-size: max(16px, clamp(1rem, 1.3vw, 1.24rem));
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .void-folio .void-pf-field input::placeholder { color: rgba(245, 242, 236, 0.4); opacity: 1; }
+        .void-folio .void-pf-field input:focus { border-bottom-color: var(--folio-focus); box-shadow: 0 1px 0 var(--folio-focus); }
+        .void-folio .void-pf-field input[aria-invalid="true"] { border-bottom-color: #e0a090; box-shadow: 0 1px 0 #e0a090; }
+        .void-folio .void-pf-field input:-webkit-autofill,
+        .void-folio .void-pf-field input:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--void-white);
+            -webkit-box-shadow: 0 0 0 100px #090807 inset;
+            transition: background-color 9999s ease 0s;
+        }
+        .void-folio .void-pf-country input { padding-right: 30px; }
+        .void-pf-chevron {
+            position: absolute;
+            right: 2px;
+            bottom: 13px;
+            width: 20px;
+            height: 20px;
+            color: rgba(245, 242, 236, 0.74);
+            pointer-events: none;
+        }
+        .void-pf-msg { margin: 6px 0 0; font-family: 'Jost', sans-serif; font-size: 0.86rem; line-height: 1.4; color: #e8aa98; }
+        .void-pf-msg[hidden] { display: none; }
+
+        .void-folio-foot {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 14px 24px;
+            margin-top: clamp(26px, 6vh, 58px);
+        }
+        .void-folio-status {
+            flex: 1 1 14rem;
+            margin: 0;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            color: rgba(245, 242, 236, 0.76);
+        }
+        .void-folio-status:empty { display: none; }
+        .void-folio-status[data-kind="error"] { color: #e8aa98; }
+        /* The clearest action in the dialog: satin champagne, dark lettering,
+           square corners. Hover keeps the house behaviour — the fill empties to
+           an outlined button — and saving dims it while it works. */
+        .void-folio .void-folio-save {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            width: auto;
+            min-width: min(100%, 21rem);
+            min-height: 56px;
+            padding: 0 2rem;
+            border: 1px solid rgba(231, 212, 166, 0.7);
+            border-radius: 0;
+            background: linear-gradient(100deg, #ad8f5c 0%, #d2ba89 30%, #e9d8b0 54%, #d4b982 76%, #b09159 100%);
+            color: #16130e;
+            font-family: 'Jost', sans-serif;
+            font-size: clamp(1rem, 1.2vw, 1.15rem);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: none;
+            box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.4);
+        }
+        .void-folio .void-folio-save:hover,
+        .void-folio .void-folio-save:focus-visible {
+            background: transparent;
+            color: var(--void-gold-soft);
+            border-color: rgba(216, 192, 138, 0.9);
+            box-shadow: 0 0 26px rgba(199, 169, 108, 0.2), 0 10px 26px rgba(0, 0, 0, 0.42);
+            transform: translateY(-1px);
+        }
+        .void-folio .void-folio-save:focus-visible { outline: 1px solid var(--folio-focus); outline-offset: 3px; }
+        .void-folio .void-folio-save:disabled { cursor: progress; opacity: 0.72; transform: none; }
 
         /* Country type-ahead (mirrors the pre-order country list). */
         .void-pf-country { position: relative; }
@@ -13243,8 +13524,9 @@
             display: flex;
             align-items: center;
             gap: 0.55rem;
-            padding: 0.5rem 0.6rem;
-            font-size: 0.84rem;
+            padding: 0.6rem 0.65rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 1rem;
             color: rgba(245, 242, 236, 0.85);
             cursor: pointer;
             transition: background 0.16s ease, color 0.16s ease;
@@ -13258,163 +13540,71 @@
 
         .void-pf-suggest li .country-flag { width: 1.35rem; height: 0.86rem; flex: 0 0 auto; }
 
-        /* ── VOID member card (ProfileCard, re-imagined in gold/monochrome) ── */
-        .void-pcard { margin: 1.3rem 0 0.4rem; }
-        .void-pcard[hidden] { display: none; }
-
-        .void-pcard-wrap {
-            position: relative;
-            perspective: 700px;
-            --px: 50%;
-            --py: 50%;
-            --rx: 0deg;
-            --ry: 0deg;
+        /* Laptop heights: the same folio with a tighter vertical rhythm, so the
+           close control, every field and Save details fit without scrolling
+           at 720px; the editing surface scrolls on its own if it ever must. */
+        @media (min-width: 721px) and (max-height: 780px) {
+            .void-modal-panel.void-folio { --folio-max-h: calc(100dvh - 24px); }
+            .void-modal.void-folio-modal { padding-top: 12px; padding-bottom: 12px; }
+            .void-folio-sheet { padding-top: 34px; padding-bottom: 30px; }
+            .void-folio-title { font-size: clamp(2.3rem, 4vw, 3.6rem); margin-bottom: 16px; }
+            .void-folio .void-pf-grid,
+            .void-folio .void-pf-pair { row-gap: 10px; }
+            .void-folio-foot { margin-top: 24px; }
+            .void-folio-cloth { padding-top: 34px; padding-bottom: 30px; }
         }
 
-        .void-pcard-glow {
-            position: absolute;
-            inset: -14px;
-            z-index: 0;
-            pointer-events: none;
-            border-radius: 20px;
-            background: radial-gradient(circle at var(--px) var(--py), rgba(199, 169, 108, 0.4) 0%, transparent 55%);
-            filter: blur(28px);
-            opacity: 0;
-            transition: opacity 0.35s ease;
-        }
-
-        .void-pcard-wrap:hover .void-pcard-glow { opacity: 1; }
-
-        .void-pcard-shell { position: relative; z-index: 1; }
-
-        .void-pcard-inner {
-            position: relative;
-            overflow: hidden;
-            height: 208px;
-            border-radius: 16px;
-            border: 1px solid rgba(199, 169, 108, 0.42);
-            background:
-                radial-gradient(120% 90% at 50% -10%, rgba(199, 169, 108, 0.16), transparent 55%),
-                linear-gradient(160deg, rgba(26, 22, 15, 0.98), rgba(6, 6, 6, 0.99));
-            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(245, 242, 236, 0.06);
-            transform: rotateX(var(--rx)) rotateY(var(--ry));
-            transform-style: preserve-3d;
-            transition: transform 0.5s var(--ease-lux);
-        }
-
-        .void-pcard-wrap.pc-tilting .void-pcard-inner { transition: transform 0.09s linear; }
-
-        .void-pcard-shine {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: radial-gradient(circle at var(--px) var(--py), rgba(245, 232, 202, 0.2) 0%, transparent 46%);
-            mix-blend-mode: screen;
-            opacity: 0;
-            transition: opacity 0.35s ease;
-        }
-
-        .void-pcard-wrap:hover .void-pcard-shine { opacity: 1; }
-
-        .void-pcard-emblem {
-            position: absolute;
-            inset: 0 0 44px;
-            display: grid;
-            place-items: center;
-            transform: translateZ(26px);
-        }
-
-        .void-pcard-emblem img {
-            width: 90px;
-            height: auto;
-            opacity: 0.94;
-            transform: translateX(4%);
-            filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.6));
-        }
-
-        .void-pcard-bar {
-            position: absolute;
-            left: 12px;
-            right: 12px;
-            bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 11px;
-            border-radius: 11px;
-            background: rgba(18, 16, 12, 0.5);
-            border: 1px solid rgba(199, 169, 108, 0.28);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            transform: translateZ(42px);
-        }
-
-        .void-pcard-provider {
-            width: 34px;
-            height: 34px;
-            flex: 0 0 auto;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            color: var(--void-gold-soft);
-            border: 1px solid rgba(199, 169, 108, 0.4);
-            background: radial-gradient(circle at 50% 30%, rgba(30, 27, 20, 0.95), rgba(8, 8, 8, 0.95));
-        }
-
-        .void-pcard-provider svg { width: 16px; height: 16px; }
-
-        .void-pcard-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-
-        .void-pcard-handle {
-            font-size: 0.84rem;
-            color: var(--void-white);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .void-pcard-status {
-            font-size: 0.6rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--void-gold-soft);
-        }
-
-        .void-pcard-btn {
-            flex: 0 0 auto;
-            padding: 0.52rem 0.9rem;
-            border-radius: 7px;
-            border: 1px solid rgba(199, 169, 108, 0.5);
-            background: rgba(14, 12, 8, 0.6);
-            color: var(--void-gold-soft);
-            font-family: 'Jost', sans-serif;
-            font-size: 0.58rem;
-            font-weight: 600;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: border-color 0.24s ease, background 0.24s ease, color 0.24s ease;
-        }
-
-        .void-pcard-btn:hover,
-        .void-pcard-btn:focus-visible {
-            border-color: rgba(199, 169, 108, 0.95);
-            background: rgba(24, 19, 10, 0.85);
-            color: var(--void-gold-bright);
-            outline: none;
-        }
-
-        html.reduce-motion .void-pcard-inner { transform: none !important; transition: none; }
-
-        .void-pf-note {
-            margin: 0.9rem 0 0;
-            color: rgba(245, 242, 236, 0.55);
-            font-size: 0.74rem;
-            line-height: 1.5;
-        }
-
-        @media (max-width: 600px) {
-            .void-pf-grid { grid-template-columns: 1fr; }
+        /* Phone: the cloth becomes a shallow identity header and the folio is
+           the one scroll area; the close control stays pinned at its top. */
+        @media (max-width: 720px) {
+            .void-modal.void-folio-modal { padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px)); }
+            .void-modal-panel.void-folio {
+                --folio-max-h: calc(100dvh - 16px);
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+            }
+            .void-folio-close {
+                position: sticky;
+                top: 0;
+                flex: 0 0 auto;
+                align-self: flex-end;
+                margin: 0 0 -48px;
+                background: rgba(5, 5, 4, 0.5);
+            }
+            .void-folio-cloth {
+                flex: 0 0 auto;
+                display: grid;
+                gap: 12px;
+                padding: 18px 22px 12px;
+            }
+            .void-folio-photo { object-position: 72% 40%; }
+            .void-folio-cloth::after { top: 0; height: auto; background: linear-gradient(90deg, rgba(5, 5, 4, 0.8) 0%, rgba(5, 5, 4, 0.56) 46%, rgba(5, 5, 4, 0) 80%); }
+            .void-folio-name.is-long { font-size: 1.2rem; }
+            .void-folio-brand { flex-direction: row; align-items: center; gap: 12px; }
+            .void-folio-emblem { width: 38px; }
+            .void-folio-wordmark { font-size: 10.5px; letter-spacing: 0.4em; margin-right: -0.4em; }
+            .void-folio-name { font-size: 1.4rem; }
+            .void-folio-method { margin-top: 0.15rem; font-size: 0.88rem; }
+            .void-folio-guest { font-size: 0.98rem; max-width: none; }
+            .void-folio-note { font-size: 0.85rem; margin-top: 0.2rem; }
+            .void-folio-actions { flex-direction: row; flex-wrap: wrap; column-gap: 22px; margin-top: 4px; }
+            .void-folio-action { min-height: 40px; margin: 0; font-size: 0.95rem; }
+            .void-folio-sheet {
+                max-height: none;
+                overflow: visible;
+                padding: 22px 22px 26px;
+                border-left: 0;
+                border-top: 1px solid rgba(199, 169, 108, 0.3);
+            }
+            .void-folio-title { font-size: clamp(2rem, 9vw, 2.5rem); margin-bottom: 14px; padding-right: 0; }
+            .void-folio .void-pf-grid,
+            .void-folio .void-pf-pair { row-gap: 12px; }
+            .void-folio-foot { margin-top: 26px; }
+            .void-folio .void-folio-save { width: 100%; min-width: 0; justify-content: center; }
         }
 
         html.reduce-motion .void-auth,
@@ -13644,7 +13834,9 @@
             transition: opacity 0.4s var(--ease-lux), visibility 0.4s var(--ease-lux);
         }
 
-        .void-modal.active { opacity: 1; visibility: visible; pointer-events: auto; }
+        /* Visible at once on open, so focus can move into the dialog on its
+           first frame; hidden only after the fade on close. */
+        .void-modal.active { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.4s var(--ease-lux), visibility 0s; }
 
         .void-modal-panel {
             position: relative;
@@ -15605,71 +15797,86 @@
 
     <!-- VOID dock -->
 
-    <!-- Profile modal (shipping details) -->
-    <div class="void-modal" id="voidProfile" aria-hidden="true">
-        <div class="void-modal-panel void-modal-lg" role="dialog" aria-modal="true" aria-labelledby="voidProfileTitle">
-            <button type="button" class="void-modal-close" data-close-modal aria-label="Close">✕</button>
-            <p class="void-auth-eyebrow" id="voidProfileEyebrow">Profile</p>
-            <h2 class="void-modal-title" id="voidProfileTitle">Your Details</h2>
+    <!-- Profile modal (shipping details) — the atelier folio.
+         Left: the customer's identity over embroidered cloth (the photograph is
+         decorative; the emblem and wordmark are drawn separately over it).
+         Right: their details on a matte editing surface. Same ids, form, save
+         handler, country type-ahead and sign-out as before; the open/close,
+         focus trap and focus return live in the generic modal code. -->
+    <div class="void-modal void-folio-modal" id="voidProfile" aria-hidden="true">
+        <div class="void-modal-panel void-folio" role="dialog" aria-modal="true" aria-labelledby="voidProfileTitle">
+            <button type="button" class="void-folio-close" data-close-modal aria-label="Close" data-i18n-aria-label="closeLabel">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+            </button>
 
-            <!-- Member card (React Bits ProfileCard, re-imagined in VOID colours) -->
-            <div class="void-pcard" id="voidProfileCard" hidden>
-                <div class="void-pcard-wrap" id="voidPcardWrap">
-                    <div class="void-pcard-glow" aria-hidden="true"></div>
-                    <div class="void-pcard-shell" id="voidPcardShell">
-                        <div class="void-pcard-inner">
-                            <div class="void-pcard-shine" aria-hidden="true"></div>
-                            <div class="void-pcard-emblem" aria-hidden="true"><img src="/assets/ev-emblem.png?v=20260714c" alt="" width="594" height="500"></div>
-                            <div class="void-pcard-bar">
-                                <span class="void-pcard-provider" id="voidPcardProvider" aria-hidden="true"></span>
-                                <span class="void-pcard-id">
-                                    <span class="void-pcard-handle" id="voidPcardHandle">@member</span>
-                                    <span class="void-pcard-status" id="voidPcardStatus">Signed in</span>
-                                </span>
-                                <button type="button" class="void-pcard-btn" id="voidPcardBtn">Sign out</button>
+            <aside class="void-folio-cloth">
+                <img class="void-folio-photo" alt="" aria-hidden="true" decoding="async" loading="lazy"
+                     src="/assets/account/folio-cloth-900.webp"
+                     srcset="/assets/account/folio-cloth-600.webp 600w, /assets/account/folio-cloth-900.webp 900w, /assets/account/folio-cloth-1024.webp 1024w"
+                     sizes="(max-width: 720px) 100vw, 36vw" width="1024" height="1536">
+                <div class="void-folio-brand" aria-hidden="true">
+                    <img class="void-folio-emblem" src="/assets/ev-emblem.png?v=20260714c" alt="" width="594" height="500">
+                    <span class="void-folio-wordmark">Eternal Void</span>
+                </div>
+                <div class="void-folio-id">
+                    <p class="void-folio-name" id="voidFolioName" hidden></p>
+                    <p class="void-folio-method" id="voidFolioMethod" hidden></p>
+                    <p class="void-folio-guest" id="voidProfileWho" data-i18n="pfGuestNote">Save your shipping details for a faster, private checkout.</p>
+                    <p class="void-folio-note" id="voidProfileSignin" data-i18n="pfSigninNote">Sign in to save these details to your account across devices.</p>
+                    <div class="void-folio-actions">
+                        <a class="void-folio-action" id="voidProfileAccountLink" href="/account.html" hidden><span data-i18n="pfViewAccount">View full account</span> <span class="void-folio-arrow" aria-hidden="true">&#8599;</span></a>
+                        <button type="button" class="void-folio-action" id="voidPcardBtn" hidden data-i18n="pfSignOut">Sign out</button>
+                        <button type="button" class="void-folio-action" id="voidProfileSigninBtn" data-i18n="pfSignIn">Sign in</button>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="void-folio-sheet">
+                <h2 class="void-folio-title" id="voidProfileTitle" data-i18n="pfTitle">Your details</h2>
+                <form class="void-profile-form" id="voidProfileForm" novalidate>
+                    <div class="void-pf-grid">
+                        <div class="void-pf-field void-pf-full">
+                            <label for="pfName" data-i18n="pfFullName">Full name</label>
+                            <input type="text" id="pfName" autocomplete="name" spellcheck="false" data-autofocus>
+                        </div>
+                        <div class="void-pf-field void-pf-full">
+                            <label for="pfAddr1" data-i18n="pfAddress1">Address line 1</label>
+                            <input type="text" id="pfAddr1" autocomplete="address-line1" spellcheck="false" placeholder="Street address" data-i18n-placeholder="pfAddress1Placeholder">
+                        </div>
+                        <div class="void-pf-field void-pf-full">
+                            <label for="pfAddr2" data-i18n="pfAddress2">Address line 2 (optional)</label>
+                            <input type="text" id="pfAddr2" autocomplete="address-line2" spellcheck="false" placeholder="Apartment, suite, etc." data-i18n-placeholder="pfAddress2Placeholder">
+                        </div>
+                        <div class="void-pf-pair">
+                            <div class="void-pf-field">
+                                <label for="pfCity" data-i18n="pfCity">City</label>
+                                <input type="text" id="pfCity" autocomplete="address-level2" spellcheck="false">
+                            </div>
+                            <div class="void-pf-field">
+                                <label for="pfPostcode" data-i18n="pfPostcode">Postcode</label>
+                                <input type="text" id="pfPostcode" autocomplete="postal-code" spellcheck="false">
+                            </div>
+                        </div>
+                        <div class="void-pf-pair">
+                            <div class="void-pf-field void-pf-country">
+                                <label for="pfCountry" data-i18n="pfCountry">Country</label>
+                                <input type="text" id="pfCountry" autocomplete="off" spellcheck="false" placeholder="Type to search…" data-i18n-placeholder="pfCountryPlaceholder" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pfCountrySuggest">
+                                <svg class="void-pf-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                                <ul class="void-pf-suggest" id="pfCountrySuggest" role="listbox" aria-label="Country suggestions" hidden></ul>
+                            </div>
+                            <div class="void-pf-field">
+                                <label for="pfPhone" data-i18n="pfPhone">Phone (optional)</label>
+                                <input type="tel" id="pfPhone" autocomplete="tel" inputmode="tel" placeholder="Add phone number" data-i18n-placeholder="pfPhonePlaceholder" aria-describedby="pfPhoneMsg">
+                                <p class="void-pf-msg" id="pfPhoneMsg" hidden></p>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <p class="void-modal-sub" id="voidProfileWho">Save your shipping details for a faster, private checkout.</p>
-            <p class="void-pf-note" id="voidProfileAccountWrap" hidden><a class="void-auth-link" id="voidProfileAccountLink" href="/account.html">View full account &rarr;</a></p>
-            <form class="void-profile-form" id="voidProfileForm" novalidate>
-                <div class="void-pf-grid">
-                    <div class="void-pf-field void-pf-full">
-                        <label for="pfName">Full name</label>
-                        <input type="text" id="pfName" autocomplete="name">
+                    <div class="void-folio-foot">
+                        <p class="void-folio-status" id="voidProfileStatus" role="status" aria-live="polite"></p>
+                        <button type="submit" class="void-auth-submit void-folio-save" id="voidProfileSave" data-i18n="pfSave">Save details</button>
                     </div>
-                    <div class="void-pf-field void-pf-full">
-                        <label for="pfAddr1">Address line 1</label>
-                        <input type="text" id="pfAddr1" autocomplete="address-line1">
-                    </div>
-                    <div class="void-pf-field void-pf-full">
-                        <label for="pfAddr2">Address line 2 <span>(optional)</span></label>
-                        <input type="text" id="pfAddr2" autocomplete="address-line2">
-                    </div>
-                    <div class="void-pf-field">
-                        <label for="pfCity">City</label>
-                        <input type="text" id="pfCity" autocomplete="address-level2">
-                    </div>
-                    <div class="void-pf-field">
-                        <label for="pfPostcode">Postcode</label>
-                        <input type="text" id="pfPostcode" autocomplete="postal-code">
-                    </div>
-                    <div class="void-pf-field void-pf-country">
-                        <label for="pfCountry">Country</label>
-                        <input type="text" id="pfCountry" autocomplete="off" spellcheck="false" placeholder="Type to search…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pfCountrySuggest">
-                        <ul class="void-pf-suggest" id="pfCountrySuggest" role="listbox" aria-label="Country suggestions" hidden></ul>
-                    </div>
-                    <div class="void-pf-field">
-                        <label for="pfPhone">Phone <span>(optional)</span></label>
-                        <input type="tel" id="pfPhone" autocomplete="tel">
-                    </div>
-                </div>
-                <button type="submit" class="void-auth-submit">Save details</button>
-                <p class="void-pf-note" id="voidProfileSignin" hidden>Sign in to save these details to your account across devices. <button type="button" class="void-auth-link" id="voidProfileSigninBtn">Sign in</button></p>
-            </form>
+                </form>
+            </section>
         </div>
     </div>
 
@@ -15940,6 +16147,59 @@
         Object.assign(translations.fr, { selectLanguage: 'Sélectionner la langue', countryOther: 'Autre', countryTheme: 'Thème pays', switchCountryTheme: 'Changer le thème pays' });
         Object.assign(translations.it, { selectLanguage: 'Seleziona lingua', countryOther: 'Altro', countryTheme: 'Tema paese', switchCountryTheme: 'Cambia tema paese' });
         Object.assign(translations.de, { selectLanguage: 'Sprache auswählen', countryOther: 'Andere', countryTheme: 'Länder-Theme', switchCountryTheme: 'Länder-Theme wechseln' });
+        // Your details (the account folio).
+        Object.assign(translations.en, {
+            pfTitle: 'Your details', pfFullName: 'Full name', pfAddress1: 'Address line 1', pfAddress2: 'Address line 2 (optional)',
+            pfCity: 'City', pfPostcode: 'Postcode', pfCountry: 'Country', pfCountryPlaceholder: 'Type to search…', pfPhone: 'Phone (optional)', pfAddress1Placeholder: 'Street address', pfAddress2Placeholder: 'Apartment, suite, etc.', pfPhonePlaceholder: 'Add phone number',
+            pfSave: 'Save details', pfSaving: 'Saving…', pfViewAccount: 'View full account', pfSignOut: 'Sign out', pfSignIn: 'Sign in',
+            pfSigninNote: 'Sign in to save these details to your account across devices.',
+            pfGuestNote: 'Save your shipping details for a faster, private checkout.',
+            pfSignedInWith: 'Signed in with {provider}', pfSignedInEmail: 'Signed in with email', pfSignedIn: 'Signed in',
+            pfPhoneInvalid: 'Please enter a valid phone number.',
+            pfSavedTitle: 'Details saved', pfSavedBody: 'Your shipping details are stored for a faster checkout.',
+            pfSavedLocal: 'Saved on this device. Your account could not be updated just now; please try again later.',
+            pfSaveFailed: 'Your details could not be saved. Please try again.',
+            pfSignedOutTitle: 'Signed out', pfSignedOutBody: 'You have been signed out on this device.'
+        });
+        Object.assign(translations.fr, {
+            pfTitle: 'Vos coordonnées', pfFullName: 'Nom complet', pfAddress1: 'Adresse, ligne 1', pfAddress2: 'Adresse, ligne 2 (facultatif)',
+            pfCity: 'Ville', pfPostcode: 'Code postal', pfCountry: 'Pays', pfCountryPlaceholder: 'Rechercher un pays…', pfPhone: 'Téléphone (facultatif)', pfAddress1Placeholder: 'Numéro et rue', pfAddress2Placeholder: 'Appartement, bâtiment, etc.', pfPhonePlaceholder: 'Ajouter un numéro',
+            pfSave: 'Enregistrer', pfSaving: 'Enregistrement…', pfViewAccount: 'Voir le compte complet', pfSignOut: 'Se déconnecter', pfSignIn: 'Se connecter',
+            pfSigninNote: 'Connectez-vous pour retrouver ces coordonnées sur tous vos appareils.',
+            pfGuestNote: 'Enregistrez vos coordonnées de livraison pour un paiement plus rapide et confidentiel.',
+            pfSignedInWith: 'Connecté avec {provider}', pfSignedInEmail: 'Connecté par e-mail', pfSignedIn: 'Connecté',
+            pfPhoneInvalid: 'Veuillez saisir un numéro de téléphone valide.',
+            pfSavedTitle: 'Coordonnées enregistrées', pfSavedBody: 'Vos coordonnées de livraison sont conservées pour un paiement plus rapide.',
+            pfSavedLocal: 'Enregistré sur cet appareil. Votre compte n’a pas pu être mis à jour pour le moment ; veuillez réessayer plus tard.',
+            pfSaveFailed: 'Vos coordonnées n’ont pas pu être enregistrées. Veuillez réessayer.',
+            pfSignedOutTitle: 'Déconnecté', pfSignedOutBody: 'Vous avez été déconnecté sur cet appareil.'
+        });
+        Object.assign(translations.it, {
+            pfTitle: 'I tuoi dati', pfFullName: 'Nome e cognome', pfAddress1: 'Indirizzo, riga 1', pfAddress2: 'Indirizzo, riga 2 (facoltativo)',
+            pfCity: 'Città', pfPostcode: 'CAP', pfCountry: 'Paese', pfCountryPlaceholder: 'Cerca un paese…', pfPhone: 'Telefono (facoltativo)', pfAddress1Placeholder: 'Via e numero civico', pfAddress2Placeholder: 'Interno, scala, ecc.', pfPhonePlaceholder: 'Aggiungi un numero',
+            pfSave: 'Salva i dati', pfSaving: 'Salvataggio…', pfViewAccount: 'Vedi l’account completo', pfSignOut: 'Esci', pfSignIn: 'Accedi',
+            pfSigninNote: 'Accedi per ritrovare questi dati su tutti i tuoi dispositivi.',
+            pfGuestNote: 'Salva i tuoi dati di spedizione per un pagamento più rapido e riservato.',
+            pfSignedInWith: 'Accesso con {provider}', pfSignedInEmail: 'Accesso con e-mail', pfSignedIn: 'Accesso effettuato',
+            pfPhoneInvalid: 'Inserisci un numero di telefono valido.',
+            pfSavedTitle: 'Dati salvati', pfSavedBody: 'I tuoi dati di spedizione sono salvati per un pagamento più rapido.',
+            pfSavedLocal: 'Salvato su questo dispositivo. Non è stato possibile aggiornare l’account in questo momento; riprova più tardi.',
+            pfSaveFailed: 'Non è stato possibile salvare i tuoi dati. Riprova.',
+            pfSignedOutTitle: 'Disconnesso', pfSignedOutBody: 'Sei stato disconnesso da questo dispositivo.'
+        });
+        Object.assign(translations.de, {
+            pfTitle: 'Ihre Angaben', pfFullName: 'Vollständiger Name', pfAddress1: 'Adresszeile 1', pfAddress2: 'Adresszeile 2 (optional)',
+            pfCity: 'Stadt', pfPostcode: 'Postleitzahl', pfCountry: 'Land', pfCountryPlaceholder: 'Land suchen…', pfPhone: 'Telefon (optional)', pfAddress1Placeholder: 'Straße und Hausnummer', pfAddress2Placeholder: 'Wohnung, Etage usw.', pfPhonePlaceholder: 'Telefonnummer hinzufügen',
+            pfSave: 'Angaben speichern', pfSaving: 'Wird gespeichert…', pfViewAccount: 'Vollständiges Konto ansehen', pfSignOut: 'Abmelden', pfSignIn: 'Anmelden',
+            pfSigninNote: 'Melden Sie sich an, um diese Angaben auf allen Ihren Geräten zu speichern.',
+            pfGuestNote: 'Speichern Sie Ihre Lieferdaten für einen schnelleren, diskreten Checkout.',
+            pfSignedInWith: 'Angemeldet mit {provider}', pfSignedInEmail: 'Angemeldet mit E-Mail', pfSignedIn: 'Angemeldet',
+            pfPhoneInvalid: 'Bitte geben Sie eine gültige Telefonnummer ein.',
+            pfSavedTitle: 'Angaben gespeichert', pfSavedBody: 'Ihre Lieferdaten sind für einen schnelleren Checkout gespeichert.',
+            pfSavedLocal: 'Auf diesem Gerät gespeichert. Ihr Konto konnte gerade nicht aktualisiert werden; bitte versuchen Sie es später erneut.',
+            pfSaveFailed: 'Ihre Angaben konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.',
+            pfSignedOutTitle: 'Abgemeldet', pfSignedOutBody: 'Sie wurden auf diesem Gerät abgemeldet.'
+        });
 
         // Live stock. Every figure in these is genuine availability read from
         // /api/inventory — nothing here is ever shown without it.
@@ -17447,6 +17707,8 @@
                 // The fit archive renders its table and fit names from JS, so
                 // it has to be re-rendered rather than re-labelled in place.
                 if (typeof window.voidFitArchiveRefresh === 'function') window.voidFitArchiveRefresh();
+                // The account folio composes its sign-in line in JS.
+                if (typeof window.voidProfileRefresh === 'function') window.voidProfileRefresh();
             };
 
             if (voidLanguageArmed && changed) voidLanguageSwap.play(apply);
@@ -24771,7 +25033,8 @@
                                 source: 'account',
                                 provider: (u.app_metadata && u.app_metadata.provider) || 'email',
                                 providerId: m.provider_id || m.sub || '',
-                                avatar: m.avatar_url || m.picture || ''
+                                avatar: m.avatar_url || m.picture || '',
+                                shipping: m.shipping || null
                             };
                         }
                     } catch (e) {}
@@ -25019,7 +25282,16 @@
             window.voidAuthOpen = openModal;
             // Save shipping details onto the signed-in account (when connected).
             window.voidUpdateProfileMeta = async function (data) {
-                try { const c = await ensureSupabase(); if (c) await c.auth.updateUser({ data: { shipping: data } }); } catch (e) {}
+                // Reports whether the account took the update, so the folio can say
+                // when details were kept on this device only. No backend: nothing to sync.
+                try {
+                    const c = await ensureSupabase();
+                    if (!c) return { ok: true, synced: false };
+                    const { data: session } = await c.auth.getSession();
+                    if (!session || !session.session) return { ok: true, synced: false };
+                    const { error } = await c.auth.updateUser({ data: { shipping: data } });
+                    return error ? { ok: false, error: error.message } : { ok: true, synced: true };
+                } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
             };
             // Save a contact phone number onto the account metadata (no SMS/verify).
             window.voidUpdatePhone = async function (phone) {
@@ -25165,26 +25437,68 @@
                 const auth = document.getElementById('voidAuth');
                 return !!(auth && auth.classList.contains('active'));
             }
+            // Focus is taken into the dialog on open, held there by Tab, and
+            // handed back to whatever opened it (the Account control) on close.
+            // A field marked data-autofocus is focused only with a fine pointer,
+            // so a phone does not raise its keyboard the moment the dialog opens.
+            const returnFocus = new WeakMap();
+            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+            function focusables(el) {
+                return Array.from(el.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+                    .filter((n) => !n.disabled && !n.closest('[hidden], [inert]') && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+            }
             function openModal(el) {
                 if (!el) return;
+                if (!el.classList.contains('active')) {
+                    const from = document.activeElement;
+                    returnFocus.set(el, from instanceof HTMLElement && from !== document.body ? from : null);
+                }
                 el.classList.add('active');
                 el.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('void-auth-open');
+                const panel = el.querySelector('[role="dialog"], [role="alertdialog"]') || el;
+                let tries = 0;
+                (function place() {
+                    if (!el.classList.contains('active')) return;
+                    const auto = el.querySelector('[data-autofocus]');
+                    const target = (auto && finePointer.matches && !auto.closest('[hidden]')) ? auto : panel;
+                    if (target === panel && !panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
+                    try { target.focus({ preventScroll: true }); } catch (e) {}
+                    // Retried for a few frames in case the dialog is still
+                    // becoming visible (an element mid-transition refuses focus).
+                    if (!el.contains(document.activeElement) && ++tries < 12) window.requestAnimationFrame(place);
+                })();
             }
             function closeModal(el) {
-                if (!el) return;
+                if (!el || !el.classList.contains('active')) return;
                 el.classList.remove('active');
                 el.setAttribute('aria-hidden', 'true');
                 if (!anyModalOpen()) document.body.classList.remove('void-auth-open');
+                const back = returnFocus.get(el);
+                returnFocus.delete(el);
+                if (back && back.isConnected && !back.closest('[hidden], [inert]')) {
+                    try { back.focus({ preventScroll: true }); } catch (e) {}
+                }
+                el.dispatchEvent(new CustomEvent('void-modal-close'));
             }
+            window.voidModalOpen = openModal;
+            window.voidModalClose = closeModal;
             document.querySelectorAll('.void-modal').forEach((modal) => {
                 modal.addEventListener('mousedown', (e) => { if (e.target === modal) closeModal(modal); });
                 modal.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', () => closeModal(modal)));
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key !== 'Escape') return;
                 const open = document.querySelector('.void-modal.active');
-                if (open) closeModal(open);
+                if (!open) return;
+                if (e.key === 'Escape') {
+                    closeModal(open);
+                } else if (e.key === 'Tab') {
+                    const items = focusables(open);
+                    if (!items.length) { e.preventDefault(); return; }
+                    const i = items.indexOf(document.activeElement);
+                    if (e.shiftKey && (i <= 0)) { e.preventDefault(); items[items.length - 1].focus(); }
+                    else if (!e.shiftKey && (i === -1 || i === items.length - 1)) { e.preventDefault(); items[0].focus(); }
+                }
             });
 
             const profileModal = document.getElementById('voidProfile');
@@ -25274,6 +25588,12 @@
                     }
                 } else if (action === 'profile') {
                     if (typeof window.voidProfilePrefill === 'function') window.voidProfilePrefill();
+                    // Opened from the mobile menu, which closes behind the dialog:
+                    // focus goes back to the menu button that stays on screen.
+                    if (btn.closest('#mobileMenu')) {
+                        const toggle = document.getElementById('navMenuToggle');
+                        if (toggle && toggle.getClientRects().length) { try { toggle.focus({ preventScroll: true }); } catch (err) {} }
+                    }
                     openModal(profileModal);
                 } else if (action === 'settings') {
                     syncSettings();
@@ -25360,23 +25680,89 @@
             }
             window.voidUpdateDockAvatar = updateDockAvatar;
 
+            // The page's own dictionary (t) when it is loaded; English otherwise.
+            const EN = {
+                pfGuestNote: 'Save your shipping details for a faster, private checkout.',
+                pfSignedInWith: 'Signed in with {provider}', pfSignedInEmail: 'Signed in with email', pfSignedIn: 'Signed in',
+                pfSaving: 'Saving…', pfSave: 'Save details', pfPhoneInvalid: 'Please enter a valid phone number.',
+                pfSavedTitle: 'Details saved', pfSavedBody: 'Your shipping details are stored for a faster checkout.',
+                pfSavedLocal: 'Saved on this device. Your account could not be updated just now; please try again later.',
+                pfSaveFailed: 'Your details could not be saved. Please try again.',
+                pfSignedOutTitle: 'Signed out', pfSignedOutBody: 'You have been signed out on this device.'
+            };
+            const tr = (key, rep) => {
+                let s = (typeof t === 'function') ? t(key, rep || {}) : null;
+                if (!s || s === key) s = EN[key] || key;
+                return Object.entries(rep || {}).reduce((x, [k, v]) => x.split('{' + k + '}').join(v), s);
+            };
+            const PROVIDER_LABEL = { google: 'Google', facebook: 'Facebook', apple: 'Apple', github: 'GitHub' };
+            const modalEl = document.getElementById('voidProfile');
+            const nameOut = document.getElementById('voidFolioName');
+            const methodOut = document.getElementById('voidFolioMethod');
+            const acctLink = document.getElementById('voidProfileAccountLink');
+            const pcBtn = document.getElementById('voidPcardBtn');
+            const statusEl = document.getElementById('voidProfileStatus');
+            const saveBtn = document.getElementById('voidProfileSave');
+            const phoneEl = document.getElementById('pfPhone');
+            const phoneMsg = document.getElementById('pfPhoneMsg');
+            let lastIdentity = null;
+
+            function closeProfile() {
+                if (typeof window.voidModalClose === 'function') { window.voidModalClose(modalEl); return; }
+                if (modalEl) { modalEl.classList.remove('active'); modalEl.setAttribute('aria-hidden', 'true'); }
+                const auth = document.getElementById('voidAuth');
+                if (!document.querySelector('.void-modal.active') && !(auth && auth.classList.contains('active'))) document.body.classList.remove('void-auth-open');
+            }
+
+            function setStatus(text, kind) {
+                if (!statusEl) return;
+                statusEl.textContent = text || '';
+                statusEl.dataset.kind = kind || '';
+            }
+            function setPhoneError(text) {
+                if (!phoneEl || !phoneMsg) return;
+                phoneMsg.textContent = text || '';
+                phoneMsg.hidden = !text;
+                if (text) { phoneEl.setAttribute('aria-invalid', 'true'); phoneMsg.setAttribute('role', 'alert'); }
+                else { phoneEl.removeAttribute('aria-invalid'); phoneMsg.removeAttribute('role'); }
+            }
+
+            // The identity block on the cloth: the real display name, the real
+            // sign-in method, and the two account actions. Signed out, it keeps
+            // the previous guidance and offers Sign in instead.
+            function renderIdentity(id) {
+                lastIdentity = id;
+                const signed = !!id;
+                const p = signed ? String(id.provider || 'email').toLowerCase() : '';
+                const display = signed ? ((id.name && id.name !== id.email) ? id.name : (id.email || '')) : '';
+                if (nameOut) { nameOut.textContent = display; nameOut.hidden = !signed || !display; nameOut.classList.toggle('is-long', display.length > 24); }
+                if (methodOut) {
+                    methodOut.textContent = !signed ? '' : (PROVIDER_LABEL[p] ? tr('pfSignedInWith', { provider: PROVIDER_LABEL[p] }) : (p === 'email' ? tr('pfSignedInEmail') : tr('pfSignedIn')));
+                    methodOut.hidden = !signed;
+                }
+                if (whoEl) whoEl.hidden = signed;
+                if (signinNote) signinNote.hidden = signed;
+                if (signinBtn) signinBtn.hidden = signed;
+                if (acctLink) acctLink.hidden = !signed;
+                if (pcBtn) pcBtn.hidden = !signed;
+                if (modalEl) modalEl.classList.toggle('is-guest', !signed);
+            }
+            window.voidProfileRefresh = function () { renderIdentity(lastIdentity); if (saveBtn && !saveBtn.disabled) saveBtn.textContent = tr('pfSave'); };
+
             async function prefill() {
                 let id = null;
                 try { id = (typeof window.voidGetIdentity === 'function') ? await window.voidGetIdentity() : null; } catch (e) {}
                 // Only show saved details while signed in. When signed out, every
-                // field is emptied so no previous member's details linger.
-                const data = id ? loadStored() : {};
+                // field is emptied so no previous member's details linger. The
+                // device copy leads; an account copy (saved from another device)
+                // fills in when this device has none.
+                let data = id ? loadStored() : {};
+                if (id && !Object.keys(data).some((k) => data[k]) && id.shipping && typeof id.shipping === 'object') data = id.shipping;
                 FIELDS.forEach((fid) => { const el = document.getElementById(fid); if (el) el.value = (data[fid] != null ? data[fid] : ''); });
-                // When signed in, the member card carries the identity; the plain
-                // "who" line is only shown to signed-out visitors.
-                if (whoEl) {
-                    whoEl.hidden = !!id;
-                    if (!id) whoEl.textContent = 'Save your shipping details for a faster, private checkout.';
-                }
-                populateCard(id);
-                if (signinNote) signinNote.hidden = !!id;
-                const acctWrap = document.getElementById('voidProfileAccountWrap');
-                if (acctWrap) acctWrap.hidden = !id;
+                renderIdentity(id);
+                setStatus('', '');
+                setPhoneError('');
+                if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = tr('pfSave'); saveBtn.removeAttribute('aria-busy'); }
                 if (id && id.name && id.name !== id.email) {
                     const nameEl = document.getElementById('pfName');
                     if (nameEl && !nameEl.value) nameEl.value = id.name;
@@ -25385,78 +25771,20 @@
             }
             window.voidProfilePrefill = prefill;
 
-            // ── Member card: EV emblem avatar + provider-aware handle & icon ──
-            const cardEl = document.getElementById('voidProfileCard');
-            const pcHandle = document.getElementById('voidPcardHandle');
-            const pcStatus = document.getElementById('voidPcardStatus');
-            const pcProvider = document.getElementById('voidPcardProvider');
-            const pcBtn = document.getElementById('voidPcardBtn');
-            const PROVIDER_ICON = {
-                google: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1H12v3.24h5.35c-.5 2.4-2.55 3.68-5.35 3.68A5.92 5.92 0 1 1 12 6.1c1.5 0 2.86.55 3.92 1.55l2.4-2.4A9.35 9.35 0 1 0 12 21.4c5.28 0 8.9-3.7 8.9-8.9 0-.6-.06-1.05-.15-1.4Z"/></svg>',
-                facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.4 8.4h-2V7c0-.66.5-1 1.05-1H15.4V3.3l-2.2-.05C10.6 3.25 9.4 4.9 9.4 7v1.4H7.2v2.9h2.2v8.4h3.4v-8.4h2.3l.3-2.9Z"/></svg>',
-                email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>'
-            };
-            const PROVIDER_LABEL = { google: 'Google', facebook: 'Facebook', email: 'Email' };
-
-            function populateCard(id) {
-                if (!cardEl) return;
-                if (!id) { cardEl.hidden = true; return; }
-                const p = (id.provider || 'email').toLowerCase();
-                let handle;
-                if (p === 'facebook') handle = id.providerId || id.name || id.email;
-                else handle = (id.name && id.name !== id.email) ? id.name : id.email;
-                handle = handle || 'member';
-                if (pcHandle) pcHandle.textContent = (handle.indexOf('@') !== -1) ? handle : ('@' + handle);
-                if (pcStatus) pcStatus.textContent = 'Signed in · ' + (PROVIDER_LABEL[p] || 'Member');
-                if (pcProvider) pcProvider.innerHTML = PROVIDER_ICON[p] || PROVIDER_ICON.email;
-                cardEl.hidden = false;
-            }
-
             if (pcBtn) pcBtn.addEventListener('click', async () => {
                 if (typeof window.voidSignOut === 'function') { try { await window.voidSignOut(); } catch (e) {} }
-                if (typeof window.voidToast === 'function') window.voidToast('Signed out', 'You have been signed out on this device.');
-                const modal = document.getElementById('voidProfile');
-                if (modal) { modal.classList.remove('active'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('void-auth-open'); }
+                if (typeof window.voidToast === 'function') window.voidToast(tr('pfSignedOutTitle'), tr('pfSignedOutBody'));
+                closeProfile();
                 prefill();
             });
 
-            // 3D tilt on hover (VOID re-imagining of the ProfileCard tilt effect).
-            (function initPcardTilt() {
-                const wrap = document.getElementById('voidPcardWrap');
-                const shell = document.getElementById('voidPcardShell');
-                if (!wrap || !shell) return;
-                if (document.documentElement.classList.contains('reduce-motion')) return;
-                shell.addEventListener('pointerenter', () => { wrap.classList.add('pc-tilting'); });
-                shell.addEventListener('pointermove', (e) => {
-                    wrap.classList.add('pc-tilting');
-                    const r = shell.getBoundingClientRect();
-                    const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-                    const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-                    wrap.style.setProperty('--px', (px * 100).toFixed(1) + '%');
-                    wrap.style.setProperty('--py', (py * 100).toFixed(1) + '%');
-                    wrap.style.setProperty('--ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
-                    wrap.style.setProperty('--rx', (-(py - 0.5) * 12).toFixed(2) + 'deg');
-                });
-                shell.addEventListener('pointerleave', () => {
-                    // Drop the fast-follow transition first so the return to flat
-                    // uses the smooth 0.5s ease instead of snapping back.
-                    wrap.classList.remove('pc-tilting');
-                    wrap.style.setProperty('--rx', '0deg');
-                    wrap.style.setProperty('--ry', '0deg');
-                    wrap.style.setProperty('--px', '50%');
-                    wrap.style.setProperty('--py', '50%');
-                });
-            })();
-
             if (signinBtn) signinBtn.addEventListener('click', () => {
-                const modal = document.getElementById('voidProfile');
-                if (modal) { modal.classList.remove('active'); modal.setAttribute('aria-hidden', 'true'); }
+                closeProfile();
                 if (typeof window.voidAuthOpen === 'function') window.voidAuthOpen();
             });
 
             // Remember exactly where the visitor was so account.html's "Back to
             // site" returns them to the same spot.
-            const acctLink = document.getElementById('voidProfileAccountLink');
             if (acctLink) acctLink.addEventListener('click', () => {
                 try { sessionStorage.setItem('void-scroll', String(Math.round(window.scrollY || window.pageYOffset || 0))); } catch (e) {}
             });
@@ -25464,21 +25792,36 @@
             // Reflect the current signed-in state on load (after Supabase settles).
             window.setTimeout(updateDockAvatar, 900);
 
+            if (phoneEl) phoneEl.addEventListener('input', () => { if (phoneMsg && !phoneMsg.hidden) setPhoneError(''); });
+
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
+                if (saveBtn && saveBtn.disabled) return;
                 const data = {};
                 FIELDS.forEach((id) => { const el = document.getElementById(id); if (el) data[id] = el.value.trim(); });
-                try { localStorage.setItem(PKEY, JSON.stringify(data)); } catch (err) {}
-                try { if (typeof window.voidUpdateProfileMeta === 'function') await window.voidUpdateProfileMeta(data); } catch (err) {}
-                if (typeof window.voidToast === 'function') window.voidToast('Details saved', 'Your shipping details are stored for a faster checkout.');
-                const modal = document.getElementById('voidProfile');
-                if (modal) {
-                    modal.classList.remove('active');
-                    modal.setAttribute('aria-hidden', 'true');
-                    const auth = document.getElementById('voidAuth');
-                    const authOpen = auth && auth.classList.contains('active');
-                    if (!document.querySelector('.void-modal.active') && !authOpen) document.body.classList.remove('void-auth-open');
+                // Optional fields stay optional; a phone number, when given, has
+                // to look like one (the same rule as Settings → phone).
+                if (data.pfPhone && !/^[+()\-\s0-9]{6,20}$/.test(data.pfPhone)) {
+                    setPhoneError(tr('pfPhoneInvalid'));
+                    try { phoneEl.focus(); } catch (err) {}
+                    return;
                 }
+                setPhoneError('');
+                setStatus('', '');
+                if (saveBtn) { saveBtn.disabled = true; saveBtn.setAttribute('aria-busy', 'true'); saveBtn.textContent = tr('pfSaving'); }
+                let stored = true, synced = true;
+                try { localStorage.setItem(PKEY, JSON.stringify(data)); } catch (err) { stored = false; }
+                try {
+                    if (typeof window.voidUpdateProfileMeta === 'function') {
+                        const res = await window.voidUpdateProfileMeta(data);
+                        if (res && res.ok === false) synced = false;
+                    }
+                } catch (err) { synced = false; }
+                if (saveBtn) { saveBtn.disabled = false; saveBtn.removeAttribute('aria-busy'); saveBtn.textContent = tr('pfSave'); }
+                if (!stored && !synced) { setStatus(tr('pfSaveFailed'), 'error'); return; }
+                if (!synced && lastIdentity && lastIdentity.source === 'account') { setStatus(tr('pfSavedLocal'), 'error'); return; }
+                if (typeof window.voidToast === 'function') window.voidToast(tr('pfSavedTitle'), tr('pfSavedBody'));
+                closeProfile();
             });
 
             // ── Country type-ahead: reuses the pre-order country list and applies
