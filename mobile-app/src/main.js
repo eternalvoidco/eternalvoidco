@@ -8,7 +8,7 @@ const products = [
   {
     id: 'levitate',
     name: 'Levitate Tee',
-    price: 250,
+    price: 240,
     fit: 'Oversized ritual fit',
     description: 'A weightless ritual tee in heavyweight cotton. Dropped shoulder, sculpted volume and a dense hand-feel engineered for layered VOID styling.',
     color: 'Obsidian / Bone',
@@ -19,7 +19,7 @@ const products = [
   {
     id: 'endzustand',
     name: 'Endzustand Tee',
-    price: 250,
+    price: 240,
     fit: 'Boxy oversized fit',
     description: 'Structured through the chest with a blunt hem and controlled volume. A severe silhouette softened by garment-washed cotton.',
     color: 'Void black',
@@ -30,7 +30,7 @@ const products = [
   {
     id: 'oblique-gold-white',
     name: 'Oblique Gold / White',
-    price: 200,
+    price: 270,
     fit: 'Relaxed oversized fit',
     description: 'A clean oversized cut with fluid body width and an understated gold oblique signature across a mineral-white base.',
     color: 'Gold / Mineral',
@@ -41,7 +41,7 @@ const products = [
   {
     id: 'oblique-gold-black',
     name: 'Oblique Gold / Black',
-    price: 200,
+    price: 270,
     fit: 'Relaxed oversized fit',
     description: 'Gold-on-black oblique signature for a restrained monochrome contrast. Cut wide and finished with a substantial collar.',
     color: 'Gold / Obsidian',
@@ -52,7 +52,7 @@ const products = [
   {
     id: 'oblique-blue-white',
     name: 'Oblique Blue / White',
-    price: 200,
+    price: 270,
     fit: 'Relaxed oversized fit',
     description: 'A cooler register in the Season One line, cut for an architectural drape with a washed-blue oblique signature.',
     color: 'Cobalt / Mineral',
