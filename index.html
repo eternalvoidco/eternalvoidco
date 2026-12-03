@@ -15065,7 +15065,7 @@
                     </div>
                 </header>
                 <div class="products-grid is-solo">
-                    <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Endzustand Tee" data-product-price="200" data-fit="slightly-oversized">
+                    <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Endzustand Tee" data-product-price="240" data-fit="slightly-oversized">
                         <div class="product-image">
                             <img class="product-photo" src="/assets/endzustand-black.png" alt="Endzustand Tee — front and back" width="1672" height="941" loading="lazy" decoding="async">
                             <span class="product-view-affordance" aria-hidden="true">
@@ -15075,7 +15075,7 @@
                         </div>
                         <div class="product-info">
                             <h4 class="product-name">Endzustand Tee</h4>
-                            <span class="product-price">€200</span>
+                            <span class="product-price">€240</span>
                         </div>
                     </div>
                 </div>
@@ -15100,7 +15100,7 @@
                     </div>
                 </header>
                 <div class="products-grid is-solo">
-                    <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Levitate Tee" data-product-price="200" data-fit="slightly-oversized">
+                    <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Levitate Tee" data-product-price="240" data-fit="slightly-oversized">
                         <div class="product-image">
                             <img class="product-photo" src="/assets/levitate-white.png" alt="Levitate Tee — front and back" width="1672" height="941" loading="lazy" decoding="async">
                             <span class="product-view-affordance" aria-hidden="true">
@@ -15110,7 +15110,7 @@
                         </div>
                         <div class="product-info">
                             <h4 class="product-name">Levitate Tee</h4>
-                            <span class="product-price">€200</span>
+                            <span class="product-price">€240</span>
                         </div>
                     </div>
                 </div>
@@ -15140,7 +15140,7 @@
                     <p class="collection-chapter-status"><span class="ccs-mark" aria-hidden="true"></span><span data-i18n="comingSoon">Coming Soon</span></p>
                 </header>
                 <div class="products-grid is-trio">
-                    <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Insigne Ivoire" data-product-price="250" data-unreleased="true" data-fit="regular">
+                    <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Insigne Ivoire" data-product-price="270" data-unreleased="true" data-fit="regular">
                         <div class="product-image">
                             <img class="product-photo" src="/assets/ivory-gold-monogram.png" alt="Insigne Ivoire — front and back" width="1672" height="941" loading="lazy" decoding="async">
                             <span class="product-view-affordance" aria-hidden="true">
@@ -15150,10 +15150,10 @@
                         </div>
                         <div class="product-info">
                             <h4 class="product-name">Insigne Ivoire</h4>
-                            <span class="product-price">€250</span>
+                            <span class="product-price">€270</span>
                         </div>
                     </div>
-                    <div class="product-card fade-in-up" style="--delay: 180ms;" data-product-name="Insigne Noir" data-product-price="250" data-unreleased="true" data-fit="regular">
+                    <div class="product-card fade-in-up" style="--delay: 180ms;" data-product-name="Insigne Noir" data-product-price="270" data-unreleased="true" data-fit="regular">
                         <div class="product-image">
                             <img class="product-photo" src="/assets/ivory-black-gold-monogram.png" alt="Insigne Noir — front and back" width="1672" height="941" loading="lazy" decoding="async">
                             <span class="product-view-affordance" aria-hidden="true">
@@ -15163,10 +15163,10 @@
                         </div>
                         <div class="product-info">
                             <h4 class="product-name">Insigne Noir</h4>
-                            <span class="product-price">€250</span>
+                            <span class="product-price">€270</span>
                         </div>
                     </div>
-                    <div class="product-card fade-in-up" style="--delay: 240ms;" data-product-name="Insigne Azure" data-product-price="250" data-unreleased="true" data-fit="regular">
+                    <div class="product-card fade-in-up" style="--delay: 240ms;" data-product-name="Insigne Azure" data-product-price="270" data-unreleased="true" data-fit="regular">
                         <div class="product-image">
                             <img class="product-photo" src="/assets/ivory-blue-monogram.png" alt="Insigne Azure — front and back" width="1672" height="941" loading="lazy" decoding="async">
                             <span class="product-view-affordance" aria-hidden="true">
@@ -15176,7 +15176,7 @@
                         </div>
                         <div class="product-info">
                             <h4 class="product-name">Insigne Azure</h4>
-                            <span class="product-price">€250</span>
+                            <span class="product-price">€270</span>
                         </div>
                     </div>
                 </div>
@@ -19916,6 +19916,22 @@
         }
 
         const cart = loadStoredCart();
+        /* A bag remembers the price a piece carried when it was added. When the
+           house reprices, the card's data-product-price is the current figure,
+           so each restored line takes it — otherwise the bag would show an old
+           total until the server quote corrected it at checkout. */
+        let cartRepriced = false;
+        cart.forEach((item) => {
+            let card = null;
+            try {
+                card = document.querySelector('.product-card[data-product-name="' + CSS.escape(item.name) + '"]');
+            } catch (e) {}
+            const current = card ? Number(card.dataset.productPrice) : NaN;
+            if (Number.isFinite(current) && current > 0 && current !== item.price) {
+                item.price = current;
+                cartRepriced = true;
+            }
+        });
         /* Write the filtered bag straight back, rather than waiting for the next
            change to persist it. The checkout page reads this key directly, so a
            preview piece left in storage would still be billable from there. */
@@ -19924,7 +19940,7 @@
                 const raw = window.localStorage.getItem(CART_STORAGE_KEY);
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.length !== cart.length) saveCart();
+                if (cartRepriced || (Array.isArray(parsed) && parsed.length !== cart.length)) saveCart();
             } catch (error) {}
         })();
 

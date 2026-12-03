@@ -144,10 +144,10 @@ describe('collection chapters', { skip: !CHROME && 'no Chromium found (set CHROM
                 c.dataset.productName, c.querySelector('.product-price').textContent, c.dataset.unreleased === 'true'])
         })));
         assert.deepEqual(chapters, [
-            { key: 'fallen', label: 'Chapter I — The Fallen', preview: false, pieces: [['Endzustand Tee', '€200', false]] },
-            { key: 'sigil', label: 'Chapter II — The Sigil', preview: false, pieces: [['Levitate Tee', '€200', false]] },
+            { key: 'fallen', label: 'Chapter I — The Fallen', preview: false, pieces: [['Endzustand Tee', '€240', false]] },
+            { key: 'sigil', label: 'Chapter II — The Sigil', preview: false, pieces: [['Levitate Tee', '€240', false]] },
             { key: 'eternal', label: 'Chapter III — The Eternal', preview: true, pieces: [
-                ['Insigne Ivoire', '€250', true], ['Insigne Noir', '€250', true], ['Insigne Azure', '€250', true]] }
+                ['Insigne Ivoire', '€270', true], ['Insigne Noir', '€270', true], ['Insigne Azure', '€270', true]] }
         ]);
         for (const key of Object.keys(STORIES)) {
             assert.deepEqual(await page.evaluate((s) => {
@@ -257,7 +257,7 @@ describe('collection chapters', { skip: !CHROME && 'no Chromium found (set CHROM
             pieceKicker: 'The Piece',
             desc: 'Crafted from 100% cotton, the Endzustand\u00a0Tee combines a slightly oversized silhouette with an embroidered VOID signature at the chest. Contrasting artwork on the reverse completes the design, balancing understated lettering with a distinctive graphic composition.',
             details: ['100% cotton', 'Slightly oversized fit', 'Black', 'Crew neckline', 'Embroidered VOID lettering at the chest', 'Contrasting graphic artwork on the back'],
-            price: '€200', status: badge,
+            price: '€240', status: badge,
             name: 'ENDZUSTAND', storyKicker: 'Chapter I', title: 'The Fallen',
             theme: STORIES.fallen[0], text: STORIES.fallen[1], close: 'Close'
         });
@@ -377,7 +377,7 @@ describe('collection chapters', { skip: !CHROME && 'no Chromium found (set CHROM
         await page.keyboard.press('Enter');
         await page.waitForTimeout(2200);
         const w = await words(page);
-        assert.deepEqual([w.name, w.price, w.title, w.theme], ['INSIGNE NOIR', '€250', 'The Eternal', STORIES.eternal[0]]);
+        assert.deepEqual([w.name, w.price, w.title, w.theme], ['INSIGNE NOIR', '€270', 'The Eternal', STORIES.eternal[0]]);
         assert.equal(await page.evaluate(() => document.querySelector('[data-chapter="eternal"] .product-card.is-staged').dataset.productName), 'Insigne Noir');
         const noir = await page.evaluate(() => {
             const c = document.querySelector('[data-chapter="eternal"] [data-product-name="Insigne Noir"]').getBoundingClientRect();
@@ -495,7 +495,7 @@ describe('collection chapters', { skip: !CHROME && 'no Chromium found (set CHROM
         await settledFacts('INSIGNE NOIR');
         assert.equal(await page.locator('.cst-details li:nth-child(2)').textContent(), 'Regular fit');
         assert.equal(await page.locator('.cst-details li:nth-child(3)').textContent(), 'Noir');
-        assert.equal(await page.locator('.cst-price').textContent(), '€250');
+        assert.equal(await page.locator('.cst-price').textContent(), '€270');
         await page.click('.cst-close');
         await waitPhase(page, 'closed', 3500);
         await page.click(seal('eternal'));

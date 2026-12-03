@@ -33,7 +33,7 @@ const PRODUCTS = {
     'levitate-tee': {
         name: 'Levitate Tee',
         sku: 'EV-S1-LVT',
-        unitAmount: 20000,
+        unitAmount: 24000,
         sizes: FALLEN_SIZES,
         image: '/assets/levitate-white.png',
         active: true
@@ -41,7 +41,7 @@ const PRODUCTS = {
     'endzustand-tee': {
         name: 'Endzustand Tee',
         sku: 'EV-S1-END',
-        unitAmount: 20000,
+        unitAmount: 24000,
         sizes: FALLEN_SIZES,
         image: '/assets/endzustand-black.png',
         active: true
@@ -49,7 +49,7 @@ const PRODUCTS = {
     'insigne-ivoire': {
         name: 'Insigne Ivoire',
         sku: 'EV-S1-OGW',
-        unitAmount: 25000,
+        unitAmount: 27000,
         sizes: TEE_SIZES,
         image: '/assets/ivory-gold-monogram.png',
         active: true
@@ -57,7 +57,7 @@ const PRODUCTS = {
     'insigne-noir': {
         name: 'Insigne Noir',
         sku: 'EV-S1-OGB',
-        unitAmount: 25000,
+        unitAmount: 27000,
         sizes: TEE_SIZES,
         image: '/assets/ivory-black-gold-monogram.png',
         active: true
@@ -65,7 +65,7 @@ const PRODUCTS = {
     'insigne-azure': {
         name: 'Insigne Azure',
         sku: 'EV-S1-OBW',
-        unitAmount: 25000,
+        unitAmount: 27000,
         sizes: TEE_SIZES,
         image: '/assets/ivory-blue-monogram.png',
         active: true

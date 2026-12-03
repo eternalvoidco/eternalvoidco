@@ -218,7 +218,7 @@ describe('storefront', { skip: !CHROME && 'no Chromium found (set CHROMIUM_PATH)
         assert.equal(await page.evaluate(() => pdNl.interest), 'levitate-tee');
 
         // The add control cannot be forced: the bag refuses the piece.
-        await page.evaluate(() => addToCart('Levitate Tee', 200, 'M', null));
+        await page.evaluate(() => addToCart('Levitate Tee', 240, 'M', null));
         assert.equal(await page.evaluate(() => (JSON.parse(localStorage.getItem('voidCart') || '[]')).length), 0);
         assert.deepEqual(page.errors, []);
         await context.close();
@@ -268,8 +268,8 @@ describe('checkout', { skip: !CHROME && 'no Chromium found (set CHROMIUM_PATH)' 
         // Bagged days ago: 2 × Endzustand XL. One has since sold.
         await stack.setStock(END('XL'), 1);
         const cart = [
-            { name: 'Endzustand Tee', size: 'XL', price: 200, quantity: 2 },
-            { name: 'Levitate Tee', size: 'M', price: 200, quantity: 1 }
+            { name: 'Endzustand Tee', size: 'XL', price: 240, quantity: 2 },
+            { name: 'Levitate Tee', size: 'M', price: 240, quantity: 1 }
         ];
         const { context, page } = await newShopper(browser, stack, { cart });
         await page.goto(`${stack.origin}/checkout`, { waitUntil: 'domcontentloaded' });
@@ -287,7 +287,7 @@ describe('checkout', { skip: !CHROME && 'no Chromium found (set CHROMIUM_PATH)' 
 
     it('tells the customer when someone else took the last piece, and empties the bag honestly', async () => {
         await stack.setStock(LVT('XL'), 1);
-        const cart = [{ name: 'Levitate Tee', size: 'XL', price: 200, quantity: 1 }];
+        const cart = [{ name: 'Levitate Tee', size: 'XL', price: 240, quantity: 1 }];
         const { context, page } = await newShopper(browser, stack, { cart });
         await page.goto(`${stack.origin}/checkout`, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#ckShell[data-cart="ready"]');

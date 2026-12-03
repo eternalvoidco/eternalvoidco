@@ -183,7 +183,7 @@ describe('storefront with sales closed', { skip: !CHROME && 'no Chromium found (
     }
 
     it('shows Coming Soon everywhere a piece could be bought', async () => {
-        const cart = [{ name: 'Levitate Tee', size: 'M', price: 200, quantity: 1 }];
+        const cart = [{ name: 'Levitate Tee', size: 'M', price: 240, quantity: 1 }];
         const { context, page } = await shopper(cart);
         await enterShop(page);
 
@@ -226,7 +226,7 @@ describe('storefront with sales closed', { skip: !CHROME && 'no Chromium found (
 
     it('blocks the checkout page itself, opened directly', async () => {
         const before = await footprint(stack);
-        const cart = [{ name: 'Endzustand Tee', size: 'M', price: 200, quantity: 1 }];
+        const cart = [{ name: 'Endzustand Tee', size: 'M', price: 240, quantity: 1 }];
         const { context, page } = await shopper(cart);
         await page.goto(`${stack.origin}/checkout`, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#ckBlocker:not([hidden])');

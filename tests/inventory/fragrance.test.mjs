@@ -102,7 +102,7 @@ describe('NÉANT page', { skip: !CHROME && 'no Chromium found (set CHROMIUM_PATH
         const pieces = await page.$$eval('.nt-piece', (els) => els.map((el) => [
             el.querySelector('.nt-piece-name').textContent, el.querySelector('.nt-piece-price').textContent,
             el.querySelector('a').getAttribute('href')]));
-        assert.deepEqual(pieces, [['Levitate Tee', '€200', '/shop'], ['Endzustand Tee', '€200', '/shop']]);
+        assert.deepEqual(pieces, [['Levitate Tee', '€240', '/shop'], ['Endzustand Tee', '€240', '/shop']]);
         const shop = await page.request.get(`${stack.origin}/shop`);
         const html = await shop.text();
         for (const [name, price] of pieces) {
@@ -210,8 +210,8 @@ describe('NÉANT page', { skip: !CHROME && 'no Chromium found (set CHROMIUM_PATH
 
     it('counts the bag the checkout will see and hands it over', async () => {
         const cart = JSON.stringify([
-            { name: 'Levitate Tee', size: 'L', price: 200, quantity: 2 },
-            { name: 'Insigne Noir', size: 'M', price: 250, quantity: 1 },   // a preview piece: never counted
+            { name: 'Levitate Tee', size: 'L', price: 240, quantity: 2 },
+            { name: 'Insigne Noir', size: 'M', price: 270, quantity: 1 },   // a preview piece: never counted
             { name: 'broken' }
         ]);
         const { context, page } = await visitor(browser, { init: { voidCart: cart } });

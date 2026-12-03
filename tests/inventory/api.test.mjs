@@ -92,7 +92,7 @@ describe('initialisation reconciles orders paid before tracking', () => {
                 returning id`);
             await stack.db.query(`
                 insert into order_items (order_id, variant_id, product_slug, product_name, size, unit_amount, quantity, line_amount)
-                values ($1, 'endzustand-tee:M', 'endzustand-tee', 'Endzustand Tee', 'M', 20000, 3, 60000)`, [order.id]);
+                values ($1, 'endzustand-tee:M', 'endzustand-tee', 'Endzustand Tee', 'M', 24000, 3, 72000)`, [order.id]);
             await stack.db.query('alter table inventory_movements enable trigger inventory_movements_append_only');
 
             await applyInventoryMigrationAgain(stack.db);
@@ -489,9 +489,9 @@ describe('concurrency', () => {
             'select checkout_open_order($1::jsonb, $2::jsonb, 1800) as r',
             [JSON.stringify({ order_number: `EV-26-RACE${String(i).padStart(2, '0')}`, customer_email: 'r@x.co',
                 customer_first_name: 'R', customer_last_name: 'X', shipping_address: {}, currency: 'eur',
-                subtotal_amount: 20000, shipping_amount: 0, tax_amount: 0, total_amount: 20000 }),
+                subtotal_amount: 24000, shipping_amount: 0, tax_amount: 0, total_amount: 24000 }),
             JSON.stringify([{ variant_id: 'levitate-tee:L', product_slug: 'levitate-tee', product_name: 'Levitate Tee',
-                size: 'L', unit_amount: 20000, quantity: 1, line_amount: 20000 }])]
+                size: 'L', unit_amount: 24000, quantity: 1, line_amount: 24000 }])]
         ).then((r) => r.rows[0].r.ok)));
         await Promise.all(conns.map((c) => c.end()));
         assert.equal(outcomes.filter(Boolean).length, 10);
@@ -659,9 +659,9 @@ describe('stale carts and direct requests', () => {
             { total: 1, totalAmount: 1 }
         ));
         assert.equal(res.status, 200);
-        assert.equal(res.data.totalAmount, 20000 + 990);
+        assert.equal(res.data.totalAmount, 24000 + 990);
         const piId = res.data.clientSecret.split('_secret_')[0];
-        assert.equal(stack.stripe.get(piId).amount, 20990);
+        assert.equal(stack.stripe.get(piId).amount, 24990);
     });
 });
 
