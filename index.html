@@ -13366,11 +13366,13 @@
            plus 2px, the soft alpha halo steepened) and is painted here in ivory
            through a mask. No webfont reproduces it: the closest Cormorant or
            Bodoni setting overlaps its letters by under half.
-           Optical centring: the emblem's ink box is centred in its file, but
-           its weight is not — the heavy E pulls its centre of mass to 42.6% of
-           the width. The wordmark is centred on the midpoint of the two
-           (46.4%), the point the eye takes as the emblem's middle. The gap is
-           measured ink to ink: 15% of the emblem's width. */
+           The wordmark is the anchor and does not move. The emblem shifts
+           only sideways, at its current size, so its leftmost ink lines up
+           with the wordmark's first E. Those edges are not the file boxes:
+           the emblem's ink starts 15px into the 594px file, and the wordmark's
+           E starts 2px into the 717px mask. The shift is a fraction of the
+           lockup, so it holds as the cloth inset scales. The gap below is
+           still ink to ink: 15% of the emblem's width. */
         .void-folio-brand {
             --em: clamp(60px, 5.6vw, 88px);
             --wm: calc(var(--em) * 2.05);
@@ -13384,7 +13386,7 @@
             display: block;
             width: var(--em);
             height: auto;
-            margin-left: calc(var(--wm) / 2 - var(--em) * 0.464);
+            margin-left: calc(var(--wm) * 2 / 717 - var(--em) * 15 / 594);
         }
         .void-folio-wordmark {
             display: block;
