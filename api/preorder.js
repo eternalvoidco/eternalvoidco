@@ -61,6 +61,11 @@ a { color:#c7a96c; }
 [data-ogsc] .void-muted{color:#8f8778!important;}
 [data-ogsc] .void-faint{color:#6f675b!important;}
 [data-ogsc] .void-gold{color:#c7a96c!important;}
+@media only screen and (max-width:620px){
+  .void-mark-cell,.void-copy-cell{display:block!important;width:100%!important;}
+  .void-mark-cell{padding:28px 22px 0!important;}
+  .void-copy-cell{padding:16px 22px 28px!important;}
+}
 </style>
 </head>
 <body class="body" style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
@@ -70,14 +75,14 @@ a { color:#c7a96c; }
 <td align="center" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="padding:28px 16px;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <table role="presentation" width="760" cellspacing="0" cellpadding="0" border="0" bgcolor="#000000" class="void-bg" data-ogsb="#000000" style="width:100%;max-width:760px;border-collapse:collapse;background-color:#000000;background-image:linear-gradient(#000000,#000000);border-top:1px solid #73623f;border-bottom:1px solid #141414;">
 <tr>
-<td width="220" valign="top" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="width:34%;padding:34px 26px;vertical-align:top;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
-<div class="void-white" style="color:#ffffff;font-family:Georgia,serif;font-size:25px;font-weight:400;letter-spacing:0.34em;line-height:1;">VOID<sup style="display:inline-block;margin-left:0.03em;font-size:0.36em;line-height:0;letter-spacing:0;vertical-align:super;">&#169;</sup></div>
+<td width="220" valign="top" bgcolor="#000000" class="void-cell void-mark-cell" data-ogsb="#000000" style="width:34%;padding:34px 26px;vertical-align:top;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
+<div class="void-white" style="color:#ffffff;font-family:Georgia,serif;font-size:25px;font-weight:400;line-height:1;white-space:nowrap;"><span style="letter-spacing:0.34em;">VOI</span>D<sup style="font-size:0.36em;line-height:0;letter-spacing:0;vertical-align:super;">&#169;</sup></div>
 <div class="void-feel" style="color:#8a7655;font-size:7px;letter-spacing:0.32em;text-transform:uppercase;margin-top:12px;">FEEL THE</div>
 </td>
-<td valign="top" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="padding:34px 26px 34px 22px;vertical-align:top;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
+<td valign="top" bgcolor="#000000" class="void-cell void-copy-cell" data-ogsb="#000000" style="padding:34px 26px 34px 22px;vertical-align:top;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <div class="void-primary" style="color:#f5f2ec;font-family:Georgia,serif;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:16px;">Private Access Club</div>
-<h1 class="void-h1" style="color:#f8f1e4;font-family:Georgia,serif;font-size:27px;font-weight:400;line-height:1.18;margin:0 0 16px;">Welcome to the VOID<sup style="display:inline-block;margin-left:0.06em;font-size:0.44em;line-height:0;letter-spacing:0;vertical-align:super;">&#169;</sup> private access club.</h1>
-<p class="void-body" style="color:#bdb5a8;font-size:13px;line-height:1.8;margin:0 0 18px;max-width:430px;">Your pre-order request has been received. You are now on the private list for early access, quiet release notes, and priority updates before the next VOID<sup style="display:inline-block;margin-left:0.06em;font-size:0.44em;line-height:0;letter-spacing:0;vertical-align:super;">&#169;</sup> drop opens.</p>
+<h1 class="void-h1" style="color:#f8f1e4;font-family:Georgia,serif;font-size:27px;font-weight:400;line-height:1.18;margin:0 0 16px;">Welcome to the <span style="white-space:nowrap;">VOID<sup style="font-size:0.44em;line-height:0;vertical-align:super;">&#169;</sup></span> private access club.</h1>
+<p class="void-body" style="color:#bdb5a8;font-size:13px;line-height:1.8;margin:0 0 18px;max-width:430px;">Your pre-order request has been received. You are now on the private list for early access, quiet release notes, and priority updates before the next <span style="white-space:nowrap;">VOID<sup style="font-size:0.44em;line-height:0;vertical-align:super;">&#169;</sup></span> drop opens.</p>
 <div class="void-gold" style="display:inline-block;border:1px solid #7b6943;color:#c7a96c;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:10px 16px;margin:4px 0 18px;">Pre-order Access Reserved</div>
 <div style="height:1px;background-color:#141414;line-height:1px;font-size:1px;margin:4px 0 16px;">&nbsp;</div>
 <p class="void-muted" style="color:#8f8778;font-size:11px;margin:0;">Country: ${safeCountry}</p>

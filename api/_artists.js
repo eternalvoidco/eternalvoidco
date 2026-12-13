@@ -203,7 +203,7 @@ const SHELL = (body) => `<!DOCTYPE html>
     <tr><td align="center" bgcolor="#030302" style="background-color:#030302;background-image:linear-gradient(#030302,#030302);">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;">
         <tr><td style="padding-bottom:30px;">
-          <div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;letter-spacing:0.34em;color:#f3f0ea;">VOID<sup style="font-size:10px;">&copy;</sup></div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1;color:#f3f0ea;white-space:nowrap;"><span style="letter-spacing:0.34em;">VOI</span>D<sup style="font-size:0.36em;line-height:0;vertical-align:super;">&copy;</sup></div>
           <div style="font-family:Helvetica,Arial,sans-serif;font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:#c7a96c;margin-top:10px;">EV for Artists</div>
         </td></tr>
         ${body}

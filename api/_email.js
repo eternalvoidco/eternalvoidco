@@ -82,7 +82,7 @@ export async function sendOrderConfirmation(order, items) {
     <tr><td align="center" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
         <tr><td style="padding-bottom:34px;">
-          <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:0.34em;color:#f2efe9;">VOID<sup style="font-size:10px;">&copy;</sup></div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1;color:#f2efe9;white-space:nowrap;"><span style="letter-spacing:0.34em;">VOI</span>D<sup style="font-size:0.36em;line-height:0;vertical-align:super;">&copy;</sup></div>
         </td></tr>
 
         <tr><td style="padding-bottom:8px;">
