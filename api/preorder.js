@@ -25,35 +25,35 @@ function escapeHtml(value) {
 
 function welcomeHtml(safeCountry, unsubscribeUrl) {
     return `<!DOCTYPE html>
-<html lang="en" style="margin:0;padding:0;background-color:#000000;">
+<html lang="en" style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="supported-color-scheme" content="light dark">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
 <title>Welcome to the VOID&#169; Private Access Club</title>
 <style>
-:root { color-scheme: light dark; supported-color-scheme: light dark; }
-body { margin:0 !important; padding:0 !important; background-color:#000000 !important; }
+:root { color-scheme: light only; supported-color-schemes: light; }
+html,body { margin:0 !important; padding:0 !important; background-color:#000000 !important; background-image:linear-gradient(#000000,#000000) !important; }
 a { color:#c7a96c; }
 /* Force the same dark palette in BOTH schemes so no phone client re-tints or
    synthesizes a light version of this dark-designed email. */
 @media (prefers-color-scheme: light) {
-  body,.void-bg,.void-cell{background-color:#000000!important;}
+  html,body,.void-bg,.void-cell{background-color:#000000!important;background-image:linear-gradient(#000000,#000000)!important;}
   .void-white{color:#ffffff!important;} .void-primary{color:#f5f2ec!important;}
   .void-h1{color:#f8f1e4!important;} .void-body{color:#bdb5a8!important;}
   .void-muted{color:#8f8778!important;} .void-faint{color:#6f675b!important;}
   .void-gold{color:#c7a96c!important;} .void-feel{color:#8a7655!important;}
 }
 @media (prefers-color-scheme: dark) {
-  body,.void-bg,.void-cell{background-color:#000000!important;}
+  html,body,.void-bg,.void-cell{background-color:#000000!important;background-image:linear-gradient(#000000,#000000)!important;}
   .void-white{color:#ffffff!important;} .void-primary{color:#f5f2ec!important;}
   .void-h1{color:#f8f1e4!important;} .void-body{color:#bdb5a8!important;}
   .void-muted{color:#8f8778!important;} .void-faint{color:#6f675b!important;}
   .void-gold{color:#c7a96c!important;} .void-feel{color:#8a7655!important;}
 }
 /* Outlook.com / Outlook mobile dark-mode overrides */
-[data-ogsb] .void-bg,[data-ogsb] .void-cell{background-color:#000000!important;}
+[data-ogsb] .void-bg,[data-ogsb] .void-cell{background-color:#000000!important;background-image:linear-gradient(#000000,#000000)!important;}
 [data-ogsc] .void-white{color:#ffffff!important;}
 [data-ogsc] .void-primary{color:#f5f2ec!important;}
 [data-ogsc] .void-h1{color:#f8f1e4!important;}
@@ -63,18 +63,18 @@ a { color:#c7a96c; }
 [data-ogsc] .void-gold{color:#c7a96c!important;}
 </style>
 </head>
-<body class="body" style="margin:0;padding:0;background-color:#000000;">
+<body class="body" style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;opacity:0;color:#000000;font-size:1px;line-height:1px;">Your VOID&#169; pre-order access is reserved &mdash; early access and priority drop updates.</div>
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#000000" class="void-bg" data-ogsb="#000000" style="border-collapse:collapse;background-color:#000000;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#000000" class="void-bg" data-ogsb="#000000" style="border-collapse:collapse;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <tr>
-<td align="center" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="padding:28px 16px;background-color:#000000;">
-<table role="presentation" width="760" cellspacing="0" cellpadding="0" border="0" bgcolor="#000000" class="void-bg" data-ogsb="#000000" style="width:100%;max-width:760px;border-collapse:collapse;background-color:#000000;border-top:1px solid #73623f;border-bottom:1px solid #141414;">
+<td align="center" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="padding:28px 16px;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
+<table role="presentation" width="760" cellspacing="0" cellpadding="0" border="0" bgcolor="#000000" class="void-bg" data-ogsb="#000000" style="width:100%;max-width:760px;border-collapse:collapse;background-color:#000000;background-image:linear-gradient(#000000,#000000);border-top:1px solid #73623f;border-bottom:1px solid #141414;">
 <tr>
-<td width="220" valign="top" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="width:34%;padding:34px 26px;vertical-align:top;background-color:#000000;">
+<td width="220" valign="top" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="width:34%;padding:34px 26px;vertical-align:top;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <div class="void-white" style="color:#ffffff;font-family:Georgia,serif;font-size:25px;font-weight:400;letter-spacing:0.34em;line-height:1;">VOID<sup style="display:inline-block;margin-left:0.03em;font-size:0.36em;line-height:0;letter-spacing:0;vertical-align:super;">&#169;</sup></div>
 <div class="void-feel" style="color:#8a7655;font-size:7px;letter-spacing:0.32em;text-transform:uppercase;margin-top:12px;">FEEL THE</div>
 </td>
-<td valign="top" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="padding:34px 26px 34px 22px;vertical-align:top;background-color:#000000;">
+<td valign="top" bgcolor="#000000" class="void-cell" data-ogsb="#000000" style="padding:34px 26px 34px 22px;vertical-align:top;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <div class="void-primary" style="color:#f5f2ec;font-family:Georgia,serif;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:16px;">Private Access Club</div>
 <h1 class="void-h1" style="color:#f8f1e4;font-family:Georgia,serif;font-size:27px;font-weight:400;line-height:1.18;margin:0 0 16px;">Welcome to the VOID<sup style="display:inline-block;margin-left:0.06em;font-size:0.44em;line-height:0;letter-spacing:0;vertical-align:super;">&#169;</sup> private access club.</h1>
 <p class="void-body" style="color:#bdb5a8;font-size:13px;line-height:1.8;margin:0 0 18px;max-width:430px;">Your pre-order request has been received. You are now on the private list for early access, quiet release notes, and priority updates before the next VOID<sup style="display:inline-block;margin-left:0.06em;font-size:0.44em;line-height:0;letter-spacing:0;vertical-align:super;">&#169;</sup> drop opens.</p>

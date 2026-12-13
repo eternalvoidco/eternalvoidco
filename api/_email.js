@@ -69,14 +69,16 @@ export async function sendOrderConfirmation(order, items) {
 
     const currency = order.currency || 'eur';
     const html = `<!DOCTYPE html>
-<html lang="en" style="margin:0;padding:0;background-color:#000000;">
+<html lang="en" style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <title>Order ${escapeHtml(order.order_number)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#000000;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#000000;padding:40px 16px;">
+<body style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:40px 16px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
         <tr><td style="padding-bottom:34px;">

@@ -196,10 +196,10 @@ export async function sendEmail({ to, subject, html, replyTo }) {
 }
 
 const SHELL = (body) => `<!DOCTYPE html>
-<html lang="en" style="margin:0;padding:0;background-color:#030302;">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background-color:#030302;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#030302;padding:40px 16px;">
+<html lang="en" style="margin:0;padding:0;background-color:#030302;background-image:linear-gradient(#030302,#030302);">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><style>:root{color-scheme:light only;supported-color-schemes:light;}@media (prefers-color-scheme:dark){html,body{background-color:#030302!important;background-image:linear-gradient(#030302,#030302)!important;}}</style></head>
+<body style="margin:0;padding:0;background-color:#030302;background-image:linear-gradient(#030302,#030302);">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#030302;background-image:linear-gradient(#030302,#030302);padding:40px 16px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;">
         <tr><td style="padding-bottom:30px;">
