@@ -29,11 +29,11 @@ function welcomeHtml(safeCountry, unsubscribeUrl) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light only">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
 <title>Welcome to the VOID&#169; Private Access Club</title>
 <style>
-:root { color-scheme: light only; supported-color-schemes: light; }
+:root { color-scheme: dark; supported-color-schemes: dark; }
 html,body { margin:0 !important; padding:0 !important; background-color:#000000 !important; background-image:linear-gradient(#000000,#000000) !important; }
 a { color:#c7a96c; }
 /* Force the same dark palette in BOTH schemes so no phone client re-tints or

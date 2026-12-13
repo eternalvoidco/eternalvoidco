@@ -73,13 +73,13 @@ export async function sendOrderConfirmation(order, items) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
 <title>Order ${escapeHtml(order.order_number)}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:40px 16px;">
-    <tr><td align="center">
+    <tr><td align="center" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
         <tr><td style="padding-bottom:34px;">
           <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:0.34em;color:#f2efe9;">VOID<sup style="font-size:10px;">&copy;</sup></div>

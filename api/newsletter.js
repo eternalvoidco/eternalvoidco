@@ -17,8 +17,7 @@ import { describeSupabaseError } from './_orders.js';
 
 function welcomeHtml(unsubscribeUrl) {
     return voidMailDocument('Thank you for signing up to VOID', `
-                <div style="margin:0;background-color:#000000;background-image:linear-gradient(#000000,#000000);color:#f5f2ec;font-family:Arial,Helvetica,sans-serif;padding:28px 16px;line-height:1.7;">
-                    <div style="max-width:760px;margin:0 auto;border-top:1px solid rgba(199,169,108,0.58);border-bottom:1px solid rgba(255,255,255,0.08);background-color:#000000;background-image:linear-gradient(#000000,#000000);">
+                <div style="max-width:760px;margin:0 auto;border-top:1px solid rgba(199,169,108,0.58);border-bottom:1px solid rgba(255,255,255,0.08);background-color:#000000;background-image:linear-gradient(#000000,#000000);color:#f5f2ec;font-family:Arial,Helvetica,sans-serif;line-height:1.7;">
                         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#000000" style="border-collapse:collapse;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
                             <tr>
                                 <td style="width:34%;padding:34px 26px;vertical-align:top;">
@@ -40,7 +39,6 @@ function welcomeHtml(unsubscribeUrl) {
                                 </td>
                             </tr>
                         </table>
-                    </div>
                 </div>
             `);
 }

@@ -33,8 +33,7 @@ export const isOpeningToken = (token) => /^ao[0-9a-f]{64}$/.test(String(token ||
 
 function confirmationHtml({ openingUnsubscribe, newsletterUnsubscribe }) {
     return voidMailDocument('EV for Artists', `
-                <div style="margin:0;background-color:#000000;background-image:linear-gradient(#000000,#000000);color:#f5f2ec;font-family:Arial,Helvetica,sans-serif;padding:28px 16px;line-height:1.7;">
-                    <div style="max-width:620px;margin:0 auto;border-top:1px solid rgba(199,169,108,0.58);border-bottom:1px solid rgba(255,255,255,0.08);background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:34px 26px;">
+                <div style="max-width:620px;margin:0 auto;border-top:1px solid rgba(199,169,108,0.58);border-bottom:1px solid rgba(255,255,255,0.08);background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:34px 26px;color:#f5f2ec;font-family:Arial,Helvetica,sans-serif;line-height:1.7;">
                         <div style="color:#c7a96c;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:14px;">EV for Artists</div>
                         <h1 style="color:#f8f1e4;font-family:Georgia,serif;font-size:25px;font-weight:400;line-height:1.25;margin:0 0 16px;">We will write when submissions open.</h1>
                         <p style="color:#bdb5a8;font-size:13px;line-height:1.8;margin:0 0 18px;">Thank you. Your address is on the list for one email: the announcement that EV for Artists is open for submissions. A sketch is enough to start.</p>
@@ -45,7 +44,6 @@ function confirmationHtml({ openingUnsubscribe, newsletterUnsubscribe }) {
                             Changed your mind? <a href="${openingUnsubscribe}" style="color:#8f8778;text-decoration:underline;">Leave the opening list</a>${newsletterUnsubscribe ? ` &middot; <a href="${newsletterUnsubscribe}" style="color:#8f8778;text-decoration:underline;">Unsubscribe from the newsletter</a>` : ''}.
                             Read the <a href="https://eternalvoid.co/legal/ev-for-artists-privacy-notice" style="color:#8f8778;text-decoration:underline;">Submission Privacy Notice</a>.
                         </p>
-                    </div>
                 </div>
             `);
 }
