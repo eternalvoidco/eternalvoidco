@@ -2024,6 +2024,11 @@
 
         .lang-glyph { display: inline; }
 
+        /* One frame between the new letters being inserted and their arrival
+           animation. They must not paint at full opacity in that gap. */
+        .lang-swap-hold .lang-glyph,
+        .lang-swap-hold .lang-fade { opacity: 0; }
+
         /* A box being animated to its new width is, for most of that animation,
            narrower than the label it will end up holding. A label that is one
            line when the transition is over must not be allowed to wrap on the
@@ -2077,7 +2082,9 @@
            several stops into a series of starts and stalls. The shape lives in
            the values, sampled along the arrive curve. */
         .lang-swap-in .lang-word {
-            animation: langWordIn 900ms linear both;
+            /* One curve across the whole arrival. The old multi-stop list
+               rebuilt the blur at each stop, and the glow with it. */
+            animation: langWordArrive 900ms var(--lang-ease-arrive) both;
             animation-delay: calc(var(--e, 0) * 55ms);
         }
 
@@ -2118,6 +2125,11 @@
            at 4px that movement was itself readable as a wobble, on top of the
            raster snapping. This is enough softness to read as emerging and
            little enough that the letters barely stir. */
+        @keyframes langWordArrive {
+            from { filter: blur(2.2px); }
+            to   { filter: blur(0); }
+        }
+
         @keyframes langWordIn {
             0%   { filter: blur(2.6px)  drop-shadow(0 0 0px  rgba(226, 199, 138, 0));    }
             20%  { filter: blur(2.34px) drop-shadow(0 0 6px  rgba(226, 199, 138, 0.18)); }
@@ -2323,14 +2335,18 @@
             stroke-dasharray: var(--p, 0) 100;
             transform: rotate(-90deg);
             transform-origin: 60px 60px;
-            filter: drop-shadow(0 0 3px rgba(199, 169, 108, 0.45));
         }
 
-        /* The glint riding the leading edge. JS places it; it is the same
-           value that draws the arc, so the two cannot disagree. */
+        /* The glint rides the same --p as the arc, as a rotation, so it is
+           not repositioned in the SVG on every frame. */
+        .lang-portal-head-spin {
+            transform-box: view-box;
+            transform-origin: 60px 60px;
+            transform: rotate(calc(var(--p, 0) * 3.6deg));
+        }
+
         .lang-portal-head {
             fill: var(--void-gold-bright, #f2e2bd);
-            filter: drop-shadow(0 0 4px rgba(226, 199, 138, 0.75));
             opacity: 0;
             transition: opacity 0.3s ease;
         }
@@ -4967,7 +4983,12 @@
            mechanism rather than as the animation having stopped. */
         .lang-swap-out .cta-button::before,
         .lang-swap-out .cta-button::after {
-            animation: ctaIrisClose 1040ms var(--lang-ease-mech) both;
+            /* Scale takes the curve once, across the whole close. Opacity is
+               on its own track: a timing function on a multi-stop keyframe is
+               restarted at every stop, which is what made the doors hurry,
+               hesitate, then hurry again. */
+            animation: ctaIrisScale 1040ms var(--lang-ease-mech) both,
+                       ctaIrisFadeIn 1040ms linear both;
             will-change: transform, opacity;
         }
 
@@ -4975,7 +4996,8 @@
            at 72% and leaving the rest of the timeline to the text alone. */
         .lang-swap-in .cta-button::before,
         .lang-swap-in .cta-button::after {
-            animation: ctaIrisOpen 1180ms var(--lang-ease-arrive) both;
+            animation: ctaIrisScaleOpen 1180ms var(--lang-ease-arrive) both,
+                       ctaIrisFadeOut 1180ms linear both;
             will-change: transform, opacity;
         }
 
@@ -4983,23 +5005,41 @@
            whole middle of the move and only the transform is still changing.
            Fading and travelling at once is what made the close read as two
            separate events. */
-        @keyframes ctaIrisClose {
-            0%   { transform: scaleX(0);    opacity: 0; }
-            18%  { transform: scaleX(0.14); opacity: 0.72; }
-            34%  { opacity: 1; }
-            100% { transform: scaleX(1);    opacity: 1; }
+        @keyframes ctaIrisScale {
+            from { transform: scaleX(0); }
+            to   { transform: scaleX(1); }
         }
 
-        @keyframes ctaIrisOpen {
-            0%   { transform: scaleX(1);    opacity: 1; }
-            74%  { opacity: 1; }
-            100% { transform: scaleX(0);    opacity: 0; }
+        @keyframes ctaIrisFadeIn {
+            0%   { opacity: 0; }
+            34%  { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes ctaIrisScaleOpen {
+            from { transform: scaleX(1); }
+            to   { transform: scaleX(0); }
+        }
+
+        @keyframes ctaIrisFadeOut {
+            0%, 74% { opacity: 1; }
+            100%    { opacity: 0; }
         }
 
         /* The frame answers once, on border-colour alone. The box-shadow moved
            with it before, and a 30px shadow repainted every frame underneath a
            WebGL hero is real work for an effect nobody could name. The colour
            carries the whole read. */
+        .lang-swap-out .cta-button,
+        .lang-swap-in .cta-button,
+        .lang-swap-out .story-trigger-button,
+        .lang-swap-in .story-trigger-button {
+            /* The plate's backdrop blur resamples the hero on every frame of
+               the shutters. The doors cover it while they travel. */
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
         .lang-swap-out .cta-button { animation: ctaFrameWake 1040ms var(--lang-ease-mech) both; }
         .lang-swap-in  .cta-button { animation: ctaFrameSettle 1180ms var(--lang-ease-arrive) both; }
 
@@ -5042,26 +5082,37 @@
         }
 
         .lang-swap-out .story-trigger-button::before {
-            animation: ctaBladeIn 960ms var(--lang-ease-mech) both;
+            animation: ctaBladeScale 960ms var(--lang-ease-mech) both,
+                       ctaBladeFadeIn 960ms linear both;
             animation-delay: 80ms;
             will-change: transform, opacity;
         }
 
         .lang-swap-in .story-trigger-button::before {
-            animation: ctaBladeOut 1100ms var(--lang-ease-arrive) both;
+            animation: ctaBladeScaleOpen 1100ms var(--lang-ease-arrive) both,
+                       ctaBladeFadeOut 1100ms linear both;
             will-change: transform, opacity;
         }
 
-        @keyframes ctaBladeIn {
-            0%   { transform: scaleX(0); opacity: 0; transform-origin: left center; }
-            30%  { opacity: 1; }
-            100% { transform: scaleX(1); opacity: 1; transform-origin: left center; }
+        @keyframes ctaBladeScale {
+            from { transform: scaleX(0); transform-origin: left center; }
+            to   { transform: scaleX(1); transform-origin: left center; }
         }
 
-        @keyframes ctaBladeOut {
-            0%   { transform: scaleX(1); opacity: 1; transform-origin: right center; }
-            76%  { opacity: 1; }
-            100% { transform: scaleX(0); opacity: 0; transform-origin: right center; }
+        @keyframes ctaBladeFadeIn {
+            0%   { opacity: 0; }
+            30%  { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes ctaBladeScaleOpen {
+            from { transform: scaleX(1); transform-origin: right center; }
+            to   { transform: scaleX(0); transform-origin: right center; }
+        }
+
+        @keyframes ctaBladeFadeOut {
+            0%, 76% { opacity: 1; }
+            100%    { opacity: 0; }
         }
 
         /* Reduced motion keeps the letters — that is the house's standing
@@ -14795,7 +14846,9 @@
 
             <circle class="lang-portal-track" cx="60" cy="60" r="46"/>
             <circle class="lang-portal-arc"   cx="60" cy="60" r="46" pathLength="100"/>
-            <circle class="lang-portal-head"  cx="60" cy="14" r="1.8"/>
+            <g class="lang-portal-head-spin">
+                <circle class="lang-portal-head" cx="60" cy="14" r="1.8"/>
+            </g>
         </svg>
         <div class="lang-portal-readout">
             <span class="lang-portal-num" id="langPortalNum">0</span><span class="lang-portal-sign">%</span>
@@ -17608,21 +17661,24 @@
             const FADE_MS = 700;        // matches the dissolve transition
             // Long enough that a merely slow frame is not mistaken for a stall.
             const STALL_MS = 180;
-            const CX = 60, CY = 60, R = 46;
 
             let raf = 0, phase = 'idle';
             let t0 = 0, tMid = 0, outSpan = 1, inSpan = 1;
             let shown = 0, hiddenAt = 0, holdTimer = 0, gone = 0, ticker = 0, lastFrameAt = 0;
 
+            let shownInt = -1;
+
             function paint(p) {
                 const pct = p * 100;
-                arc.style.setProperty('--p', pct.toFixed(2));
-                // The glint is placed from the same number that draws the arc,
-                // so the light is always exactly at the leading edge.
-                const a = (-90 + p * 360) * Math.PI / 180;
-                head.setAttribute('cx', (CX + R * Math.cos(a)).toFixed(2));
-                head.setAttribute('cy', (CY + R * Math.sin(a)).toFixed(2));
-                numEl.textContent = String(Math.round(pct));
+                // One inherited value drives the arc and the glint. The digits
+                // are written only when they actually change, so a frame that
+                // moves the ring does not also rebuild the text.
+                root.style.setProperty('--p', pct.toFixed(2));
+                const n = Math.round(pct);
+                if (n !== shownInt) {
+                    shownInt = n;
+                    numEl.textContent = String(n);
+                }
             }
 
             // One value, computed one way. Both drivers below call this, and
@@ -17697,6 +17753,7 @@
                 t0 = performance.now();
                 tMid = 0;
                 shown = 0;
+                shownInt = -1;
                 hiddenAt = 0;
                 paint(0);
                 // A switch landing mid-dissolve restarts from zero in place
@@ -17736,6 +17793,7 @@
                 stopDrivers();
                 phase = 'idle';
                 shown = 0;
+                shownInt = -1;
                 root.classList.remove('is-open', 'is-dissolving');
                 paint(0);
             }
@@ -18166,7 +18224,7 @@
                jumping to the size it had been heading for. */
             function settle(finalising) {
                 timers.forEach(clearTimeout); timers = [];
-                document.body.classList.remove('lang-swap-out', 'lang-swap-in');
+                document.body.classList.remove('lang-swap-out', 'lang-swap-in', 'lang-swap-hold');
                 active.forEach((t) => {
                     t.el.classList.remove('lang-fade', 'lang-nowrap');
                     t.el.removeAttribute('aria-busy');
@@ -18279,10 +18337,16 @@
                     compensateNavSeams();
 
                     active.forEach((t) => { if (!t.fade) split(t.el, t.e); });
-                    // Force a frame so the browser sees the start state before
-                    // the in-class lands, or the animation is skipped.
-                    void document.body.offsetWidth;
-                    document.body.classList.add('lang-swap-in');
+                    // The new letters are held invisible for one frame, then the
+                    // arrival starts. Forcing a layout of the whole document
+                    // here stalled the exchange; the next frame is enough for
+                    // the browser to see the start state.
+                    document.body.classList.add('lang-swap-hold');
+                    requestAnimationFrame(() => {
+                        if (run !== me) return;
+                        document.body.classList.remove('lang-swap-hold');
+                        document.body.classList.add('lang-swap-in');
+                    });
 
                     /* Same span as the letters' arrival, so the outlines finish
                        growing at the moment the last letter lands and the
