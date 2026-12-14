@@ -67,7 +67,7 @@
          same family rather than borrowing the body serif. The optical-size
          axis is the reason it can be used at all here — at small sizes it
          thickens the hairlines that a display cut would drop on a phone. -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -7603,16 +7603,20 @@
         .product-info {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: baseline;
             margin-bottom: 0.65rem;
-            gap: 0.5rem;
+            gap: 0.65rem;
         }
 
         .product-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 0.98rem;
+            min-width: 0;
+            font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.28rem;
             font-weight: 500;
-            letter-spacing: 0.03em;
+            font-optical-sizing: auto;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
             color: var(--void-white);
             white-space: nowrap;
             overflow: hidden;
@@ -7621,10 +7625,13 @@
 
         .product-price {
             flex: 0 0 auto;
-            font-size: 0.68rem;
+            font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
+            font-style: normal;
+            font-size: 1.05rem;
             font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            font-optical-sizing: auto;
+            line-height: 1;
+            letter-spacing: 0.04em;
             color: #E8C766;
         }
 
