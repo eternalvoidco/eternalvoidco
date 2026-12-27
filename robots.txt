@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /seo-review/
+Disallow: /admin/
 
 Sitemap: https://eternalvoid.co/sitemap.xml

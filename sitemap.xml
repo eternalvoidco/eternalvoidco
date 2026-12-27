@@ -2,73 +2,274 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://eternalvoid.co/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
-  <!-- /shop, /story, /newsletter and /contact are scroll positions within the
-       home document, not separate pages, so they are intentionally not listed
-       here — they canonical to "/" instead. /fragrance and /links are real
-       documents and are listed. -->
   <url>
     <loc>https://eternalvoid.co/fragrance</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
-  <!-- EV for Artists. The programme page is listed; its two documents are
-       noindex while they are drafts under legal review, so they are not. -->
   <url>
     <loc>https://eternalvoid.co/for-artists</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://shop.eternalvoid.co/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://eternalvoid.co/eternal-void.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eternalvoid.co/seo-hub.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/eternal-void.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eternalvoid.co/luxury-streetwear-guide.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eternalvoid.co/designer-aesthetic-guide.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eternalvoid.co/oversized-tee-fit-guide.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eternalvoid.co/monochrome-streetwear-guide.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eternalvoid.co/links</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eternalvoid.co/legal-notice.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eternalvoid.co/privacy-policy.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/shop</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/shop/endzustand-tee</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/shop/levitate-tee</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/shop/insigne-ivoire</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/shop/insigne-noir</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/shop/insigne-azure</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/chapters/the-fallen</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/chapters/the-sigil</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/chapters/the-eternal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/size-guide</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/compare</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/details</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/the-codes</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/the-atelier</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/shop</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/shop/endzustand-tee</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/shop/levitate-tee</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/shop/insigne-ivoire</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/shop/insigne-noir</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/shop/insigne-azure</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/chapters/the-fallen</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/chapters/the-sigil</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/chapters/the-eternal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/size-guide</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/compare</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/details</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/the-codes</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/fr/the-atelier</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/shop</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/shop/endzustand-tee</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/shop/levitate-tee</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/shop/insigne-ivoire</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/shop/insigne-noir</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/shop/insigne-azure</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/chapters/the-fallen</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/chapters/the-sigil</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/chapters/the-eternal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/size-guide</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/compare</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/details</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/the-codes</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/it/the-atelier</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/shop</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/shop/endzustand-tee</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/shop/levitate-tee</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/shop/insigne-ivoire</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/shop/insigne-noir</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/shop/insigne-azure</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/chapters/the-fallen</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/chapters/the-sigil</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/chapters/the-eternal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/size-guide</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/compare</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/details</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/the-codes</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://eternalvoid.co/de/the-atelier</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

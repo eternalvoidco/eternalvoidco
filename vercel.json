@@ -7,6 +7,7 @@
       "permanent": true
     },
     { "source": "/collection", "destination": "/shop", "permanent": true },
+    { "source": "/collection/:slug", "destination": "/shop/:slug", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true }
   ],
   "rewrites": [
@@ -16,7 +17,14 @@
     { "source": "/api/artist-reversals", "destination": "/api/artists?_ev_artist_route=/api/artist-reversals" },
     { "source": "/api/artist-drafts-sweep", "destination": "/api/artists?_ev_artist_route=/api/artist-drafts-sweep" },
     { "source": "/api/artist-opening", "destination": "/api/artists?_ev_artist_route=/api/artist-opening" },
-    { "source": "/shop", "destination": "/index.html" },
+    { "source": "/shop", "destination": "/collection/index.html" },
+    { "source": "/shop/:slug", "destination": "/collection/:slug/index.html" },
+    { "source": "/fr/shop", "destination": "/fr/collection/index.html" },
+    { "source": "/fr/shop/:slug", "destination": "/fr/collection/:slug/index.html" },
+    { "source": "/it/shop", "destination": "/it/collection/index.html" },
+    { "source": "/it/shop/:slug", "destination": "/it/collection/:slug/index.html" },
+    { "source": "/de/shop", "destination": "/de/collection/index.html" },
+    { "source": "/de/shop/:slug", "destination": "/de/collection/:slug/index.html" },
     { "source": "/story", "destination": "/index.html" },
     { "source": "/newsletter", "destination": "/index.html" },
     { "source": "/contact", "destination": "/index.html" },
@@ -60,6 +68,12 @@
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/seo-review/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     },
     {
