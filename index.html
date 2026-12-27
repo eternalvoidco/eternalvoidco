@@ -14579,9 +14579,15 @@
                 filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
         body.mobile-menu-open.menu-panel-open .mobile-menu,
-        body.mobile-menu-open.menu-panel-open .mobile-menu-edge,
-        body.mobile-menu-open.menu-panel-open .nav {
+        body.mobile-menu-open.menu-panel-open .mobile-menu-edge {
             z-index: 2800;
+        }
+        /* CLOSE lives in the nav. The drawer is raised with a panel open, so
+           the nav has to stay above it or the close control disappears. */
+        body.mobile-menu-open.menu-panel-open .nav,
+        body.mobile-menu-open.menu-panel-open .nav.scrolled,
+        body.mobile-menu-open.menu-panel-open .nav:not(.scrolled):hover {
+            z-index: 2910;
         }
         body.mobile-menu-open.menu-panel-open.menu-panel-focus .mobile-menu {
             filter: blur(2.5px);
@@ -14608,6 +14614,13 @@
             }
         }
         @media (max-width: 900px) {
+            body.mobile-menu-open.menu-panel-open .void-modal.void-prefs-modal,
+            body.mobile-menu-open.menu-panel-open .void-modal.void-folio-modal,
+            body.mobile-menu-open.menu-panel-open .size-guide-overlay,
+            body.mobile-menu-open.menu-panel-open .style-guide-overlay,
+            body.mobile-menu-open.menu-panel-open .preorder-modal-backdrop {
+                padding-top: max(56px, env(safe-area-inset-top, 0px));
+            }
             body.mobile-menu-open.menu-panel-open.menu-focus .mobile-menu,
             body.mobile-menu-open.menu-panel-open.menu-focus .nav {
                 z-index: 2900;
@@ -19707,6 +19720,18 @@
             navMenuToggle.addEventListener('click', () => {
                 const isOpen = document.body.classList.contains('mobile-menu-open')
                     && !document.body.classList.contains('mobile-menu-closing');
+                if (isOpen && document.body.classList.contains('menu-panel-open')) {
+                    if (window.voidPrefs && window.voidPrefs.isOpen()) window.voidPrefs.closeAll();
+                    const profile = document.getElementById('voidProfile');
+                    const profileClose = profile && profile.querySelector('[data-close-modal]');
+                    if (profile && profile.classList.contains('active') && profileClose) profileClose.click();
+                    const sizeClose = document.getElementById('sizeGuideClose');
+                    if (document.getElementById('sizeGuideOverlay').classList.contains('open') && sizeClose) sizeClose.click();
+                    const codesClose = document.getElementById('styleGuideClose');
+                    if (document.getElementById('styleGuideOverlay').classList.contains('open') && codesClose) codesClose.click();
+                    const preorderClose = document.getElementById('preorderModalClose');
+                    if (document.querySelector('.preorder-modal-backdrop.active') && preorderClose) preorderClose.click();
+                }
                 setMobileMenu(!isOpen);
                 if (isOpen) focusElementSafely(navMenuToggle);
             });
