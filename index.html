@@ -14566,6 +14566,51 @@
             transition: opacity 0.2s ease, visibility 0.2s ease;
             transform: none;
         }
+
+        /* Menu panels sit beside the drawer, and the drawer stays usable.
+           Hovering the panel softens the menu; hovering the menu clears it,
+           so another entry can be opened without closing the first. */
+        .mobile-menu { transition: filter 0.35s ease, opacity 0.35s ease; }
+        body.mobile-menu-open.menu-panel-open .mobile-menu,
+        body.mobile-menu-open.menu-panel-open .mobile-menu-edge,
+        body.mobile-menu-open.menu-panel-open .nav {
+            z-index: 2800;
+        }
+        body.mobile-menu-open.menu-panel-open.menu-panel-focus .mobile-menu {
+            filter: blur(8px);
+            opacity: 0.58;
+        }
+        body.menu-panel-open .void-prefs-modal::before { opacity: 0; }
+        @media (min-width: 901px) {
+            body.mobile-menu-open.menu-panel-open .void-modal.void-prefs-modal,
+            body.mobile-menu-open.menu-panel-open .void-modal.void-folio-modal,
+            body.mobile-menu-open.menu-panel-open .size-guide-overlay,
+            body.mobile-menu-open.menu-panel-open .style-guide-overlay,
+            body.mobile-menu-open.menu-panel-open .preorder-modal-backdrop {
+                left: var(--drawer-w);
+                right: 0;
+                width: auto;
+            }
+            body.mobile-menu-open.menu-panel-open .void-modal-panel.void-prefs,
+            body.mobile-menu-open.menu-panel-open .void-modal-panel.void-folio {
+                width: min(100%, 1080px);
+            }
+            body.mobile-menu-open.menu-panel-open .size-guide-panel,
+            body.mobile-menu-open.menu-panel-open .style-guide-panel {
+                width: min(100%, 1080px);
+            }
+        }
+        @media (max-width: 900px) {
+            body.mobile-menu-open.menu-panel-open.menu-focus .mobile-menu,
+            body.mobile-menu-open.menu-panel-open.menu-focus .nav {
+                z-index: 2900;
+                filter: none;
+                opacity: 1;
+            }
+            body.mobile-menu-open.menu-panel-open:not(.menu-focus) .mobile-menu {
+                z-index: 1400;
+            }
+        }
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0J10500JCQ"></script>
@@ -19674,6 +19719,77 @@
             // Preferences (a child layer of the drawer) closes the drawer with it.
             window.voidMenu = { close: () => setMobileMenu(false), isOpen: () => document.body.classList.contains('mobile-menu-open') };
 
+            // Panels opened from the drawer stay beside it. The drawer is not
+            // made inert, so another entry can be chosen while a panel is open.
+            (function menuPanels() {
+                const menu = mobileMenu;
+                const panelSelector = '.void-prefs-modal.active, #voidProfile.active, .size-guide-overlay.open, .style-guide-overlay.open, .preorder-modal-backdrop.active';
+                function anyPanel() { return !!document.querySelector(panelSelector); }
+                function sync() {
+                    const open = document.body.classList.contains('mobile-menu-open') && anyPanel();
+                    document.body.classList.toggle('menu-panel-open', open);
+                    if (!open) document.body.classList.remove('menu-panel-focus', 'menu-focus');
+                }
+                function closeOthers(keep) {
+                    if (keep !== 'settings' && window.voidPrefs && window.voidPrefs.isOpen()) window.voidPrefs.back();
+                    if (keep !== 'profile') {
+                        const profile = document.getElementById('voidProfile');
+                        const close = profile && profile.querySelector('[data-close-modal]');
+                        if (profile && profile.classList.contains('active') && close) close.click();
+                    }
+                    if (keep !== 'size' && document.getElementById('sizeGuideOverlay').classList.contains('open')) {
+                        const close = document.getElementById('sizeGuideClose');
+                        if (close) close.click();
+                    }
+                    if (keep !== 'codes' && document.getElementById('styleGuideOverlay').classList.contains('open')) {
+                        const close = document.getElementById('styleGuideClose');
+                        if (close) close.click();
+                    }
+                    if (keep !== 'preorder') {
+                        const pre = document.querySelector('.preorder-modal-backdrop.active');
+                        const close = document.getElementById('preorderModalClose');
+                        if (pre && close) close.click();
+                    }
+                }
+                menu.addEventListener('pointerenter', () => {
+                    if (!document.body.classList.contains('menu-panel-open')) return;
+                    document.body.classList.remove('menu-panel-focus');
+                    document.body.classList.add('menu-focus');
+                });
+                menu.addEventListener('pointerleave', () => {
+                    document.body.classList.remove('menu-focus');
+                    if (document.body.classList.contains('menu-panel-open')) document.body.classList.add('menu-panel-focus');
+                });
+                document.addEventListener('pointerover', (event) => {
+                    if (!document.body.classList.contains('menu-panel-open')) return;
+                    const panel = event.target.closest && event.target.closest('.void-prefs-modal, #voidProfile, .size-guide-overlay, .style-guide-overlay, .preorder-modal-backdrop');
+                    if (panel && !menu.contains(event.target)) {
+                        document.body.classList.add('menu-panel-focus');
+                        document.body.classList.remove('menu-focus');
+                    }
+                });
+                menu.addEventListener('click', (event) => {
+                    const item = event.target.closest('[data-dock="settings"], [data-dock="profile"], [data-size-guide-trigger], [data-style-guide-trigger], [data-preorder-trigger]');
+                    if (!item) return;
+                    const keep = item.matches('[data-dock="settings"]') ? 'settings'
+                        : item.matches('[data-dock="profile"]') ? 'profile'
+                        : item.matches('[data-size-guide-trigger]') ? 'size'
+                        : item.matches('[data-style-guide-trigger]') ? 'codes'
+                        : 'preorder';
+                    closeOthers(keep);
+                    window.setTimeout(sync, 0);
+                    window.setTimeout(sync, 80);
+                }, true);
+                const watch = new MutationObserver(sync);
+                ['voidSettings', 'voidProfile', 'sizeGuideOverlay', 'styleGuideOverlay'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) watch.observe(el, { attributes: true, attributeFilter: ['class'] });
+                });
+                const pre = document.querySelector('.preorder-modal-backdrop');
+                if (pre) watch.observe(pre, { attributes: true, attributeFilter: ['class'] });
+                document.body.addEventListener('click', () => window.setTimeout(sync, 0));
+            })();
+
             // Single-open accordion: gold is only meaningful as an active state
             // if exactly one category can ever be wearing it.
             menuGroups.forEach((group) => {
@@ -19690,7 +19806,7 @@
             // own handler — scroll, pre-order, product — still runs). Category
             // toggles, the language row and the region control are excluded:
             // all are meant to be used while the drawer stays open.
-            mobileMenu.querySelectorAll('a, button:not(.mm-cat):not(.language-option):not(.mm-region-row):not(.mm-switch):not([data-dock="settings"])').forEach((el) => {
+            mobileMenu.querySelectorAll('a, button:not(.mm-cat):not(.language-option):not(.mm-region-row):not(.mm-switch):not([data-dock="settings"]):not([data-dock="profile"]):not([data-size-guide-trigger]):not([data-style-guide-trigger]):not([data-preorder-trigger])').forEach((el) => {
                 el.addEventListener('click', () => setMobileMenu(false));
             });
 
@@ -25231,7 +25347,7 @@
 
             lastStyleGuideFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             closeCartPopup();
-            if (typeof closeMobileMenu === 'function') closeMobileMenu();
+            if (!document.body.classList.contains('mobile-menu-open') && typeof closeMobileMenu === 'function') closeMobileMenu();
 
             styleGuideOverlay.classList.add('open');
             styleGuideOverlay.scrollTop = 0;
@@ -26491,7 +26607,7 @@
                     syncSettings();
                     settingsModal.classList.toggle('is-standalone', !S.child);
                     if (prefsBack) prefsBack.hidden = !S.child;
-                    if (S.child && menu) { menu.setAttribute('inert', ''); document.body.classList.add('prefs-open'); }
+                    if (S.child && menu) { menu.removeAttribute('inert'); document.body.classList.add('prefs-open', 'menu-panel-open'); }
                     else document.body.classList.add('void-auth-open');
                     settingsModal.classList.add('active');
                     settingsModal.setAttribute('aria-hidden', 'false');
