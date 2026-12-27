@@ -14157,6 +14157,13 @@
             transition: visibility 0s linear 0.32s;
         }
         .void-modal.void-prefs-modal.active { transition: visibility 0s; }
+        /* After the shutters finish, hide at once. The old delay left the
+           panel visible, and clearing the clip then flashed it open again. */
+        .void-modal.void-prefs-modal:not(.active) {
+            visibility: hidden;
+            transition: none;
+            pointer-events: none;
+        }
         /* From the first frame of Back or Close the layer lets go of the
            pointer, so the drawer is usable while the shutters run home. */
         .void-modal.void-prefs-modal.is-leaving,
@@ -19753,7 +19760,10 @@
                 focusElementSafely(event.shiftKey ? items[items.length - 1] : items[0]);
             });
 
-            mobileMenuBackdrop.addEventListener('click', () => setMobileMenu(false));
+            mobileMenuBackdrop.addEventListener('click', () => {
+                if (window.voidPrefs && window.voidPrefs.isOpen()) window.voidPrefs.closeAll();
+                setMobileMenu(false);
+            });
 
             // Preferences (a child layer of the drawer) closes the drawer with it.
             window.voidMenu = { close: () => setMobileMenu(false), isOpen: () => document.body.classList.contains('mobile-menu-open') };
@@ -19762,7 +19772,7 @@
             // made inert, so another entry can be chosen while a panel is open.
             (function menuPanels() {
                 const menu = mobileMenu;
-                const panelSelector = '.void-prefs-modal.active, #voidProfile.active, .size-guide-overlay.open, .style-guide-overlay.open, .preorder-modal-backdrop.active';
+                const panelSelector = '.void-prefs-modal.active, .void-prefs-modal.is-leaving, #voidProfile.active, .size-guide-overlay.open, .style-guide-overlay.open, .preorder-modal-backdrop.active';
                 let releaseTimer = 0;
                 function anyPanel() { return !!document.querySelector(panelSelector); }
                 function releaseDock() {
@@ -19780,6 +19790,13 @@
                     }
                     if (!document.body.classList.contains('menu-panel-open')) return;
                     if (!menuOpen) {
+                        const prefs = document.getElementById('voidSettings');
+                        const prefsVisible = prefs && getComputedStyle(prefs).visibility !== 'hidden';
+                        if (prefsVisible) {
+                            if (releaseTimer) window.clearTimeout(releaseTimer);
+                            releaseTimer = window.setTimeout(releaseDock, 80);
+                            return;
+                        }
                         if (releaseTimer) { window.clearTimeout(releaseTimer); releaseTimer = 0; }
                         document.body.classList.remove('menu-panel-open');
                         return;
@@ -26620,6 +26637,7 @@
                 function stop() {
                     S.anims.forEach((a) => { try { a.commitStyles(); } catch (e) {} a.cancel(); });
                     S.anims = [];
+                    if (prefsPanel) prefsPanel.getAnimations().forEach((a) => { try { a.cancel(); } catch (e) {} });
                     // The stagger is never committed: an interrupted rise would
                     // otherwise leave its opacity: 0 written inline for good.
                     S.rise.forEach((a) => a.cancel());
@@ -26630,7 +26648,10 @@
 
                 function shutter(to, ms, delay) {
                     if (!prefsPanel || typeof prefsPanel.animate !== 'function') return null;
-                    const from = prefsPanel.style.clipPath || (to === OPEN ? SHUT : OPEN);
+                    // The open animation leaves the shut clip written inline, so
+                    // the visible clip has to be read back before the close runs.
+                    const visible = getComputedStyle(prefsPanel).clipPath;
+                    const from = (visible && visible !== 'none') ? visible : (prefsPanel.style.clipPath || (to === OPEN ? SHUT : OPEN));
                     const share = (v) => v === OPEN ? '0%' : '50%';
                     const a = prefsPanel.animate([{ clipPath: from }, { clipPath: to }], { duration: ms, delay, easing: MECH, fill: 'both' });
                     S.anims.push(a);
@@ -26683,9 +26704,17 @@
                 function finish(gen) {
                     if (gen !== S.gen) return;
                     stop();
+                    // Stay shut. Clearing the clip while visibility is still
+                    // delayed snaps the panel fully open again, and with the
+                    // menu closing that flash lands in the centre of the page.
+                    if (prefsPanel) prefsPanel.style.clipPath = SHUT;
                     settingsModal.classList.remove('active', 'is-leaving');
                     settingsModal.setAttribute('aria-hidden', 'true');
-                    if (prefsPanel) prefsPanel.style.clipPath = '';
+                    window.setTimeout(() => {
+                        if (prefsPanel && !settingsModal.classList.contains('active') && getComputedStyle(settingsModal).visibility === 'hidden') {
+                            prefsPanel.style.clipPath = '';
+                        }
+                    }, 40);
                     const authEl = document.getElementById('voidAuth');
                     if (!document.querySelector('.void-modal.active') && !(authEl && authEl.classList.contains('active'))) document.body.classList.remove('void-auth-open');
                 }
