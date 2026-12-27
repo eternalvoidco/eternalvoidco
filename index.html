@@ -14570,15 +14570,22 @@
         /* Menu panels sit beside the drawer, and the drawer stays usable.
            Hovering the panel softens the menu; hovering the menu clears it,
            so another entry can be opened without closing the first. */
-        .mobile-menu { transition: filter 0.35s ease, opacity 0.35s ease; }
+        .mobile-menu {
+            transition:
+                clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.5s ease,
+                filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
         body.mobile-menu-open.menu-panel-open .mobile-menu,
         body.mobile-menu-open.menu-panel-open .mobile-menu-edge,
         body.mobile-menu-open.menu-panel-open .nav {
             z-index: 2800;
         }
         body.mobile-menu-open.menu-panel-open.menu-panel-focus .mobile-menu {
-            filter: blur(8px);
-            opacity: 0.58;
+            filter: blur(2.5px);
+            opacity: 0.86;
         }
         body.menu-panel-open .void-prefs-modal::before { opacity: 0; }
         @media (min-width: 901px) {
