@@ -2,15 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0J10500JCQ"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag() {
-            dataLayer.push(arguments);
-        }
+        function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-
         gtag('config', 'G-0J10500JCQ');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,405 +17,295 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=20261214-ink">
     <link rel="shortcut icon" href="/favicon.ico?v=20261214-ink">
     <title>Privacy Policy | VOID©</title>
-    <meta name="description" content="Privacy Policy for VOID© newsletter and pre-order email signups.">
+    <meta name="description" content="Privacy Policy for Eternal Void, operated by PLAST-TECH-TEAM Kft.">
+    <link rel="canonical" href="https://eternalvoid.co/privacy-policy.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --void-black: #000;
-            --void-near: #060606;
-            --void-white: #f5f2ec;
-            --void-grey: #8f8778;
-            --void-muted: #bdb5a8;
-            --void-border: rgba(199, 169, 108, 0.34);
-            --void-border-soft: rgba(255, 255, 255, 0.08);
-            --void-accent: #c7a96c;
-            --void-accent-soft: #d8c085;
-            --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            position: relative;
-            min-height: 100vh;
-            background: var(--void-black);
-            color: var(--void-white);
-            font-family: 'Manrope', sans-serif;
-            line-height: 1.8;
-            overflow-x: hidden;
-        }
-
-        /* Ambient depth: a faint gold bloom drifting behind a fine grain wash. */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background:
-                radial-gradient(120% 80% at 12% -10%, rgba(199, 169, 108, 0.09), transparent 46%),
-                radial-gradient(90% 70% at 92% 108%, rgba(199, 169, 108, 0.06), transparent 50%),
-                radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-            animation: voidBloom 22s ease-in-out infinite alternate;
-        }
-
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.4;
-            mix-blend-mode: overlay;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-            background-size: 3px 3px;
-        }
-
-        @keyframes voidBloom {
-            0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
-            100% { transform: translate3d(2%, 1.5%, 0) scale(1.06); }
-        }
-
-        .page {
-            position: relative;
-            z-index: 1;
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 3rem 1.4rem 4.5rem;
-        }
-
-        .page-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-            margin-bottom: 3.4rem;
-        }
-
-        .brand {
-            display: inline-block;
-            text-decoration: none;
-            color: var(--void-white);
-        }
-
-        .brand-name {
-            display: block;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.3rem;
-            letter-spacing: 0.34em;
-            line-height: 1;
-        }
-
-        .brand-tagline {
-            display: block;
-            margin-top: 0.5rem;
-            color: var(--void-grey);
-            font-size: 0.72rem;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-        }
-
-        .brand-copyright {
-            display: inline-block;
-            margin-left: 0.06em;
-            font-size: 0.44em;
-            line-height: 0;
-            letter-spacing: 0;
-            vertical-align: super;
-            transform: translateY(-0.2em);
-        }
-
-        .brand-name .brand-copyright {
-            margin-left: 0.035em;
-            font-size: 0.36em;
-            transform: translateY(-0.42em);
-        }
-
-        /* ── Refined "Back to VOID" button ─────────────────────────────── */
-        .back-link {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.7rem;
-            overflow: hidden;
-            border: 1px solid var(--void-border);
-            border-radius: 4px;
-            padding: 0.85rem 1.35rem;
-            color: var(--void-white);
-            text-decoration: none;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            background: linear-gradient(160deg, rgba(24, 22, 18, 0.6), rgba(6, 6, 6, 0.6));
-            box-shadow: inset 0 0 0 1px rgba(199, 169, 108, 0.05), 0 10px 26px rgba(0, 0, 0, 0.45);
-            transition: border-color 0.5s var(--ease-lux), color 0.4s ease, transform 0.5s var(--ease-lux), box-shadow 0.5s var(--ease-lux);
-        }
-
-        /* Silver/gold sheen sweep on hover. */
-        .back-link::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background: linear-gradient(115deg, transparent 38%, rgba(245, 232, 202, 0.16) 50%, transparent 62%);
-            transform: translateX(-120%);
-        }
-
-        .back-link:hover,
-        .back-link:focus-visible {
-            border-color: rgba(199, 169, 108, 0.85);
-            transform: translateY(-2px);
-            box-shadow: inset 0 0 0 1px rgba(199, 169, 108, 0.12), 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 22px rgba(199, 169, 108, 0.14);
-            outline: none;
-        }
-
-        .back-link:hover::before,
-        .back-link:focus-visible::before {
-            transition: transform 0.9s var(--ease-lux);
-            transform: translateX(120%);
-        }
-
-        .back-link .back-arrow {
-            position: relative;
-            z-index: 1;
-            display: inline-flex;
-            transition: transform 0.5s var(--ease-lux);
-        }
-
-        .back-link .back-arrow svg {
-            width: 15px;
-            height: 15px;
-            display: block;
-        }
-
-        .back-link:hover .back-arrow,
-        .back-link:focus-visible .back-arrow {
-            transform: translateX(-4px);
-        }
-
-        .back-link .back-text {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Compact variant used at the top of the page. */
-        .back-link.back-top {
-            padding: 0.7rem 1.1rem;
-            font-size: 0.64rem;
-            letter-spacing: 0.18em;
-            align-self: flex-start;
-        }
-
-        .back-link.back-bottom {
-            margin-top: 2.6rem;
-        }
-
-        /* ── Policy body ───────────────────────────────────────────────── */
-        .policy {
-            position: relative;
-            border-top: 1px solid var(--void-border);
-            border-bottom: 1px solid var(--void-border-soft);
-            padding: 3rem 0;
-        }
-
-        .kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.7rem;
-            color: var(--void-accent);
-            font-size: 0.76rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-
-        .kicker::before {
-            content: '';
-            width: 26px;
-            height: 1px;
-            background: linear-gradient(90deg, var(--void-accent), transparent);
-        }
-
-        h1, h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 400;
-        }
-
-        h1 {
-            font-size: clamp(3rem, 8vw, 5.8rem);
-            line-height: 0.95;
-            margin-bottom: 1.6rem;
-        }
-
-        h2 {
-            position: relative;
-            color: var(--void-white);
-            font-size: 1.45rem;
-            margin: 2.4rem 0 0.7rem;
-            padding-left: 1rem;
-        }
-
-        /* Fine gold marker beside each section heading. */
-        h2::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.35em;
-            bottom: 0.35em;
-            width: 2px;
-            background: linear-gradient(180deg, var(--void-accent), rgba(199, 169, 108, 0.15));
-        }
-
-        p, li {
-            color: var(--void-muted);
-            font-size: 0.96rem;
-            font-weight: 300;
-        }
-
-        ul {
-            padding-left: 1.2rem;
-        }
-
-        a {
-            color: var(--void-accent);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        p a, li a {
-            border-bottom: 1px solid rgba(199, 169, 108, 0.35);
-        }
-
-        a:hover {
-            color: var(--void-white);
-        }
-
-        .updated {
-            display: inline-block;
-            color: var(--void-grey);
-            font-size: 0.82rem;
-            margin-bottom: 2rem;
-            padding: 0.35rem 0.8rem;
-            border: 1px solid var(--void-border-soft);
-            border-radius: 40px;
-            letter-spacing: 0.06em;
-        }
-
-        /* Staggered reveal on load. */
-        .reveal {
-            opacity: 0;
-            transform: translateY(16px);
-            animation: voidReveal 0.9s var(--ease-lux) forwards;
-        }
-
-        .reveal.d1 { animation-delay: 0.05s; }
-        .reveal.d2 { animation-delay: 0.16s; }
-        .reveal.d3 { animation-delay: 0.28s; }
-
-        @keyframes voidReveal {
-            to { opacity: 1; transform: none; }
-        }
-
-        @media (max-width: 640px) {
-            .page {
-                padding: 2rem 1.1rem 3.4rem;
-            }
-
-            .page-top {
-                margin-bottom: 2.4rem;
-            }
-
-            .policy {
-                padding: 2.2rem 0;
-            }
-
-            /* Full-width, thumb-friendly buttons on phones. */
-            .back-link.back-bottom {
-                display: flex;
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            body::before { animation: none; }
-            .reveal { opacity: 1; transform: none; animation: none; }
-            .back-link, .back-link::before, .back-link .back-arrow { transition: none; }
-        }
-    </style>
-    <!-- The house scrollbar, as the homepage draws it. -->
+    <link rel="stylesheet" href="/assets/void-legal.css?v=20261227">
     <link rel="stylesheet" href="/assets/void-scrollbar.css?v=20261120-scrollbar">
 </head>
 <body>
     <main class="page">
         <div class="page-top">
-            <a href="/" class="brand reveal d1" aria-label="Back to VOID© homepage">
+            <a href="/" class="brand" aria-label="Back to VOID© homepage">
                 <span class="brand-name">VOID<sup class="brand-copyright">©</sup></span>
                 <span class="brand-tagline">FEEL THE</span>
             </a>
-            <a href="/" class="back-link back-top reveal d1" aria-label="Back to VOID© homepage">
-                <span class="back-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <span class="back-text">Back</span>
-            </a>
+            <div class="lang-switch" role="group" aria-label="Language">
+                <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+                <button type="button" data-lang-btn="fr" aria-pressed="false">FR</button>
+                <button type="button" data-lang-btn="it" aria-pressed="false">IT</button>
+                <button type="button" data-lang-btn="de" aria-pressed="false">DE</button>
+            </div>
         </div>
 
-        <section class="policy reveal d2">
+        <section class="policy" data-legal="en">
             <p class="kicker">Privacy Policy</p>
-            <h1>Email Privacy</h1>
-            <p class="updated">Last updated: October 4, 2026</p>
+            <h1 data-doc-title="Privacy Policy | VOID©">Privacy</h1>
+            <p class="updated">Last updated: 27 December 2026</p>
 
-            <p>This Privacy Policy explains how VOID<sup class="brand-copyright">©</sup> handles personal information submitted through newsletter and pre-order signup forms on eternalvoid.co.</p>
+            <h2>Controller</h2>
+            <p>The controller of personal data collected through eternalvoid.co is PLAST-TECH-TEAM Korlátolt Felelősségű Társaság (PLAST-TECH-TEAM Kft.), which operates the clothing brand Eternal Void.</p>
+            <dl class="facts">
+                <div><dt>Registered office</dt><dd>Dózsa György utca 40., 2143 Kistarcsa, Hungary</dd></div>
+                <div><dt>Company registration number</dt><dd>13-09-118057</dd></div>
+                <div><dt>Hungarian tax number</dt><dd>14208878-2-13</dd></div>
+                <div><dt>EU VAT number</dt><dd>HU14208878</dd></div>
+                <div><dt>Managing Director</dt><dd>Mihály Szeder</dd></div>
+                <div><dt>Contact</dt><dd><a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a></dd></div>
+            </dl>
+            <p>Company details are also set out in the <a href="/legal-notice.html">Legal Notice</a>.</p>
 
-            <h2>Information we collect</h2>
-            <p>When you sign up, we may collect your email address. For pre-order access, we may also collect your country or the country you type manually when selecting Other.</p>
+            <h2>What this site does now</h2>
+            <p>The website presents the Eternal Void collection. Purchasing, checkout, payment, new customer accounts, and the collection of shipping details are temporarily closed. You can still subscribe to the newsletter and ask to be notified when the collection opens. Those requests are not orders.</p>
 
-            <h2>How we use your information</h2>
-            <p>We use this information to send newsletter confirmations, pre-order access confirmations, drop updates, shipping availability updates, early release details, and brand communications related to VOID<sup class="brand-copyright">©</sup>.</p>
+            <h2>Data we process</h2>
+            <ul>
+                <li>Newsletter and drop notifications: email address, and for a drop notification the country you select, together with the time of consent.</li>
+                <li>Existing accounts: email address and sign-in records held for accounts that already exist. New account registration is closed.</li>
+                <li>Artist applications on the EV for Artists pages: name, email, country, project title, description, portfolio link, and any file you upload.</li>
+                <li>Technical data needed to deliver the site, such as IP address and request logs, processed by the hosting and network providers named below.</li>
+                <li>Preferences stored on your device, including language and, while the shop is closed, any bag contents already saved in the browser.</li>
+                <li>Analytics events from Google Analytics, measurement ID G-0J10500JCQ.</li>
+            </ul>
 
-            <h2>Email delivery providers</h2>
-            <p>We use trusted third-party services to operate the website and send emails, including Vercel for hosting and serverless functions, Supabase for storing signup records, Resend for transactional email delivery, and Cloudflare for domain and email routing services.</p>
+            <h2>Purposes and legal bases</h2>
+            <p>We send newsletter and drop emails because you asked for them. The legal basis is your consent under Article 6(1)(a) GDPR. You can withdraw that consent at any time, and withdrawal does not affect processing already carried out.</p>
+            <p>We operate the website, keep it secure, and answer messages sent to support@eternalvoid.co on the basis of our legitimate interest under Article 6(1)(f) GDPR.</p>
+            <p>Artist applications are processed to assess the submission you send us, on the basis of steps taken at your request before any agreement, under Article 6(1)(b) GDPR, and otherwise on consent where a form asks for it.</p>
+            <p>We do not sell personal data.</p>
 
-            <h2>Legal basis</h2>
-            <p>We process signup information based on your consent when you submit a newsletter or pre-order form. You can withdraw that consent at any time by contacting us.</p>
+            <h2>Retention</h2>
+            <p>Newsletter and notification records are kept while the subscription is active. If you unsubscribe, the address is kept on a suppression list only so that we do not email you again. You may ask us to delete your data. We keep a record only where the law requires it, or where we must be able to show that you unsubscribed.</p>
 
-            <h2>Data retention</h2>
-            <p>We keep signup information only as long as needed to provide updates, manage pre-order access, and maintain our email communications. If you unsubscribe, we keep your email address on a suppression list solely so that we do not email you again. You can request deletion at any time.</p>
+            <h2>Processors</h2>
+            <ul>
+                <li>Vercel Inc. hosts the website and its server functions. <a href="https://vercel.com/legal/privacy-notice">Vercel privacy notice</a>.</li>
+                <li>Supabase stores signup records, account authentication, and related application data. <a href="https://supabase.com/privacy">Supabase privacy policy</a>.</li>
+                <li>Resend sends the confirmation and notification emails. <a href="https://resend.com/legal/privacy-policy">Resend privacy policy</a>.</li>
+                <li>Porkbun provides the domain DNS and forwards email for eternalvoid.co. The public nameservers are Porkbun nameservers, and mail for the domain is delivered to Porkbun forwarding. <a href="https://porkbun.com/legal/agreement/privacy_policy">Porkbun privacy policy</a>.</li>
+                <li>Google Analytics measures visits to the site. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
+            </ul>
+            <p>Checkout code for Stripe remains in the project, but payment is not offered while sales are closed, and the checkout service refuses new orders.</p>
+
+            <h2>International transfers</h2>
+            <p>Some providers process data outside Hungary, including in the United States. Vercel states that it complies with the EU-U.S. Data Privacy Framework. For the other providers, the transfer is described in the privacy notice linked above. We do not transfer your data for sale.</p>
+
+            <h2>Cookies and similar storage</h2>
+            <p>The site stores your language choice and similar preferences in the browser so the page can remember them. Google Analytics may set cookies to measure visits. You can block or delete cookies in your browser. Blocking necessary storage may stop a preference from being remembered.</p>
+
+            <h2>Marketing consent</h2>
+            <p>The newsletter and the drop-notification forms ask you to agree to receive those emails. The consent note links to this policy. We do not treat a notification request as an order, and we do not add you to the list unless you submit the form.</p>
 
             <h2>Your rights</h2>
-            <p>Depending on your location, you may request access, correction, deletion, or restriction of your personal information. You may also ask us to stop sending marketing or pre-order emails.</p>
-
-            <h2>Unsubscribing</h2>
-            <p>You can unsubscribe from VOID<sup class="brand-copyright">©</sup> newsletter and pre-order email communications at any time, from the link in our emails or <a href="/unsubscribe.html">here</a>.</p>
-
-            <h2>How to contact us</h2>
-            <p>For privacy requests, email us at <a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a>.</p>
+            <p>You may request access, rectification, erasure, restriction, portability, and objection, and you may withdraw consent, by writing to <a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a>. You may also unsubscribe from the link in our emails or on the <a href="/unsubscribe.html">unsubscribe page</a>.</p>
+            <p>You may lodge a complaint with the supervisory authority:</p>
+            <dl class="facts">
+                <div><dt>Authority</dt><dd>National Authority for Data Protection and Freedom of Information (NAIH)</dd></div>
+                <div><dt>Address</dt><dd>Falk Miksa utca 9–11., 1055 Budapest, Hungary</dd></div>
+                <div><dt>Telephone</dt><dd>+36 1 391 1400</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a></dd></div>
+                <div><dt>Website</dt><dd><a href="https://www.naih.hu/">https://www.naih.hu/</a></dd></div>
+            </dl>
 
             <h2>Updates</h2>
-            <p>We may update this Privacy Policy when our services, providers, or legal requirements change. The latest version will always be available on this page.</p>
+            <p>We update this policy when the site, the providers, or the law changes. The current version is always on this page.</p>
         </section>
 
-        <a href="/" class="back-link back-bottom reveal d3">
+        <section class="policy" data-legal="fr" hidden>
+            <p class="kicker">Politique de confidentialité</p>
+            <h1 data-doc-title="Politique de confidentialité | VOID©">Confidentialité</h1>
+            <p class="updated">Dernière mise à jour : 27 décembre 2026</p>
+            <h2>Responsable du traitement</h2>
+            <p>Le responsable des données collectées sur eternalvoid.co est PLAST-TECH-TEAM Korlátolt Felelősségű Társaság (PLAST-TECH-TEAM Kft.), qui exploite la marque Eternal Void.</p>
+            <dl class="facts">
+                <div><dt>Siège social</dt><dd>Dózsa György utca 40., 2143 Kistarcsa, Hongrie</dd></div>
+                <div><dt>Numéro d’immatriculation</dt><dd>13-09-118057</dd></div>
+                <div><dt>Numéro fiscal hongrois</dt><dd>14208878-2-13</dd></div>
+                <div><dt>Numéro de TVA UE</dt><dd>HU14208878</dd></div>
+                <div><dt>Directeur général</dt><dd>Mihály Szeder</dd></div>
+                <div><dt>Contact</dt><dd><a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a></dd></div>
+            </dl>
+            <p>Les informations sur la société figurent aussi dans les <a href="/legal-notice.html">mentions légales</a>.</p>
+            <h2>Ce que le site fait actuellement</h2>
+            <p>Le site présente la collection Eternal Void. L’achat, le paiement, la création de compte et la collecte d’adresses de livraison sont temporairement fermés. Vous pouvez toujours vous inscrire à la newsletter et demander à être prévenu de l’ouverture. Ces demandes ne sont pas des commandes.</p>
+            <h2>Données traitées</h2>
+            <ul>
+                <li>Newsletter et avis de sortie : adresse e-mail, et pour un avis de sortie le pays choisi, avec l’heure du consentement.</li>
+                <li>Comptes existants : adresse e-mail et données de connexion. L’inscription de nouveaux comptes est fermée.</li>
+                <li>Candidatures EV for Artists : nom, e-mail, pays, titre, description, lien de portfolio et fichier envoyé.</li>
+                <li>Données techniques nécessaires au site, notamment l’adresse IP et les journaux, traitées par les prestataires ci-dessous.</li>
+                <li>Préférences enregistrées sur l’appareil, dont la langue.</li>
+                <li>Mesure d’audience Google Analytics, identifiant G-0J10500JCQ.</li>
+            </ul>
+            <h2>Finalités et bases légales</h2>
+            <p>Les e-mails de newsletter et d’avis sont envoyés parce que vous les avez demandés. La base légale est votre consentement, article 6, paragraphe 1, point a), du RGPD. Vous pouvez le retirer à tout moment.</p>
+            <p>L’exploitation et la sécurité du site, ainsi que les réponses à support@eternalvoid.co, reposent sur notre intérêt légitime, article 6, paragraphe 1, point f), du RGPD.</p>
+            <p>Les candidatures d’artistes sont traitées pour examiner l’envoi, sur la base de mesures précontractuelles prises à votre demande, article 6, paragraphe 1, point b), du RGPD.</p>
+            <p>Nous ne vendons pas de données personnelles.</p>
+            <h2>Conservation</h2>
+            <p>Les inscriptions sont conservées tant que l’abonnement est actif. Après désinscription, l’adresse reste sur une liste d’opposition uniquement pour ne plus vous écrire. Vous pouvez demander l’effacement, sauf lorsqu’une obligation légale impose de conserver une trace.</p>
+            <h2>Sous-traitants</h2>
+            <ul>
+                <li>Vercel Inc. héberge le site. <a href="https://vercel.com/legal/privacy-notice">Notice Vercel</a>.</li>
+                <li>Supabase stocke les inscriptions et l’authentification. <a href="https://supabase.com/privacy">Politique Supabase</a>.</li>
+                <li>Resend envoie les e-mails. <a href="https://resend.com/legal/privacy-policy">Politique Resend</a>.</li>
+                <li>Porkbun fournit le DNS du domaine et le transfert des e-mails d’eternalvoid.co. <a href="https://porkbun.com/legal/agreement/privacy_policy">Politique Porkbun</a>.</li>
+                <li>Google Analytics mesure les visites. <a href="https://policies.google.com/privacy">Politique Google</a>.</li>
+            </ul>
+            <p>Le code de paiement Stripe reste dans le projet, mais aucun paiement n’est proposé tant que les ventes sont fermées.</p>
+            <h2>Transferts internationaux</h2>
+            <p>Certains prestataires traitent des données hors de Hongrie, notamment aux États-Unis. Vercel indique adhérer au cadre de protection des données UE–États-Unis. Pour les autres, le transfert est décrit dans la notice liée ci-dessus.</p>
+            <h2>Cookies</h2>
+            <p>Le site enregistre la langue et des préférences dans le navigateur. Google Analytics peut déposer des cookies de mesure. Vous pouvez les bloquer dans le navigateur.</p>
+            <h2>Consentement marketing</h2>
+            <p>Les formulaires demandent votre accord pour recevoir ces e-mails. Une demande d’avis n’est pas une commande.</p>
+            <h2>Vos droits</h2>
+            <p>Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, la portabilité et l’opposition, et retirer votre consentement, à <a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a>. Vous pouvez aussi vous désinscrire depuis nos e-mails ou la <a href="/unsubscribe.html">page de désinscription</a>.</p>
+            <p>Vous pouvez saisir l’autorité de contrôle :</p>
+            <dl class="facts">
+                <div><dt>Autorité</dt><dd>National Authority for Data Protection and Freedom of Information (NAIH)</dd></div>
+                <div><dt>Adresse</dt><dd>Falk Miksa utca 9–11., 1055 Budapest, Hongrie</dd></div>
+                <div><dt>Téléphone</dt><dd>+36 1 391 1400</dd></div>
+                <div><dt>E-mail</dt><dd><a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a></dd></div>
+                <div><dt>Site</dt><dd><a href="https://www.naih.hu/">https://www.naih.hu/</a></dd></div>
+            </dl>
+            <h2>Mises à jour</h2>
+            <p>Cette politique est mise à jour lorsque le site, les prestataires ou le droit changent.</p>
+        </section>
+
+        <section class="policy" data-legal="it" hidden>
+            <p class="kicker">Informativa sulla privacy</p>
+            <h1 data-doc-title="Informativa sulla privacy | VOID©">Privacy</h1>
+            <p class="updated">Ultimo aggiornamento: 27 dicembre 2026</p>
+            <h2>Titolare del trattamento</h2>
+            <p>Il titolare dei dati raccolti su eternalvoid.co è PLAST-TECH-TEAM Korlátolt Felelősségű Társaság (PLAST-TECH-TEAM Kft.), che gestisce il marchio Eternal Void.</p>
+            <dl class="facts">
+                <div><dt>Sede legale</dt><dd>Dózsa György utca 40., 2143 Kistarcsa, Ungheria</dd></div>
+                <div><dt>Numero di registrazione</dt><dd>13-09-118057</dd></div>
+                <div><dt>Codice fiscale ungherese</dt><dd>14208878-2-13</dd></div>
+                <div><dt>Partita IVA UE</dt><dd>HU14208878</dd></div>
+                <div><dt>Amministratore</dt><dd>Mihály Szeder</dd></div>
+                <div><dt>Contatto</dt><dd><a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a></dd></div>
+            </dl>
+            <p>I dati societari sono riportati anche nelle <a href="/legal-notice.html">note legali</a>.</p>
+            <h2>Cosa fa ora il sito</h2>
+            <p>Il sito presenta la collezione Eternal Void. Acquisto, pagamento, creazione di account e raccolta di indirizzi di spedizione sono temporaneamente chiusi. Restano disponibili la newsletter e la richiesta di avviso all’apertura. Queste richieste non sono ordini.</p>
+            <h2>Dati trattati</h2>
+            <ul>
+                <li>Newsletter e avvisi: indirizzo email e, per un avviso, il paese scelto, con l’ora del consenso.</li>
+                <li>Account esistenti: email e dati di accesso. La registrazione di nuovi account è chiusa.</li>
+                <li>Candidature EV for Artists: nome, email, paese, titolo, descrizione, link al portfolio e file caricato.</li>
+                <li>Dati tecnici necessari al sito, tra cui indirizzo IP e log, trattati dai fornitori indicati sotto.</li>
+                <li>Preferenze salvate sul dispositivo, inclusa la lingua.</li>
+                <li>Misurazione Google Analytics, ID G-0J10500JCQ.</li>
+            </ul>
+            <h2>Finalità e basi giuridiche</h2>
+            <p>Le email di newsletter e di avviso partono perché le hai chieste. La base giuridica è il consenso, articolo 6, paragrafo 1, lettera a), del GDPR. Puoi revocarlo in qualsiasi momento.</p>
+            <p>Il funzionamento e la sicurezza del sito, e le risposte a support@eternalvoid.co, si basano sul legittimo interesse, articolo 6, paragrafo 1, lettera f), del GDPR.</p>
+            <p>Le candidature degli artisti sono trattate per valutare l’invio, sulla base di misure precontrattuali richieste da te, articolo 6, paragrafo 1, lettera b), del GDPR.</p>
+            <p>Non vendiamo dati personali.</p>
+            <h2>Conservazione</h2>
+            <p>Le iscrizioni restano finché l’iscrizione è attiva. Dopo la disiscrizione l’indirizzo resta in una lista di soppressione solo per non scriverti di nuovo. Puoi chiedere la cancellazione, salvo obblighi di legge.</p>
+            <h2>Responsabili del trattamento</h2>
+            <ul>
+                <li>Vercel Inc. ospita il sito. <a href="https://vercel.com/legal/privacy-notice">Informativa Vercel</a>.</li>
+                <li>Supabase conserva iscrizioni e autenticazione. <a href="https://supabase.com/privacy">Informativa Supabase</a>.</li>
+                <li>Resend invia le email. <a href="https://resend.com/legal/privacy-policy">Informativa Resend</a>.</li>
+                <li>Porkbun fornisce il DNS del dominio e l’inoltro della posta di eternalvoid.co. <a href="https://porkbun.com/legal/agreement/privacy_policy">Informativa Porkbun</a>.</li>
+                <li>Google Analytics misura le visite. <a href="https://policies.google.com/privacy">Informativa Google</a>.</li>
+            </ul>
+            <p>Il codice di pagamento Stripe resta nel progetto, ma nessun pagamento è offerto finché le vendite sono chiuse.</p>
+            <h2>Trasferimenti internazionali</h2>
+            <p>Alcuni fornitori trattano dati fuori dall’Ungheria, anche negli Stati Uniti. Vercel dichiara di aderire al Data Privacy Framework UE-USA. Per gli altri, il trasferimento è descritto nell’informativa collegata.</p>
+            <h2>Cookie</h2>
+            <p>Il sito salva la lingua e preferenze nel browser. Google Analytics può usare cookie di misurazione. Puoi bloccarli dal browser.</p>
+            <h2>Consenso marketing</h2>
+            <p>I moduli chiedono il consenso a ricevere queste email. Una richiesta di avviso non è un ordine.</p>
+            <h2>I tuoi diritti</h2>
+            <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione, e revocare il consenso, a <a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a>. Puoi anche disiscriverti dalle email o dalla <a href="/unsubscribe.html">pagina di disiscrizione</a>.</p>
+            <p>Puoi rivolgerti all’autorità di controllo:</p>
+            <dl class="facts">
+                <div><dt>Autorità</dt><dd>National Authority for Data Protection and Freedom of Information (NAIH)</dd></div>
+                <div><dt>Indirizzo</dt><dd>Falk Miksa utca 9–11., 1055 Budapest, Ungheria</dd></div>
+                <div><dt>Telefono</dt><dd>+36 1 391 1400</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a></dd></div>
+                <div><dt>Sito</dt><dd><a href="https://www.naih.hu/">https://www.naih.hu/</a></dd></div>
+            </dl>
+            <h2>Aggiornamenti</h2>
+            <p>Aggiorniamo questa informativa quando cambiano il sito, i fornitori o la legge.</p>
+        </section>
+
+        <section class="policy" data-legal="de" hidden>
+            <p class="kicker">Datenschutzerklärung</p>
+            <h1 data-doc-title="Datenschutzerklärung | VOID©">Datenschutz</h1>
+            <p class="updated">Zuletzt aktualisiert: 27. Dezember 2026</p>
+            <h2>Verantwortlicher</h2>
+            <p>Verantwortlicher für die auf eternalvoid.co erhobenen Daten ist die PLAST-TECH-TEAM Korlátolt Felelősségű Társaság (PLAST-TECH-TEAM Kft.), die die Marke Eternal Void betreibt.</p>
+            <dl class="facts">
+                <div><dt>Sitz</dt><dd>Dózsa György utca 40., 2143 Kistarcsa, Ungarn</dd></div>
+                <div><dt>Handelsregisternummer</dt><dd>13-09-118057</dd></div>
+                <div><dt>Ungarische Steuernummer</dt><dd>14208878-2-13</dd></div>
+                <div><dt>EU-Umsatzsteuer-ID</dt><dd>HU14208878</dd></div>
+                <div><dt>Geschäftsführer</dt><dd>Mihály Szeder</dd></div>
+                <div><dt>Kontakt</dt><dd><a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a></dd></div>
+            </dl>
+            <p>Die Unternehmensangaben stehen auch im <a href="/legal-notice.html">Impressum</a>.</p>
+            <h2>Was die Website derzeit tut</h2>
+            <p>Die Website zeigt die Kollektion Eternal Void. Kauf, Zahlung, neue Konten und die Erhebung von Lieferadressen sind vorübergehend geschlossen. Newsletter und die Bitte um eine Nachricht zur Eröffnung bleiben möglich. Diese Anfragen sind keine Bestellungen.</p>
+            <h2>Verarbeitete Daten</h2>
+            <ul>
+                <li>Newsletter und Hinweise: E-Mail-Adresse und bei einem Hinweis das gewählte Land, mit dem Zeitpunkt der Einwilligung.</li>
+                <li>Bestehende Konten: E-Mail-Adresse und Anmeldedaten. Neue Registrierungen sind geschlossen.</li>
+                <li>Bewerbungen bei EV for Artists: Name, E-Mail, Land, Titel, Beschreibung, Portfolio-Link und hochgeladene Datei.</li>
+                <li>Technische Daten, die für den Betrieb nötig sind, darunter IP-Adresse und Protokolle, verarbeitet von den unten genannten Anbietern.</li>
+                <li>Einstellungen auf dem Gerät, einschließlich der Sprache.</li>
+                <li>Google Analytics, Mess-ID G-0J10500JCQ.</li>
+            </ul>
+            <h2>Zwecke und Rechtsgrundlagen</h2>
+            <p>Newsletter und Hinweise senden wir, weil Sie sie angefordert haben. Rechtsgrundlage ist Ihre Einwilligung nach Artikel 6 Absatz 1 Buchstabe a DSGVO. Sie können sie jederzeit widerrufen.</p>
+            <p>Betrieb und Sicherheit der Website sowie Antworten an support@eternalvoid.co beruhen auf unserem berechtigten Interesse nach Artikel 6 Absatz 1 Buchstabe f DSGVO.</p>
+            <p>Künstlerbewerbungen verarbeiten wir zur Prüfung der Einsendung, auf Grundlage vorvertraglicher Maßnahmen auf Ihre Anfrage nach Artikel 6 Absatz 1 Buchstabe b DSGVO.</p>
+            <p>Wir verkaufen keine personenbezogenen Daten.</p>
+            <h2>Speicherdauer</h2>
+            <p>Anmeldungen bleiben gespeichert, solange das Abonnement aktiv ist. Nach der Abmeldung bleibt die Adresse nur auf einer Sperrliste, damit wir Sie nicht erneut anschreiben. Sie können die Löschung verlangen, soweit keine gesetzliche Pflicht entgegensteht.</p>
+            <h2>Auftragsverarbeiter</h2>
+            <ul>
+                <li>Vercel Inc. hostet die Website. <a href="https://vercel.com/legal/privacy-notice">Datenschutzhinweis von Vercel</a>.</li>
+                <li>Supabase speichert Anmeldungen und die Authentifizierung. <a href="https://supabase.com/privacy">Datenschutzerklärung von Supabase</a>.</li>
+                <li>Resend versendet die E-Mails. <a href="https://resend.com/legal/privacy-policy">Datenschutzerklärung von Resend</a>.</li>
+                <li>Porkbun stellt das DNS der Domain und die E-Mail-Weiterleitung für eternalvoid.co bereit. <a href="https://porkbun.com/legal/agreement/privacy_policy">Datenschutzerklärung von Porkbun</a>.</li>
+                <li>Google Analytics misst Besuche. <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</li>
+            </ul>
+            <p>Der Zahlungscode für Stripe bleibt im Projekt, aber solange der Verkauf geschlossen ist, wird keine Zahlung angeboten.</p>
+            <h2>Übermittlungen ins Ausland</h2>
+            <p>Einige Anbieter verarbeiten Daten außerhalb Ungarns, auch in den Vereinigten Staaten. Vercel erklärt, dem EU-US Data Privacy Framework beizutreten. Für die anderen Anbieter steht die Übermittlung im jeweils verlinkten Hinweis.</p>
+            <h2>Cookies</h2>
+            <p>Die Website speichert die Sprache und ähnliche Einstellungen im Browser. Google Analytics kann Cookies zur Messung setzen. Sie können Cookies im Browser blockieren.</p>
+            <h2>Einwilligung für Mitteilungen</h2>
+            <p>Die Formulare fragen nach Ihrer Zustimmung zu diesen E-Mails. Eine Bitte um einen Hinweis ist keine Bestellung.</p>
+            <h2>Ihre Rechte</h2>
+            <p>Sie können Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch verlangen und die Einwilligung widerrufen, an <a href="mailto:support@eternalvoid.co">support@eternalvoid.co</a>. Abmelden können Sie sich auch über den Link in unseren E-Mails oder auf der <a href="/unsubscribe.html">Abmeldeseite</a>.</p>
+            <p>Sie können sich bei der Aufsichtsbehörde beschweren:</p>
+            <dl class="facts">
+                <div><dt>Behörde</dt><dd>National Authority for Data Protection and Freedom of Information (NAIH)</dd></div>
+                <div><dt>Adresse</dt><dd>Falk Miksa utca 9–11., 1055 Budapest, Ungarn</dd></div>
+                <div><dt>Telefon</dt><dd>+36 1 391 1400</dd></div>
+                <div><dt>E-Mail</dt><dd><a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a></dd></div>
+                <div><dt>Website</dt><dd><a href="https://www.naih.hu/">https://www.naih.hu/</a></dd></div>
+            </dl>
+            <h2>Aktualisierungen</h2>
+            <p>Wir aktualisieren diese Erklärung, wenn sich die Website, die Anbieter oder das Recht ändern.</p>
+        </section>
+
+        <a href="/" class="back-link back-bottom">
             <span class="back-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <span class="back-text">Back to VOID<sup class="brand-copyright">©</sup></span>
         </a>
     </main>
+    <script src="/assets/void-legal.js?v=20261227"></script>
 </body>
 </html>

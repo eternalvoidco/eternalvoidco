@@ -160,8 +160,17 @@
                 <div class="row"><span>Member since</span><strong id="acSince">—</strong></div>
             </div>
 
-            <h2 class="sub">Shipping details</h2>
-            <div class="rows" id="shipping"></div>
+            <h2 class="sub" id="shippingHead" hidden>Shipping details</h2>
+            <div class="rows" id="shipping" hidden></div>
+            <p class="muted" id="shippingHeld">Shipping details are not collected while the collection is closed.</p>
+            <script>
+                fetch('/api/inventory', { cache: 'no-store' }).then(function (res) { return res.json(); }).then(function (data) {
+                    if (!data || data.salesOpen !== true) return;
+                    document.getElementById('shippingHead').hidden = false;
+                    document.getElementById('shipping').hidden = false;
+                    document.getElementById('shippingHeld').hidden = true;
+                }).catch(function () {});
+            </script>
 
             <div class="actions">
                 <a href="/" class="btn ghost">Back to site</a>

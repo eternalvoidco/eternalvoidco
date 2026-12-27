@@ -966,6 +966,22 @@ function buildCountries() {
 async function init() {
     loadProgress();
 
+    // Sales are held. Do not show the details, delivery, or payment steps.
+    try {
+        const inventory = await fetch('/api/inventory', { cache: 'no-store' }).then((res) => res.json());
+        if (!inventory || inventory.salesOpen !== true) {
+            setCartState('empty');
+            const title = document.querySelector('.ck-empty-title');
+            const note = document.getElementById('ckEmptyNote');
+            if (title) title.textContent = 'Coming soon';
+            if (note) note.textContent = 'The collection has not launched yet. Return to the shop to be notified when it opens. This is not an order.';
+            return;
+        }
+    } catch (error) {
+        setCartState('empty');
+        return;
+    }
+
     // A checkout left holding stock by a reload or a closed tab is ended now.
     try {
         const stale = sessionStorage.getItem(HOLD_KEY);

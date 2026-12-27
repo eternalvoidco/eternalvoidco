@@ -1,169 +1,212 @@
-/* ─────────────────────────────────────────────────────────────────────────────
-   EV FOR ARTISTS — programme documents
-   ─────────────────────────────────────────────────────────────────────────────
-   Legal text people are being asked to read before they send unpublished work.
-   The house ground and the house gold, and then nothing: one measure, generous
-   leading, real heading hierarchy, and no motion at all. Anything decorative
-   here would be a cost paid by somebody trying to understand what they are
-   agreeing to.
-   ───────────────────────────────────────────────────────────────────────── */
-
 :root {
-    --lg-ground: #030302;
-    --lg-ink: #efece6;
-    --lg-dim: #b5aea2;
-    --lg-faint: #7d776c;
-    --lg-gold: #c7a96c;
-    --lg-gold-bright: #e8d09e;
-    --lg-rule: rgba(255, 255, 255, 0.1);
-    --lg-pad: clamp(1.3rem, 5vw, 3rem);
+    --void-black: #000;
+    --void-white: #f5f2ec;
+    --void-grey: #8f8778;
+    --void-muted: #bdb5a8;
+    --void-border: rgba(199, 169, 108, 0.34);
+    --void-border-soft: rgba(255, 255, 255, 0.08);
+    --void-accent: #c7a96c;
+    --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { background: var(--lg-ground); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; }
 
 body {
-    margin: 0;
-    background: var(--lg-ground);
-    color: var(--lg-dim);
-    font-family: 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-weight: 300;
-    font-size: clamp(0.96rem, 0.3vw + 0.9rem, 1.04rem);
-    line-height: 1.82;
-    -webkit-font-smoothing: antialiased;
+    position: relative;
+    min-height: 100vh;
+    background: var(--void-black);
+    color: var(--void-white);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
 }
 
-a { color: var(--lg-gold); text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
-a:hover, a:focus-visible { color: var(--lg-gold-bright); }
-:focus-visible { outline: 1px solid var(--lg-gold-bright); outline-offset: 3px; }
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 80% at 12% -10%, rgba(199, 169, 108, 0.09), transparent 46%),
+        radial-gradient(90% 70% at 92% 108%, rgba(199, 169, 108, 0.06), transparent 50%),
+        radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
 
-.lg-nav {
+.page {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 3rem 1.4rem 4.5rem;
+}
+
+.page-top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1.1rem var(--lg-pad);
-    border-bottom: 1px solid var(--lg-rule);
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3.4rem;
 }
 
-.lg-back, .lg-mark {
-    text-decoration: none;
-    font-size: 0.68rem;
+.brand { display: inline-block; text-decoration: none; color: var(--void-white); }
+
+.brand-name {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.3rem;
+    letter-spacing: 0.34em;
+    line-height: 1;
+}
+
+.brand-tagline {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--void-grey);
+    font-size: 0.72rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--lg-dim);
-}
-.lg-back:hover { color: var(--lg-ink); }
-.lg-mark { font-family: 'Bodoni Moda', Georgia, serif; font-size: 1rem; letter-spacing: 0.3em; color: var(--lg-ink); }
-.lg-mark sup { font-size: 0.5em; }
-
-.lg-doc {
-    max-width: 44rem;
-    margin: 0 auto;
-    padding: clamp(2.4rem, 7vh, 4.5rem) var(--lg-pad) clamp(4rem, 10vh, 7rem);
 }
 
-/* Said once, at the top, in the one colour the page otherwise saves for links:
-   this is not in force yet. */
-.lg-draft {
-    margin: 0 0 clamp(2rem, 5vh, 3rem);
-    padding: 1rem 1.2rem;
-    border: 1px dashed rgba(199, 169, 108, 0.42);
-    background: rgba(199, 169, 108, 0.04);
-    font-size: 0.88rem;
-    color: var(--lg-dim);
-}
-.lg-draft b { color: var(--lg-gold-bright); font-weight: 500; }
-
-.lg-kicker {
-    margin: 0 0 0.5rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: var(--lg-gold);
+.brand-copyright {
+    display: inline-block;
+    margin-left: 0.035em;
+    font-size: 0.36em;
+    line-height: 0;
+    letter-spacing: 0;
+    vertical-align: super;
+    transform: translateY(-0.42em);
 }
 
-.lg-doc h1 {
-    margin: 0 0 0.6rem;
-    font-family: 'Bodoni Moda', Didot, Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(2rem, 5vw, 3rem);
-    line-height: 1.1;
-    color: var(--lg-ink);
+.lang-switch { display: flex; gap: 0.85rem; padding-top: 0.55rem; }
+
+.lang-switch button {
+    border: 0;
+    background: none;
+    color: var(--void-grey);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    cursor: pointer;
 }
 
-.lg-version {
-    margin: 0 0 clamp(1.8rem, 4vh, 2.6rem);
-    padding-bottom: clamp(1.4rem, 3vh, 2rem);
-    border-bottom: 1px solid var(--lg-rule);
+.lang-switch button[aria-pressed="true"],
+.lang-switch button:hover,
+.lang-switch button:focus-visible { color: var(--void-white); }
+
+.policy {
+    border-top: 1px solid var(--void-border);
+    border-bottom: 1px solid var(--void-border-soft);
+    padding: 3rem 0;
+}
+
+.kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--void-accent);
     font-size: 0.76rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
-    color: var(--lg-faint);
-}
-.lg-version b { color: var(--lg-gold-bright); font-weight: 500; }
-
-.lg-lead {
-    font-size: 1.06em;
-    color: var(--lg-ink);
-    margin: 0 0 clamp(2rem, 5vh, 3rem);
+    margin-bottom: 1rem;
 }
 
-.lg-doc h2 {
-    margin: clamp(2.2rem, 5vh, 3.2rem) 0 0.8rem;
-    font-family: 'Jost', sans-serif;
-    font-weight: 500;
-    font-size: 0.78rem;
+.kicker::before {
+    content: '';
+    width: 26px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--void-accent), transparent);
+}
+
+h1, h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+
+h1 {
+    font-size: clamp(3rem, 8vw, 5.8rem);
+    line-height: 0.95;
+    margin-bottom: 1.6rem;
+}
+
+h2 {
+    position: relative;
+    color: var(--void-white);
+    font-size: 1.45rem;
+    margin: 2.4rem 0 0.7rem;
+    padding-left: 1rem;
+}
+
+h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    bottom: 0.35em;
+    width: 2px;
+    background: linear-gradient(180deg, var(--void-accent), rgba(199, 169, 108, 0.15));
+}
+
+p, li, dd { color: var(--void-muted); font-size: 0.96rem; font-weight: 300; }
+
+ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+
+li { margin: 0.25rem 0; }
+
+a { color: var(--void-accent); text-decoration: none; }
+p a, li a, dd a { border-bottom: 1px solid rgba(199, 169, 108, 0.35); }
+a:hover { color: var(--void-white); }
+
+.updated {
+    display: inline-block;
+    color: var(--void-grey);
+    font-size: 0.82rem;
+    margin-bottom: 2rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--void-border-soft);
+    border-radius: 40px;
+    letter-spacing: 0.06em;
+}
+
+.facts { margin-top: 1rem; }
+
+.facts div {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) 1fr;
+    gap: 0.4rem 1.2rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--void-border-soft);
+}
+
+.facts dt {
+    color: var(--void-grey);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 2.6rem;
+    border: 1px solid var(--void-border);
+    border-radius: 4px;
+    padding: 0.85rem 1.35rem;
+    color: var(--void-white);
+    font-size: 0.72rem;
+    font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--lg-ink);
 }
 
-.lg-doc p { margin: 0 0 1.1rem; }
-.lg-doc ul, .lg-doc ol { margin: 0 0 1.1rem; padding-left: 1.3rem; }
-.lg-doc li { margin-bottom: 0.6rem; }
-.lg-doc b { color: var(--lg-ink); font-weight: 500; }
+.back-link svg { width: 15px; height: 15px; display: block; }
 
-/* The one paragraph on the page that has to survive skim-reading. */
-.lg-strong {
-    padding: 1rem 1.2rem;
-    border-left: 2px solid var(--lg-gold);
-    background: rgba(199, 169, 108, 0.04);
-    color: var(--lg-ink);
+[data-legal][hidden] { display: none; }
+
+@media (max-width: 640px) {
+    .page { padding: 2rem 1.1rem 3.4rem; }
+    .facts div { grid-template-columns: 1fr; }
+    .back-link { display: flex; width: 100%; justify-content: center; }
 }
-
-/* A fact nobody has confirmed yet. Visible as a gap, not disguised as prose. */
-.lg-todo {
-    padding: 0 0.3em;
-    border-bottom: 1px dashed rgba(232, 165, 165, 0.6);
-    color: #e8a5a5;
-    font-style: normal;
-}
-
-.lg-rule { margin: clamp(2.6rem, 6vh, 4rem) 0; border: 0; border-top: 1px solid var(--lg-rule); }
-
-.lg-open { color: var(--lg-gold) !important; }
-.lg-note { font-size: 0.86rem; color: var(--lg-faint); }
-.lg-open-list { font-size: 0.92rem; }
-.lg-open-list b { color: var(--lg-gold-bright); }
-
-.lg-foot {
-    margin-top: clamp(2.6rem, 6vh, 4rem);
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--lg-rule);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-.lg-foot a { text-decoration: none; color: var(--lg-dim); }
-.lg-foot a:hover { color: var(--lg-gold-bright); }
-
-.lg-table { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-size: 0.9rem; }
-.lg-table th, .lg-table td {
-    text-align: left;
-    vertical-align: top;
-    padding: 0.7rem 0.9rem 0.7rem 0;
-    border-bottom: 1px solid var(--lg-rule);
-}
-.lg-table th { color: var(--lg-ink); font-weight: 500; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; }
