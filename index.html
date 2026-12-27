@@ -14567,17 +14567,11 @@
             transform: none;
         }
 
-        /* Menu panels sit beside the drawer, and the drawer stays usable.
-           Hovering the panel softens the menu; hovering the menu clears it,
-           so another entry can be opened without closing the first. */
-        .mobile-menu {
-            transition:
-                clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                visibility 0.5s ease,
-                filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        /* Menu panels sit beside the drawer. The drawer stays sharp and
+           clickable, so another entry can be opened without closing the first.
+           The docked layout is held through the close fade: dropping it early
+           widens the overlay across the drawer and drops the drawer under the
+           fading scrim, which is the jump on the way out. */
         body.mobile-menu-open.menu-panel-open .mobile-menu,
         body.mobile-menu-open.menu-panel-open .mobile-menu-edge {
             z-index: 2800;
@@ -14589,11 +14583,15 @@
         body.mobile-menu-open.menu-panel-open .nav:not(.scrolled):hover {
             z-index: 2910;
         }
-        body.mobile-menu-open.menu-panel-open.menu-panel-focus .mobile-menu {
-            filter: blur(2.5px);
-            opacity: 0.86;
-        }
         body.menu-panel-open .void-prefs-modal::before { opacity: 0; }
+        /* Size & Fit and The Codes hide the page chrome. Opened from the
+           drawer, the drawer and its Close control have to stay visible. */
+        body.mobile-menu-open.menu-panel-open.size-guide-open .nav,
+        body.mobile-menu-open.menu-panel-open.style-guide-open .nav {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
         @media (min-width: 901px) {
             body.mobile-menu-open.menu-panel-open .void-modal.void-prefs-modal,
             body.mobile-menu-open.menu-panel-open .void-modal.void-folio-modal,
@@ -14604,31 +14602,32 @@
                 right: 0;
                 width: auto;
             }
-            body.mobile-menu-open.menu-panel-open .void-modal-panel.void-prefs,
-            body.mobile-menu-open.menu-panel-open .void-modal-panel.void-folio {
-                width: min(100%, 1080px);
+            body.mobile-menu-open.menu-panel-open .preorder-modal-backdrop::before {
+                left: var(--drawer-w);
+                right: 0;
+                width: auto;
             }
+            body.mobile-menu-open.menu-panel-open .void-modal-panel.void-prefs,
+            body.mobile-menu-open.menu-panel-open .void-modal-panel.void-folio,
             body.mobile-menu-open.menu-panel-open .size-guide-panel,
             body.mobile-menu-open.menu-panel-open .style-guide-panel {
                 width: min(100%, 1080px);
             }
         }
         @media (max-width: 900px) {
+            /* The panel needs the screen. The drawer stays open underneath,
+               so closing the panel returns to the same menu. */
+            body.mobile-menu-open.menu-panel-open .mobile-menu,
+            body.mobile-menu-open.menu-panel-open .mobile-menu-edge {
+                z-index: 1400;
+            }
             body.mobile-menu-open.menu-panel-open .void-modal.void-prefs-modal,
             body.mobile-menu-open.menu-panel-open .void-modal.void-folio-modal,
             body.mobile-menu-open.menu-panel-open .size-guide-overlay,
             body.mobile-menu-open.menu-panel-open .style-guide-overlay,
             body.mobile-menu-open.menu-panel-open .preorder-modal-backdrop {
+                z-index: 2850;
                 padding-top: max(56px, env(safe-area-inset-top, 0px));
-            }
-            body.mobile-menu-open.menu-panel-open.menu-focus .mobile-menu,
-            body.mobile-menu-open.menu-panel-open.menu-focus .nav {
-                z-index: 2900;
-                filter: none;
-                opacity: 1;
-            }
-            body.mobile-menu-open.menu-panel-open:not(.menu-focus) .mobile-menu {
-                z-index: 1400;
             }
         }
     </style>
@@ -17255,9 +17254,17 @@
                 if (paVideo && !preorderModal.classList.contains('active')) paVideo.pause();
             }, 220);
 
-            // Body scroll was locked while open; snap back to the exact prior
-            // position so the visitor continues right where they left off.
-            window.scrollTo(0, preorderReturnScrollY);
+            // The menu already holds the page still. Restoring scroll while it
+            // is open, or doing it with smooth scrolling, moves the page under
+            // the fading dialog. Restore only when the menu is closed, and
+            // jump instantly so the close stays still.
+            if (!document.body.classList.contains('mobile-menu-open')) {
+                const root = document.documentElement;
+                const previous = root.style.scrollBehavior;
+                root.style.scrollBehavior = 'auto';
+                window.scrollTo(0, preorderReturnScrollY);
+                root.style.scrollBehavior = previous;
+            }
 
             // Focus goes back to what opened the dialog; an opener inside the
             // mobile menu (which has closed) hands it to the menu button.
@@ -19756,11 +19763,30 @@
             (function menuPanels() {
                 const menu = mobileMenu;
                 const panelSelector = '.void-prefs-modal.active, #voidProfile.active, .size-guide-overlay.open, .style-guide-overlay.open, .preorder-modal-backdrop.active';
+                let releaseTimer = 0;
                 function anyPanel() { return !!document.querySelector(panelSelector); }
+                function releaseDock() {
+                    releaseTimer = 0;
+                    if (!document.body.classList.contains('mobile-menu-open') || !anyPanel()) {
+                        document.body.classList.remove('menu-panel-open');
+                    }
+                }
                 function sync() {
-                    const open = document.body.classList.contains('mobile-menu-open') && anyPanel();
-                    document.body.classList.toggle('menu-panel-open', open);
-                    if (!open) document.body.classList.remove('menu-panel-focus', 'menu-focus');
+                    const menuOpen = document.body.classList.contains('mobile-menu-open');
+                    if (menuOpen && anyPanel()) {
+                        if (releaseTimer) { window.clearTimeout(releaseTimer); releaseTimer = 0; }
+                        document.body.classList.add('menu-panel-open');
+                        return;
+                    }
+                    if (!document.body.classList.contains('menu-panel-open')) return;
+                    if (!menuOpen) {
+                        if (releaseTimer) { window.clearTimeout(releaseTimer); releaseTimer = 0; }
+                        document.body.classList.remove('menu-panel-open');
+                        return;
+                    }
+                    // Hold the dock until the longest panel fade has finished.
+                    if (releaseTimer) window.clearTimeout(releaseTimer);
+                    releaseTimer = window.setTimeout(releaseDock, 480);
                 }
                 function closeOthers(keep) {
                     if (keep !== 'settings' && window.voidPrefs && window.voidPrefs.isOpen()) window.voidPrefs.back();
@@ -19783,34 +19809,20 @@
                         if (pre && close) close.click();
                     }
                 }
-                menu.addEventListener('pointerenter', () => {
-                    if (!document.body.classList.contains('menu-panel-open')) return;
-                    document.body.classList.remove('menu-panel-focus');
-                    document.body.classList.add('menu-focus');
-                });
-                menu.addEventListener('pointerleave', () => {
-                    document.body.classList.remove('menu-focus');
-                    if (document.body.classList.contains('menu-panel-open')) document.body.classList.add('menu-panel-focus');
-                });
-                document.addEventListener('pointerover', (event) => {
-                    if (!document.body.classList.contains('menu-panel-open')) return;
-                    const panel = event.target.closest && event.target.closest('.void-prefs-modal, #voidProfile, .size-guide-overlay, .style-guide-overlay, .preorder-modal-backdrop');
-                    if (panel && !menu.contains(event.target)) {
-                        document.body.classList.add('menu-panel-focus');
-                        document.body.classList.remove('menu-focus');
-                    }
-                });
                 menu.addEventListener('click', (event) => {
                     const item = event.target.closest('[data-dock="settings"], [data-dock="profile"], [data-size-guide-trigger], [data-style-guide-trigger], [data-preorder-trigger]');
-                    if (!item) return;
+                    if (!item || !document.body.classList.contains('mobile-menu-open')) return;
                     const keep = item.matches('[data-dock="settings"]') ? 'settings'
                         : item.matches('[data-dock="profile"]') ? 'profile'
                         : item.matches('[data-size-guide-trigger]') ? 'size'
                         : item.matches('[data-style-guide-trigger]') ? 'codes'
                         : 'preorder';
+                    // Dock before the panel paints, so it opens in place
+                    // instead of appearing full-width and then shifting over.
+                    if (releaseTimer) { window.clearTimeout(releaseTimer); releaseTimer = 0; }
+                    document.body.classList.add('menu-panel-open');
                     closeOthers(keep);
                     window.setTimeout(sync, 0);
-                    window.setTimeout(sync, 80);
                 }, true);
                 const watch = new MutationObserver(sync);
                 ['voidSettings', 'voidProfile', 'sizeGuideOverlay', 'styleGuideOverlay'].forEach((id) => {
@@ -19838,7 +19850,7 @@
             // own handler — scroll, pre-order, product — still runs). Category
             // toggles, the language row and the region control are excluded:
             // all are meant to be used while the drawer stays open.
-            mobileMenu.querySelectorAll('a, button:not(.mm-cat):not(.language-option):not(.mm-region-row):not(.mm-switch):not([data-dock="settings"]):not([data-dock="profile"]):not([data-size-guide-trigger]):not([data-style-guide-trigger]):not([data-preorder-trigger])').forEach((el) => {
+            mobileMenu.querySelectorAll('a:not([data-size-guide-trigger]):not([data-style-guide-trigger]), button:not(.mm-cat):not(.language-option):not(.mm-region-row):not(.mm-switch):not([data-dock="settings"]):not([data-dock="profile"]):not([data-size-guide-trigger]):not([data-style-guide-trigger]):not([data-preorder-trigger])').forEach((el) => {
                 el.addEventListener('click', () => setMobileMenu(false));
             });
 
@@ -19854,6 +19866,9 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape' || !document.body.classList.contains('mobile-menu-open')) return;
                 if (document.body.classList.contains('prefs-open')) return;   // Preferences takes this Escape
+                // A panel opened from the drawer takes the first Escape, so the
+                // drawer itself stays put and another entry can be chosen.
+                if (document.body.classList.contains('menu-panel-open')) return;
                 setMobileMenu(false);
                 focusElementSafely(navMenuToggle);
             });
@@ -20457,8 +20472,11 @@
         const SIZE_GUIDE_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
         function setSizeGuideInert(on) {
+            const menuOpen = document.body.classList.contains('mobile-menu-open');
             Array.from(document.body.children).forEach((node) => {
                 if (node === sizeGuideOverlay) return;
+                // The drawer stays usable while the guide is open beside it.
+                if (on && menuOpen && (node.id === 'mobileMenu' || node.id === 'nav' || node.id === 'mobileMenuBackdrop' || node.classList.contains('mobile-menu-edge'))) return;
                 if (on) node.setAttribute('inert', '');
                 else node.removeAttribute('inert');
             });
@@ -26701,6 +26719,13 @@
                     if (menu) menu.removeAttribute('inert');
                     document.body.classList.remove('prefs-open');
                     dismiss(300);
+                    // The drawer stays open, so another entry can be chosen.
+                    // The menu Close control is what dismisses both layers.
+                    if (wasChild && menu && document.body.classList.contains('mobile-menu-open')) {
+                        const settingsItem = (S.opener && S.opener.isConnected) ? S.opener : menu.querySelector('[data-dock="settings"]');
+                        if (settingsItem) { try { settingsItem.focus({ preventScroll: true }); } catch (e) {} }
+                        return;
+                    }
                     if (wasChild && window.voidMenu) window.voidMenu.close();
                     if (menuToggle && menuToggle.getClientRects().length) { try { menuToggle.focus({ preventScroll: true }); } catch (e) {} }
                     else if (S.opener && S.opener.isConnected && S.opener.getClientRects().length) { try { S.opener.focus({ preventScroll: true }); } catch (e) {} }
