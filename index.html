@@ -7625,6 +7625,21 @@
             text-overflow: ellipsis;
         }
 
+        .product-name a,
+        .product-name a:visited,
+        .product-name a:hover,
+        .product-name a:active {
+            color: inherit;
+            text-decoration: none;
+            font: inherit;
+            letter-spacing: inherit;
+        }
+
+        .product-name a:focus-visible {
+            outline: 1px solid rgba(199, 169, 108, 0.78);
+            outline-offset: 3px;
+        }
+
         .product-price {
             flex: 0 0 auto;
             font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
@@ -14951,7 +14966,7 @@
                     </span>
                 </button>
             </li>
-            <li class="nav-dismissable" style="--nd-i: 0;"><a href="/shop" data-i18n="navCollection">Collection</a></li>
+            <li class="nav-dismissable" style="--nd-i: 0;"><a href="/#shop" data-i18n="navCollection">Collection</a></li>
             <li class="nav-style-guide nav-dismissable" style="--nd-i: 1;"><a href="/the-codes" data-style-guide-trigger data-i18n="navStyleGuide">Style Guide</a></li>
         </ul>
         <div class="logo">VOID<sup class="brand-copyright">©</sup></div>
@@ -15035,7 +15050,7 @@
              the floating dock as the way into the customer's own area. -->
         <ul class="mobile-menu-house">
             <li class="mobile-menu-item" style="--mm-i: 6;"><p class="mm-group-label" data-i18n="navTheHouse">The House</p></li>
-            <li class="mobile-menu-item" style="--mm-i: 7;"><a class="mm-house" href="/shop" data-i18n="navCollection">Collection</a></li>
+            <li class="mobile-menu-item" style="--mm-i: 7;"><a class="mm-house" href="/#shop" data-i18n="navCollection">Collection</a></li>
             <li class="mobile-menu-item" style="--mm-i: 8;"><a class="mm-house" href="/the-atelier" data-story-trigger data-i18n="navAtelier">The Atelier</a></li>
             <li class="mobile-menu-item" style="--mm-i: 9;"><a class="mm-house" href="/the-codes" data-style-guide-trigger data-i18n="navTheCodes">The Codes</a></li>
             <!-- The programme belongs with the house, not with client
@@ -15099,7 +15114,7 @@
                      textContent of whatever carries it, so left on the button
                      it would erase the filament every time the language
                      changed. Wording, href and id are unchanged. -->
-                <a href="/shop" class="cta-button">
+                <a href="/#shop" class="cta-button">
                     <svg class="cta-filament" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                         <rect class="cta-filament-line" x="0.5" y="0.5" width="99" height="39"
                               pathLength="100" vector-effect="non-scaling-stroke"/>
@@ -15179,7 +15194,6 @@
                 <div class="products-header-actions">
                     <button type="button" class="collection-preorder-trigger" data-preorder-trigger data-i18n="preorderAccess">Pre-order Access</button>
                     <button type="button" class="size-guide-trigger" id="sizeGuideTrigger" data-i18n="sizeGuide">Size Guide</button>
-                    <a href="/size-guide" class="collection-fragrance-trigger">Size &amp; Fit</a>
                 </div>
                 <a href="/fragrance" class="collection-fragrance-trigger" data-i18n="fragrance">Fragrance</a>
             </div>
@@ -15222,7 +15236,7 @@
                             </span>
                         </div>
                         <div class="product-info">
-                            <h4 class="product-name"><a href="/shop/endzustand-tee">Endzustand Tee</a></h4>
+                            <h4 class="product-name"><a href="/shop/endzustand-tee" data-open-product="Endzustand Tee">Endzustand Tee</a></h4>
                             <span class="product-price">€240</span>
                         </div>
                     </div>
@@ -15257,7 +15271,7 @@
                             </span>
                         </div>
                         <div class="product-info">
-                            <h4 class="product-name"><a href="/shop/levitate-tee">Levitate Tee</a></h4>
+                            <h4 class="product-name"><a href="/shop/levitate-tee" data-open-product="Levitate Tee">Levitate Tee</a></h4>
                             <span class="product-price">€240</span>
                         </div>
                     </div>
@@ -15297,7 +15311,7 @@
                             </span>
                         </div>
                         <div class="product-info">
-                            <h4 class="product-name"><a href="/shop/insigne-ivoire">Insigne Ivoire</a></h4>
+                            <h4 class="product-name"><a href="/shop/insigne-ivoire" data-open-product="Insigne Ivoire">Insigne Ivoire</a></h4>
                             <span class="product-price">€270</span>
                         </div>
                     </div>
@@ -15310,7 +15324,7 @@
                             </span>
                         </div>
                         <div class="product-info">
-                            <h4 class="product-name"><a href="/shop/insigne-noir">Insigne Noir</a></h4>
+                            <h4 class="product-name"><a href="/shop/insigne-noir" data-open-product="Insigne Noir">Insigne Noir</a></h4>
                             <span class="product-price">€270</span>
                         </div>
                     </div>
@@ -15323,7 +15337,7 @@
                             </span>
                         </div>
                         <div class="product-info">
-                            <h4 class="product-name"><a href="/shop/insigne-azure">Insigne Azure</a></h4>
+                            <h4 class="product-name"><a href="/shop/insigne-azure" data-open-product="Insigne Azure">Insigne Azure</a></h4>
                             <span class="product-price">€270</span>
                         </div>
                     </div>
@@ -16611,8 +16625,8 @@
             <div class="footer-section">
                 <h4 data-i18n="footerShop">Shop</h4>
                 <ul>
-                    <li><a href="/shop" data-i18n="navCollection">Collection</a></li>
-                    <li><a href="/seo-hub.html" data-i18n="navStyleGuidePlural">Style Guides</a></li>
+                    <li><a href="/#shop" data-i18n="navCollection">Collection</a></li>
+                    <li><a href="/seo-hub.html" data-style-guide-trigger data-i18n="navStyleGuidePlural">Style Guides</a></li>
                     <li><a href="/privacy-policy.html" data-i18n="privacyPolicy">Privacy Policy</a></li>
                     <li><a href="/legal-notice.html" data-i18n="legalNotice">Legal Notice</a></li>
                     <li><a href="/unsubscribe.html" data-i18n="unsubscribe">Unsubscribe</a></li>
@@ -27481,11 +27495,9 @@
                 '/contact': 'contact',
                 '/story': '@story'
             };
-            // Legacy hash URLs that are already out in the wild (old links,
-            // bookmarks, the previous /#shop nav) are rewritten to the clean
-            // path on arrival so they never linger in the address bar.
+            // /#shop is the boutique collection. /shop is the crawlable
+            // catalogue document and must not replace that in-page experience.
             var LEGACY_HASH = {
-                '#shop': '/shop',
                 '#newsletter': '/newsletter',
                 '#contact': '/contact',
                 '#story': '/story'
@@ -27504,6 +27516,20 @@
             // Runs the side effect for a route: scroll to its section, or open
             // the Story overlay. Waits for the entry gate so a deep link never
             // scrolls behind it.
+            function applyRouteShop(instant) {
+                whenInside(function () {
+                    var el = document.getElementById('shop');
+                    if (!el) return;
+                    if (instant || document.documentElement.classList.contains('reduce-motion')) {
+                        el.scrollIntoView();
+                    } else if (typeof window.voidSmoothScrollTo === 'function') {
+                        window.voidSmoothScrollTo(el);
+                    } else {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+
             function applyRoute(path, instant) {
                 var target = ROUTES[normalise(path)];
                 if (!target) return;
@@ -27575,6 +27601,12 @@
                 var url;
                 try { url = new URL(link.href, location.href); } catch (e) { return; }
                 if (url.origin !== location.origin) return;
+                if (url.pathname === '/' && url.hash === '#shop' && document.getElementById('shop')) {
+                    event.preventDefault();
+                    if (location.hash !== '#shop') history.pushState({ voidRoute: '/#shop' }, '', '/#shop');
+                    applyRouteShop();
+                    return;
+                }
                 if (!isRoute(url.pathname)) return;
 
                 event.preventDefault();
@@ -27586,6 +27618,10 @@
                 // return to the top as well — otherwise the address bar says
                 // home while the visitor is still looking at the Collection.
                 if (normalise(location.pathname) === '/') {
+                    if (location.hash === '#shop') {
+                        applyRouteShop();
+                        return;
+                    }
                     whenInside(function () {
                         var reduce = document.documentElement.classList.contains('reduce-motion');
                         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
@@ -27601,6 +27637,8 @@
             var legacy = LEGACY_HASH[location.hash];
             if (legacy) {
                 history.replaceState({ voidRoute: legacy }, '', legacy);
+            } else if (location.hash === '#shop') {
+                applyRouteShop(true);
             }
 
             // A refresh is not a deep link. Navigating to Collection rewrites

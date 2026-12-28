@@ -4,8 +4,21 @@
     font-size: 0.62rem;
     letter-spacing: 0.16em;
 }
-.void-lang a { color: var(--void-text-muted); text-decoration: none; }
+.void-lang a,
+.void-lang a:visited { color: var(--void-text-muted); text-decoration: none; }
 .void-lang a[aria-current="true"] { color: var(--void-white); }
+
+.wrap a,
+.wrap a:visited,
+.void-page-foot a,
+.void-page-foot a:visited {
+    color: var(--void-gold-soft);
+    text-decoration: none;
+}
+.wrap a:hover,
+.void-page-foot a:hover {
+    color: var(--void-white);
+}
 
 .seo-grid {
     display: grid;
@@ -23,9 +36,25 @@
 }
 .seo-card h2 {
     margin: 0.9rem 0 0.35rem;
-    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--void-white);
 }
-.seo-card a { color: inherit; text-decoration: none; }
+.seo-card a,
+.seo-card a:visited { color: inherit; text-decoration: none; }
+.seo-card p { color: var(--void-text-muted); }
+.seo-boutique {
+    display: inline-block;
+    margin: 0.4rem 0 0.2rem;
+    padding: 0.7rem 1.3rem;
+    border: 1px solid rgba(199, 169, 108, 0.52);
+    color: #f6e9cc !important;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.64rem;
+}
 .seo-views {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

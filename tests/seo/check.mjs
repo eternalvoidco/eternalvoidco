@@ -15,6 +15,10 @@ const home = read('index.html');
 assert(home.includes('<title>ETERNAL VOID | Luxury Designer Clothing</title>'), 'homepage title changed');
 assert(home.includes('Eternal Void shapes a new vision of luxury at the intersection of darkness and elegance. Limited production, heavyweight fabrics, and signature embroidery.'), 'homepage description changed');
 assert((home.match(/<title>/g) || []).length === 1, 'homepage title duplicated');
+assert(home.includes('href="/#shop"'), 'homepage collection does not return to the boutique');
+assert(!home.includes('href="/shop" data-i18n="navCollection"'), 'homepage collection still leaves the boutique');
+assert(!home.includes('class="collection-fragrance-trigger">Size'), 'redundant size control remains in the collection header');
+assert(home.includes('.product-name a'), 'product name links are unstyled');
 
 const routes = JSON.parse(read('seo-review/routes.json'));
 const sitemap = read('sitemap.xml');

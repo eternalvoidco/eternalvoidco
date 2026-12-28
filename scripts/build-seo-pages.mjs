@@ -422,7 +422,7 @@ function page({ lang, path, title, description, body, jsonld, extraHead = '', ex
     <header class="void-page-head">
         <a class="void-page-logo" href="${href(lang, '/')}">VOID<sup class="brand-copyright">©</sup></a>
         <nav class="void-page-nav" aria-label="Primary">
-            <a href="${href(lang, '/shop')}">${esc(t.collection)}</a>
+            <a href="/#shop">${esc(t.collection)}</a>
             <a href="${href(lang, '/size-guide')}">${esc(t.measurements)}</a>
             <a href="/seo-hub.html">${esc(t.guides)}</a>
             <a href="/newsletter">${esc(t.contact)}</a>
@@ -438,7 +438,7 @@ function page({ lang, path, title, description, body, jsonld, extraHead = '', ex
         <p>© 2026 VOID<sup class="brand-copyright">©</sup>. All rights reserved.</p>
         <div class="void-page-foot-links">
             <a href="${href(lang, '/')}">${esc(t.home)}</a>
-            <a href="${href(lang, '/shop')}">${esc(t.collection)}</a>
+            <a href="/#shop">${esc(t.collection)}</a>
             <a href="/legal-notice.html">${esc(t.legal)}</a>
         </div>
     </footer>
@@ -515,8 +515,7 @@ for (const lang of LANGS) {
             <img src="${product.pair}" alt="${esc(product.name)} — ${esc(t.pairAlt)}" width="1672" height="941" loading="lazy" decoding="async">
             <h2>${esc(product.name)}</h2>
         </a>
-        <p>${esc(chapters[product.chapter].name)} · ${esc(product.colour[lang])} · €${product.price}</p>
-        <p>${product.released ? esc(t.closed) : esc(t.soon)}</p>
+        <p>${esc(chapters[product.chapter].name)} · ${esc(product.colour[lang])} · €${product.price}${product.released ? '' : ' · ' + esc(t.soon)}</p>
         <p><a href="${href(lang, '/shop/' + product.slug)}">${esc(t.view)}</a></p>
     </article>`).join('\n');
 
@@ -535,6 +534,7 @@ for (const lang of LANGS) {
         body: `<p class="void-eyebrow">Season One</p>
         <h1>${esc(t.shopH1)}</h1>
         <p class="lede">${esc(t.shopLede)}</p>
+        <p><a class="seo-boutique" href="/#shop">${esc(t.collection)}</a></p>
         <p><a href="${href(lang, '/compare')}">${esc(t.compare)}</a> · <a href="${href(lang, '/size-guide')}">${esc(t.measurements)}</a> · <a href="${href(lang, '/details')}">${esc(t.detailsH1)}</a></p>
         <div class="seo-grid">${cards}</div>`
     }));
@@ -617,7 +617,7 @@ for (const lang of LANGS) {
             <p class="lede">${esc(chapter.theme[lang])}</p>
             <p>${esc(chapter.text[lang])}</p>
             <p><a href="${href(lang, '/shop/' + piece.slug)}">${esc(t.view)}: ${esc(piece.name)}</a></p>
-            <p><a href="${href(lang, '/shop')}">${esc(t.collection)}</a></p>`
+            <p><a href="/#shop">${esc(t.collection)}</a></p>`
         }));
         written.push(prefix(lang) + '/chapters/' + chapter.slug);
     }
@@ -728,7 +728,7 @@ for (const lang of LANGS) {
         <p class="lede">${esc(t.codesLede)}</p>
         <p>${esc(t.codesP)}</p>
         <p><img src="/assets/icons/social-mark.png" alt="EV emblem" width="180" height="180"></p>
-        <p><a href="${href(lang, '/shop')}">${esc(t.collection)}</a> · <a href="${href(lang, '/details')}">${esc(t.detailsH1)}</a></p>`
+        <p><a href="/#shop">${esc(t.collection)}</a> · <a href="${href(lang, '/details')}">${esc(t.detailsH1)}</a></p>`
     }));
     written.push(prefix(lang) + '/the-codes');
 
@@ -747,7 +747,7 @@ for (const lang of LANGS) {
         body: `<h1>${esc(t.atelierH1)}</h1>
         <p class="lede">${esc(t.atelierLede)}</p>
         <p>${esc(t.atelierP)}</p>
-        <p><a href="/legal-notice.html">${esc(t.legal)}</a> · <a href="${href(lang, '/shop')}">${esc(t.collection)}</a></p>`
+        <p><a href="/legal-notice.html">${esc(t.legal)}</a> · <a href="/#shop">${esc(t.collection)}</a></p>`
     }));
     written.push(prefix(lang) + '/the-atelier');
 }
