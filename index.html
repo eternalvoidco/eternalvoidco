@@ -578,9 +578,9 @@
             clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
             animation:eg-glint 4s ease-in-out infinite}
         .eg-brand .eg-fleur,.eg-inside .eg-fleur {transition:width 1.25s var(--spring);filter:drop-shadow(0 0 6px #ffd17599)}
-        #entryGate[data-awake] .eg-title-art {transform:translateY(-5%) scale(1.115);
+        #entryGate[data-awake] .eg-title-art {transform:translateY(-1%) scale(1.025);
             filter:drop-shadow(0 1px 5px #000) drop-shadow(0 0 16px #f6aa51ae) brightness(1.17)}
-        #entryGate[data-awake] .eg-title-art:before,#entryGate[data-awake] .eg-title-art:after {transform:scaleX(1.68)}
+        #entryGate[data-awake] .eg-title-art:before,#entryGate[data-awake] .eg-title-art:after {transform:scaleX(1.23)}
         #entryGate[data-awake] .eg-brand .eg-fleur {width:34%}
         #entryGate[data-awake] .eg-sun {animation:eg-strike 1.48s .02s ease-in-out both,eg-forge 4.65s 1.6s ease-in-out infinite}
         @keyframes eg-forge {0%{transform:translateX(-34%)}46%,100%{transform:translateX(110%)}}
@@ -644,25 +644,41 @@
         .eg-tip:last-child {left:100%}
         .eg-inside .eg-fleur {margin-top:5%;height:4%;width:17%}
         .eg-inside .eg-fleur i {width:16%}
-        #entryGate[data-awake] .eg-mark {transform:translateY(-6%) scale(1.2);filter:brightness(1.17)}
+        #entryGate[data-awake] .eg-mark {transform:translateY(-1.5%) scale(1.035);filter:brightness(1.17)}
         #entryGate[data-awake] .eg-mark:after {animation:eg-sweep 1.5s cubic-bezier(.2,.6,.35,1) both,eg-sheen 4.2s 1.6s infinite}
         #entryGate[data-awake] .eg-illumination {opacity:1}
-        #entryGate[data-awake] .eg-case {transform:translateY(8%) scale(1.125);filter:drop-shadow(0 2px 10px #0009) drop-shadow(0 0 17px #f8b45183)}
-        #entryGate[data-awake] .eg-foil {transform:scaleX(1);opacity:1;transition:transform .66s cubic-bezier(.22,.72,.24,1),opacity .17s}
-        #entryGate[data-awake] .eg-label {color:#1b0c00;letter-spacing:.275em;transition:color .25s .08s,letter-spacing .85s var(--spring)}
+        #entryGate[data-awake] .eg-case {transform:translateY(1%) scale(1.025);filter:drop-shadow(0 2px 10px #0009) drop-shadow(0 0 17px #f8b45183)}
+        #entryGate[data-awake] .eg-foil {transform:scaleX(1);opacity:.2;transition:transform .66s cubic-bezier(.22,.72,.24,1),opacity .17s}
+        #entryGate[data-awake] .eg-label {color:#fff3ce;letter-spacing:.262em;transition:color .25s .08s,letter-spacing .85s var(--spring)}
         #entryGate[data-awake] .eg-foil:after {animation:eg-cross 1.38s .19s var(--spring) both}
         #entryGate[data-awake] .eg-tip {transform:translateX(-50%) rotate(225deg) scale(1.3)}
         #entryGate[data-awake] .eg-inside .eg-fleur {width:27%;transform:translateY(42%)}
-        #entryGate[data-awake] .eg-bezel {transform:scale(1.185);border-color:#e7ad5485}
-        #entryGate[data-awake] .eg-bezel:after {transform:scale(1.14);border-color:#ffe1a235}
-        #entryGate[data-awake] .eg-sky {scale:1.052}
+        #entryGate[data-awake] .eg-bezel {transform:scale(1.035);border-color:#e7ad5485}
+        #entryGate[data-awake] .eg-bezel:after {transform:scale(1.035);border-color:#ffe1a235}
+        #entryGate[data-awake] .eg-sky {scale:1.012}
         .eg-sky {transition:scale 1.45s var(--spring)}
-        #entryGate.entering .eg-case {transform:scale(.86,.06);transition:transform .36s .13s ease-in}
+        #entryGate.entering .eg-case {transform:scale(.97,.88);transition:transform .22s ease-in}
         #entryGate.entering .eg-illumination {opacity:0;transition:opacity .4s}
         #entryGate.entering .eg-radiance {opacity:0;transition:opacity .44s .36s}
         #entryGate[data-still] :is(.eg-sun,.eg-fleur i,.eg-foil:after) {animation-play-state:paused}
         @keyframes eg-sweep {from{transform:translateX(-70%)}to{transform:translateX(70%)}}
         @keyframes eg-cross {from{transform:translateX(-90%)}to{transform:translateX(105%)}}
+        .eg-current {position:absolute;inset:-112.5% -20%;width:140%;height:325%;pointer-events:none;
+            mix-blend-mode:screen;opacity:.82;transition:opacity .6s}
+        .eg-label {position:relative;text-shadow:0 1px 3px #000,0 0 6px #000}
+        .eg-bolts,.eg-exposure {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;z-index:3}
+        .eg-exposure {z-index:4;opacity:1}
+        .eg-exposure:before {content:"";position:absolute;inset:0;opacity:0;transform-origin:50% 57%;
+            background:radial-gradient(ellipse 52% 54% at 50% 57%,#fffcf3 4%,#ffe8b8 24%,#f7bc64ad 51%,transparent 73%)}
+        .eg-exposure:after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fbd7a6,#fff9e6 52%,#fffdf4 60%,#ffe0ab);opacity:0}
+        #entryGate[data-awake] .eg-current {opacity:1}
+        #entryGate[data-still] .eg-current,#entryGate[data-reduced] .eg-current {display:none}
+        #entryGate.entering:not([data-still]) .eg-bolts {animation:eg-bolt .45s ease-out both}
+        #entryGate.entering:not([data-still]) .eg-exposure:before {animation:eg-ignite .39s ease-in both}
+        #entryGate.entering:not([data-still]) .eg-exposure:after {animation:eg-white .39s ease-in both}
+        @keyframes eg-bolt {0%,8%{opacity:0}32%,56%{opacity:1}100%{opacity:0}}
+        @keyframes eg-ignite {0%{opacity:0;transform:scale(.13,.01)}38%{opacity:.6;transform:scale(.65,.12)}75%{opacity:.9;transform:scale(.93,.65)}100%{opacity:1;transform:scale(1)}}
+        @keyframes eg-white {0%,58%{opacity:0}100%{opacity:1}}
         .eg-pref {position:absolute;bottom:calc(7% + env(safe-area-inset-bottom)/2);display:grid;justify-items:center;
             color:#efe3d2;animation:eg-rise 1s .35s var(--spring) backwards}
         #entryGate #entrySeqToggle {min-height:48px;display:flex;align-items:center;gap:15px;
@@ -705,15 +721,15 @@
         #entryGate.entering .eg-brand,#entryGate.entering .eg-pref,#entryGate.entering #egMotion {animation:eg-exit .34s ease-in both}
         #entryGate.entering .eg-inside {animation:eg-unlock .54s cubic-bezier(.58,.01,.3,1) both}
         #entryGate.entering .eg-bezel {animation:eg-draw .7s ease-in forwards}
-        #entryGate.entering .eg-sky {animation:eg-through 1.13s cubic-bezier(.63,.03,.35,1) forwards}
-        #entryGate.entering .eg-wave {animation:eg-flare .84s .12s cubic-bezier(.64,.02,.36,1) both}
+        #entryGate.entering .eg-sky {animation:eg-through .55s cubic-bezier(.63,.03,.35,1) forwards}
+        #entryGate.entering .eg-wave {animation:eg-flare .49s .04s cubic-bezier(.64,.02,.36,1) both}
         @keyframes eg-exit {to {opacity:0;filter:blur(4px)}}
-        @keyframes eg-unlock {0%{opacity:1}32%{transform:scale(.88);filter:brightness(1.7)}
-            52%{opacity:1}100%{opacity:0;transform:scale(1.8);filter:blur(9px)}}
-        @keyframes eg-draw {35%{transform:scale(.76);border-color:#ffdf91}to{transform:scale(1.9);opacity:0}}
+        @keyframes eg-unlock {0%{opacity:1}32%{transform:scale(.99);filter:brightness(1.3)}
+            52%{opacity:1}100%{opacity:0;transform:scale(1.025);filter:blur(4px)}}
+        @keyframes eg-draw {35%{transform:scale(.99);border-color:#ffdf91}to{transform:scale(1.04);opacity:0}}
         @keyframes eg-through {0% {transform:scale(1)}22% {transform:scale(.96)}
-            64%{filter:brightness(1.8)}100%{transform:scale(4.5);opacity:0}}
-        @keyframes eg-flare {0%{opacity:0;transform:scale(.66)}37%{opacity:.7}100%{opacity:0;transform:scale(3.8)}}
+            64%{filter:brightness(1.8)}100%{transform:scale(1.07);opacity:0}}
+        @keyframes eg-flare {0%{opacity:0;transform:scale(.66)}37%{opacity:.7}100%{opacity:0;transform:scale(1.25)}}
         #entryGate[data-still] .eg-bezel:before,#entryGate[data-still] .eg-mark:after {animation-play-state:paused}
         #entryGate[data-reduced] *,#entryGate[data-reduced] *:before,#entryGate[data-reduced] *:after {animation:none!important;transition:none!important}
         #entryGate[data-reduced] {transition:opacity .2s,visibility .2s}
@@ -14275,6 +14291,8 @@
             <div class="eg-wave"></div>
         </div>
         <canvas class="eg-radiance" aria-hidden="true"></canvas>
+        <canvas class="eg-bolts" aria-hidden="true"></canvas>
+        <div class="eg-exposure" aria-hidden="true"></div>
         <div class="eg-brand" id="gateBrand">
             <span class="eg-access">Eternal Void</span>
             <span class="eg-title-art"><svg viewBox="0 0 1068 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -14317,8 +14335,9 @@
                 <span class="eg-case">
                     <span class="eg-plate">
                         <span class="eg-foil" aria-hidden="true"></span>
-                        <span class="eg-label">Enter the Void</span>
                     </span>
+                    <canvas class="eg-current" width="300" height="128" aria-hidden="true"></canvas>
+                    <span class="eg-label">Enter the Void</span>
                     <span class="eg-tip" aria-hidden="true"></span>
                     <span class="eg-tip" aria-hidden="true"></span>
                 </span>
@@ -17033,7 +17052,7 @@
                 sync();
             });
             // One clock for the edge lighting, drifting dust and the opening burst.
-            // No frame loop while the pointer is away, the page is hidden or motion is disabled.
+            // No full-screen frame loop while the pointer is away, the page is hidden or motion is disabled.
             const canvas = gate.querySelector('.eg-radiance');
             const ctx = canvas.getContext('2d');
             let keyFocus=false, over=false, press=false, level=0, energy=0, last=0;
@@ -17085,7 +17104,7 @@
                 const swell=Math.exp(-Math.pow((beat-.5)*4,2));
                 const power=firing?ramp(age*7):flare;
                 const burst=firing?ramp((age-.05)*1.4):0;
-                const R=radius*(1+.052*flare);
+                const R=radius*(1+.012*flare);
                 const reach=Math.max(R*.6,width*.56-R);
                 ctx.save();
                 ctx.translate(px*2,py*2);
@@ -17178,10 +17197,10 @@
                 if (e.pointerType !== 'mouse' || gate.hasAttribute('data-still') || quiet()) return;
                 const r=enter.getBoundingClientRect();
                 px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;
-                enter.style.setProperty('--mx',px*16+'px');
-                enter.style.setProperty('--my',py*16+'px');
-                enter.style.setProperty('--rx',-py*14+'deg');
-                enter.style.setProperty('--ry',px*17+'deg');
+                enter.style.setProperty('--mx',px*6+'px');
+                enter.style.setProperty('--my',py*6+'px');
+                enter.style.setProperty('--rx',-py*5+'deg');
+                enter.style.setProperty('--ry',px*6+'deg');
             });
             enter.addEventListener('pointerleave', () => {
                 px=py=0;over=press=false;
@@ -17190,11 +17209,114 @@
             });
             enter.addEventListener('click',()=>{
                 if(launchAt||quiet()||gate.hasAttribute('data-still'))return;
-                press=true;launchAt=performance.now();wake();
+                press=true;launchAt=performance.now();wake();discharge();
             },true);
             window.addEventListener('resize',()=>{if(width && open())resizeLight()});
             document.addEventListener('visibilitychange',wake);
             new MutationObserver(wake).observe(gate,{attributes:true,attributeFilter:['data-still','data-reduced']});
+            // Small, local light field. Advection carries streaks along both edges of the plate.
+            const mist=enter.querySelector('.eg-current'), field=mist.getContext('2d');
+            if(field){
+                const w=mist.width,h=mist.height, frame=field.createImageData(w,h);
+                const grain=Float32Array.from({length:16384},()=>Math.random());
+                const edge=new Float32Array(w*h), shine=new Float32Array(w*h);
+                for(let j=0,k=0;j<h;j++) for(let i=0;i<w;i++,k++){
+                    const x=Math.abs((i+.5)/w-.5)*2.8, y=Math.abs((j+.5)/h-.5)*5.58;
+                    const width=Math.max(x,y);
+                    edge[k]=Math.abs(width-1);
+                    shine[k]=ramp((1.39-x)*3.1)*ramp((2.22-y)*.9)*
+                        (.13+.87*ramp((y-.32)*1.75)+.68*ramp((x-.73)*5));
+                }
+                function noise(x,y) {
+                    const u=Math.floor(x),v=Math.floor(y);
+                    let a=x-u,b=y-v;a*=a*(3-2*a);b*=b*(3-2*b);
+                    const i=u&127,l=(u+1)&127,j=(v&127)<<7,m=((v+1)&127)<<7;
+                    return (grain[j+i]*(1-a)+grain[j+l]*a)*(1-b)+(grain[m+i]*(1-a)+grain[m+l]*a)*b;
+                }
+                const motes=Array.from({length:54},()=>[Math.random(),Math.random(),Math.random(),Math.random()]);
+                let t=0,kick=0,stamp=0,scheduled=0;
+                function pulse(now){
+                    scheduled=0;
+                    if(!open() || quiet() || document.hidden || gate.hasAttribute('data-still'))return;
+                    scheduled=requestAnimationFrame(pulse);
+                    const dt=Math.min(.09,(now-stamp)/1000);
+                    if(dt<(energy || kick>.1 ? .031:.05))return;
+                    stamp=now;
+                    kick+=(energy-kick)*(1-Math.exp(-dt*5.2));
+                    t+=dt*(.56+.8*kick);
+                    const strength=(.54+kick*.96)*(.92+.09*Math.sin(t*5)+.047*Math.sin(t*13.7));
+                    for(let j=0,k=0;j<h;j++){
+                        const y=(j+.5)/h*4, drift=t*(y<2?1:-1);
+                        for(let i=0;i<w;i++,k++){
+                            if(!shine[k])continue;
+                            const x=i/w*8;
+                            const warp=noise(x*1.35+drift*.75, y+t*.19)-.5;
+                            const f=noise(x*2+warp*2-drift,y*2.9+warp*2.1+t*.48);
+                            const q=noise(x*4.3+f*2+drift,y*5.2+warp*4-t);
+                            const d=Math.abs(edge[k]-.12*warp-.25*(f-.41)-.105*(q-.42));
+                            const smoke=(f*.65+q*.5+.28*noise(x*8.6+f*3,y*10+q*4+t));
+                            const a=strength*shine[k]*smoke*smoke*(.46/(1+d*4)+.94/(1+d*d*780));
+                            const p=k*4;
+                            frame.data[p]=255;frame.data[p+1]=133+Math.min(96,a*65);
+                            frame.data[p+2]=36+Math.min(145,a*60);frame.data[p+3]=255*Math.min(.92,a);
+                        }
+                    }
+                    field.putImageData(frame,0,0);
+                    for(const [x,y,z,s] of motes){
+                        const v=(z+t*(.15+s*.16))%1;
+                        field.fillStyle='rgba(255,225,164,'+(Math.sin(Math.PI*v)*(.52+kick*.4))+')';
+                        field.fillRect(w*(.14+.72*x+.016*Math.sin(t*2+y*32)),h*(.5+(y>.46?1:-1)*(.152+.24*v*v)),.45+s*.86,.55+s*.89);
+                    }
+                }
+                function running(){
+                    if(!scheduled && open() && !document.hidden && !quiet() && !gate.hasAttribute('data-still'))
+                        scheduled=requestAnimationFrame(pulse);
+                }
+                document.addEventListener('visibilitychange',running);
+                new MutationObserver(running).observe(gate,{attributes:true,attributeFilter:['data-still','data-reduced']});
+                running();
+            }
+
+            // One branching discharge fired from the two metal tips on activation.
+            function discharge(){
+                const strike=gate.querySelector('.eg-bolts'), pen=strike.getContext('2d');
+                if(!pen)return;
+                const w=gate.clientWidth,h=gate.clientHeight;
+                const scale=Math.min(1.7,devicePixelRatio || 1,2000/Math.max(w,h));
+                strike.width=Math.ceil(w*scale);strike.height=Math.ceil(h*scale);
+                pen.scale(scale,scale);
+                pen.lineCap='round';pen.lineJoin='round';pen.globalCompositeOperation='lighter';
+                const r=enter.getBoundingClientRect().width/2;
+                const rect=enter.querySelector('.eg-case').getBoundingClientRect();
+                const y=rect.top+rect.height*.5;
+                const trunks=new Path2D(), veins=new Path2D();
+                function crack(path,x,y,X,Y,rough,depth){
+                    if(!depth){path.lineTo(X,Y);return}
+                    const a=(x+X)/2+(Math.random()-.5)*rough;
+                    const b=(y+Y)/2+(Math.random()-.5)*rough;
+                    crack(path,x,y,a,b,rough*.59,depth-1);
+                    crack(path,a,b,X,Y,rough*.59,depth-1);
+                    if(depth===4 && path===trunks && Math.random()>.35){
+                        veins.moveTo(a,b);
+                        crack(veins,a,b,a+(X-x)*1.3+(Math.random()-.5)*r*.45,b+(Math.random()-.5)*r*.83,r*.19,4);
+                    }
+                }
+                for(const side of [-1,1]){
+                    const x=side<0 ? rect.left : rect.right;
+                    for(const direction of [-1,1]){
+                        const a=x+side*(.35+Math.random()*.15)*r;
+                        const b=y+direction*r*(direction<0?.85:.46);
+                        trunks.moveTo(x,y);
+                        crack(trunks,x,y,a,b,r*.34,6);
+                        crack(trunks,a,b,a+side*w*.48,b+direction*h*.38,Math.min(w,h)*.26,7);
+                        veins.moveTo(a,b);
+                        crack(veins,a,b,w/2+side*r*.18,h/2+direction*r,r*.43,6);
+                    }
+                }
+                for(const [path,size,color] of [[trunks,19,'#ff760b13'],[trunks,8,'#ff9b2638'],[veins,2,'#ff942952'],[veins,.65,'#ffe2a8cc'],[trunks,3,'#ffad498c'],[trunks,1.3,'#fffada']]){
+                    pen.strokeStyle=color;pen.lineWidth=size;pen.stroke(path);
+                }
+            }
             document.addEventListener('keydown', e => {
                 if (!open() || e.key !== 'Tab') return;
                 const items = [enter, toggle, motion].filter(el=>!el.hidden);
@@ -17304,7 +17426,7 @@
         function enterVoid() {
             if (!entryGate || entryGate.classList.contains('hidden') || entryGate.classList.contains('entering')) return;
 
-            const reduceMotion = entryGate.hasAttribute('data-reduced');
+            const reduceMotion = entryGate.hasAttribute('data-reduced') || entryGate.hasAttribute('data-still');
             // If the member sign-in popup will show this load, don't also stack the
             // occasional pre-order offer on top of it.
             const willPromptLogin = typeof window.voidAuthWillPrompt === 'function' && window.voidAuthWillPrompt();
@@ -17364,17 +17486,17 @@
                 return;
             }
 
-            // Fade the gate out mid-zoom so the two layers cross-dissolve.
+            // Dissolve from the single flash into the settled homepage.
             window.setTimeout(() => {
                 entryGate.classList.add('hidden');
-            }, 630);
+            }, 410);
 
             // Remove the gate from the layout once the transition has fully played.
             window.setTimeout(() => {
                 if (entryGateVideo) entryGateVideo.pause();
                 entryGate.style.display = 'none';
                 finishEntry();
-            }, 1320);
+            }, 1000);
 
             // Once inside, present the member sign-in (unless already signed in).
             if (typeof window.voidAuthOnEnter === 'function') window.voidAuthOnEnter();
