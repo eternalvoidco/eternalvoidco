@@ -63,7 +63,8 @@
     }
     function sync(){
       clearTimeout(timer);
-      const active=(!modalPlayer || modalPlayer===stage) && (visible || dialog) && !document.hidden;
+      const covered=home && document.body.matches('.void-auth-open,.preorder-open,.mobile-menu-open,.gate-open,.void-region-open');
+      const active=!covered && (!modalPlayer || modalPlayer===stage) && (visible || dialog) && !document.hidden;
       if(!active || userPaused || (!auto&&!human)){
         video.pause();
       }else if(state==='ended'){
@@ -115,6 +116,7 @@
       visible=entry.intersectionRatio>=.56;sync();
     },{threshold:[0,.56,1]});
     io.observe(screen);
+    if (home) new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
     new ResizeObserver(choose).observe(screen);
     function prefs(){
       const next=!manual();
