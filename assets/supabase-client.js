@@ -30,8 +30,11 @@ export function getSupabase() {
         if (!cfg || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
             throw new Error('Sign-in is not configured yet.');
         }
+        // Keep existing sessions when switching this project to its vanity hostname.
+        const storage = cfg.supabaseUrl === "https://eternalvoid.supabase.co"
+            ? { storageKey: "sb-tpitqoeuqpzaydxgjttx-auth-token" } : {};
         return createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
-            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+            auth: { ...storage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
         });
     })();
     return clientPromise;
