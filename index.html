@@ -14253,16 +14253,15 @@
             } catch (e) {}
         })();
     </script>
-    <div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateBrand">
+    <div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-label="Eternal Void">
         <div class="eg-universe" aria-hidden="true">
             <div class="eg-sky">
-                <video id="entryGateVideo" loop muted autoplay playsinline disablepictureinpicture disableremoteplayback preload="none"></video>
+                <video id="entryGateVideo" loop muted autoplay playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
             </div>
 
         </div>
         <div class="eg-exposure" aria-hidden="true"></div>
         <div class="eg-brand" id="gateBrand">
-            <span class="eg-access">Eternal Void</span>
             <span class="eg-title-art"><svg viewBox="0 0 1068 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                     <linearGradient id="egAlloy" x2="0" y2="1">
@@ -16921,7 +16920,7 @@
                 de: ['Eingang','An','Aus','Beim nächsten Besuch anzeigen','Beim nächsten Besuch überspringen','Animation pausieren','Animation starten','Void betreten'],
                 it: ['Ingresso','Sì','No','Mostra alle prossime visite','Salta alle prossime visite','Pausa animazione','Avvia animazione','Entra nel Void']
             };
-            let active = preference.get(), paused = false, override = false;
+            let active = preference.get(), paused = false;
             let source, feedback, retry, generation = 0, blocked = false;
             function paint() {
                 const t = words[root.lang.slice(0,2)] || words.en;
@@ -16945,52 +16944,73 @@
             const quiet = () => reduced.matches || root.classList.contains('reduce-motion');
             const open = () => document.body.classList.contains('gate-open');
             const url = () => '/assets/threshold/eclipse'+(tall.matches ? '-mobile' : '')+'.mp4';
-            const wantsMotion = () => !paused && !blocked && (!quiet() || override);
-            const canPlay = () => open() && !gate.inert && !document.hidden && wantsMotion();
-            function sync() {
-                if (!open() || gate.inert) return;
+            // Only the playback control records a deliberate stop. Motion preferences
+            // still govern the decorative effects independently of the muted film.
+            const activeGate = () => open() && !gate.inert;
+            let lastTime = -1, stalled = 0, failures = 0;
+            function schedule(delay = 1800) {
                 clearTimeout(retry);
-                const ticket = ++generation;
+                if (activeGate() && !paused && !document.hidden) retry = setTimeout(sync,delay);
+            }
+            function showState() {
                 gate.toggleAttribute('data-reduced', quiet());
-                gate.toggleAttribute('data-still', !wantsMotion());
+                gate.toggleAttribute('data-still', paused || blocked);
                 motion.hidden = false;
                 paint();
-                if (!canPlay()) { film.pause(); return }
-                if (source !== url() || film.error) {
+            }
+            function interrupted() {
+                if (!activeGate() || paused) return;
+                blocked = film.paused;
+                showState();
+                schedule(Math.min(12000,1000 * 2 ** Math.min(failures++,4)));
+            }
+            function sync() {
+                clearTimeout(retry);
+                if (!activeGate()) return;
+                const ticket = ++generation;
+                showState();
+                if (paused) { film.pause(); return }
+                if (document.hidden) return;
+                const stuck = !film.paused && film.currentTime === lastTime;
+                stalled = stuck ? stalled+1 : 0;
+                lastTime = film.currentTime;
+                if (source !== url() || film.error || stalled >= 3) {
                     source = url();
+                    stalled = 0;
                     gate.removeAttribute('data-playing');
                     film.muted = film.defaultMuted = film.loop = film.playsInline = true;
                     film.src = source;
+                    film.load();
                 }
-                if (!film.paused) return;
-                film.play().catch(error => {
-                    if (ticket !== generation || !canPlay()) return;
-                    if (error.name === 'AbortError') { resume(); return }
-                    blocked = true;
-                    sync();
+                schedule();
+                if (film.ended) film.currentTime = 0;
+                if (film.paused) film.play().catch(() => {
+                    if (ticket === generation && !document.hidden) interrupted();
                 });
             }
-            function resume() {
-                clearTimeout(retry);
-                if (canPlay()) retry = setTimeout(sync, 240);
-            }
             film.addEventListener('playing', () => {
-                if (!canPlay()) { film.pause(); return }
+                if (!activeGate() || paused) { film.pause(); return }
+                failures = 0;
+                blocked = false;
                 gate.setAttribute('data-playing','');
+                showState();
+                schedule();
             });
             film.addEventListener('error', () => {
-                if (!film.error || !open()) return;
-                blocked = true;
+                if (!film.error) return;
                 gate.removeAttribute('data-playing');
-                sync();
+                interrupted();
             });
-            film.addEventListener('pause', resume);
-            film.addEventListener('ended', resume);
+            for (const type of ['pause','ended']) film.addEventListener(type,()=>schedule(180));
             window.addEventListener('pageshow',sync);
+            gate.addEventListener('click', e => {
+                if (blocked && !paused && !motion.contains(e.target) && !enter.contains(e.target)) sync();
+            });
             motion.addEventListener('click', () => {
-                paused = wantsMotion();
-                override = !paused;
+                paused = !paused && !blocked;
+                film.autoplay = !paused;
                 blocked = false;
+                failures = 0;
                 sync();
             });
             // Keep the hit area on the actual button. Touch and keyboard share its lit state.
@@ -17010,11 +17030,11 @@
                 items[i===-1 ? (e.shiftKey ? items.length-1 : 0) : (i+items.length+(e.shiftKey ? -1 : 1))%items.length].focus({preventScroll:true});
             });
             tall.addEventListener('change',sync);
-            reduced.addEventListener('change', () => { override=false;sync() });
+            reduced.addEventListener('change', () => { sync() });
             document.addEventListener('visibilitychange',sync);
             new MutationObserver(() => {
                 if (!open()) return;
-                if (gate.hasAttribute('data-reduced') !== quiet()) { override=false;sync() }
+                if (gate.hasAttribute('data-reduced') !== quiet()) { sync() }
                 else paint();
             }).observe(root,{attributes:true,attributeFilter:['class','lang']});
             sync();
