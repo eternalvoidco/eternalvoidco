@@ -543,7 +543,7 @@
         #entryGate button:focus-visible {outline:1px solid #ffe4a8;outline-offset:5px}
         .eg-universe {position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;
             background:radial-gradient(circle,#24160d 0,transparent 50%);z-index:-1}
-        .eg-sky,.eg-wave {position:absolute;pointer-events:none}
+        .eg-sky {position:absolute;pointer-events:none}
         .eg-sky {width:calc(var(--disc)*32/9);height:calc(var(--disc)*2);
             background:center / 100% 100% no-repeat;
             mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
@@ -555,8 +555,6 @@
         body.gate-open .eg-sky,#entryGate.entering .eg-sky {width:calc(var(--disc)*1.4);height:calc(var(--disc)*112/45);
             background-image:url('/assets/threshold/eclipse-mobile.webp');mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
         }
-        .eg-radiance {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
-        .eg-access {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
         .eg-brand {position:absolute;top:calc(10% + env(safe-area-inset-top)/2);left:50%;transform:translate(-50%,-20%);
             width:min(440px,47vh,68vw);display:grid;place-items:center;pointer-events:none}
         .eg-title-art {display:block;width:100%;position:relative;transition:filter 1.4s;
@@ -600,7 +598,7 @@
             display:grid;place-items:center;container-type:inline-size;isolation:isolate;
             background:radial-gradient(closest-side,#050405 0%,#060404ac 60%,transparent 100%);
             box-shadow:inset 0 0 0 1px #ffda9933}
-        #entryGate .eg-center:focus-visible {outline-offset:-13px;outline:1px solid var(--gilt)}
+        #entryGate .eg-case:focus-visible {outline-offset:4px;outline:1px solid var(--gilt)}
         .eg-bezel,.eg-bezel:before,.eg-bezel:after {position:absolute;border-radius:50%;pointer-events:none}
         .eg-bezel {inset:4%;border:1px solid #ffd78b26;transition:border-color .8s}
         .eg-bezel:before {content:'';inset:-1px;padding:1px;
@@ -620,44 +618,44 @@
         .eg-mark:after {content:'';position:absolute;inset:-10% -55%;
             background:linear-gradient(110deg,transparent 34%,#ffeca740 41%,#fff6db 50%,transparent 65%);
             animation:eg-sheen 5.3s ease-in-out infinite}
-        /* The Inner Circle's outlined action. Only the light responds to hover or press. */
-        .eg-case {position:relative;width:69%;height:clamp(35px,10.6cqw,55px);margin-top:7.8%;
-            display:grid;place-items:stretch;isolation:isolate;animation:eg-fade-in .75s .2s ease backwards}
-        .eg-label {position:relative;display:grid;place-items:center;white-space:nowrap;
-            border:1px solid var(--void-gold,#c7a96c);background:#040403;color:var(--void-gold-soft,#d8c08a);
-            font:600 clamp(10px,3.55cqw,.78rem)/1.2 'Jost',Arial,sans-serif;
-            letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;
-            box-shadow:0 0 24px #c7a96c28,0 10px 26px #0007;
-            transition:border-color .4s,color .4s,box-shadow .65s}
+        /* Match the sign-in action and the light travelling around its panel. */
+        #entryGate .eg-case {position:relative;width:min(71%,370px);height:clamp(44px,11cqw,52px);
+            margin-top:7.8%;isolation:isolate;pointer-events:auto;
+            display:grid;place-items:center;animation:eg-fade-in .75s .2s ease backwards;
+            border:1px solid var(--void-accent);background:#060504;color:#090909;
+            box-shadow:inset 0 1px 0 #fff8e859,0 6px 24px #0008;
+            transition:color .35s var(--ease-lux),box-shadow .35s var(--ease-lux)}
+        .eg-case:before {content:'';position:absolute;inset:0;z-index:-1;background:var(--void-gold-gradient);
+            box-shadow:inset 0 1px 0 #fff8e859;transition:opacity .35s var(--ease-lux)}
+        .eg-label {white-space:nowrap;font:600 clamp(10px,3.8cqw,.78rem)/1.2 Jost,Arial,sans-serif;
+            letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}
+        #entryGate .panel-frame {inset:-1px;opacity:1}
+        #entryGate .panel-frame:before {animation:voidFrameOrbit 5.5s linear infinite}
+        #entryGate .panel-frame:after {display:none}
+        #entryGate[data-still] .panel-frame:before {animation-play-state:paused}
+        #entryGate[data-awake] .eg-case {color:var(--void-gold-soft);box-shadow:0 0 26px #c7a96c3d,0 10px 26px #0007}
+        #entryGate[data-awake] .eg-case:before {opacity:0}
         .eg-inside .eg-fleur {margin-top:5%;height:4%;width:17%}
         .eg-inside .eg-fleur i {width:16%}
         #entryGate[data-awake] .eg-mark {filter:brightness(1.17)}
         #entryGate[data-awake] .eg-mark:after {animation:eg-sweep 1.5s cubic-bezier(.2,.6,.35,1) both,eg-sheen 4.2s 1.6s infinite}
         #entryGate[data-awake] .eg-illumination {opacity:1}
-        #entryGate[data-awake] .eg-label {border-color:#f1d59c;color:#f8e6bf;
-            box-shadow:0 0 26px #c7a96c46,0 10px 26px #0007}
         #entryGate[data-awake] .eg-bezel {border-color:#e7ad5485}
         #entryGate[data-awake] .eg-bezel:after {border-color:#ffe1a235}
         #entryGate.entering .eg-illumination {opacity:0;transition:opacity .4s}
-        #entryGate.entering .eg-radiance {opacity:0;transition:opacity .44s .36s}
         #entryGate[data-still] :is(.eg-sun,.eg-fleur i) {animation-play-state:paused}
         @keyframes eg-sweep {from{transform:translateX(-70%)}to{transform:translateX(70%)}}
         @keyframes eg-fade-in {from {opacity:0}}
-        .eg-current {position:absolute;inset:-112.5% -20%;width:140%;height:325%;pointer-events:none;
-            opacity:.25;transition:opacity .6s}
-        .eg-bolts,.eg-exposure {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;z-index:3}
-        .eg-exposure {z-index:4;opacity:1}
-        .eg-exposure:before {content:"";position:absolute;inset:0;opacity:0;transform-origin:50% 57%;
-            background:radial-gradient(ellipse 52% 54% at 50% 57%,#fffcf3 4%,#ffe8b8 24%,#f7bc64ad 51%,transparent 73%)}
-        .eg-exposure:after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fbd7a6,#fff9e6 52%,#fffdf4 60%,#ffe0ab);opacity:0}
-        #entryGate[data-awake] .eg-current {opacity:.52}
-        #entryGate[data-still] .eg-current,#entryGate[data-reduced] .eg-current {display:none}
-        #entryGate.entering:not([data-still]) .eg-bolts {animation:eg-bolt .45s ease-out both}
-        #entryGate.entering:not([data-still]) .eg-exposure:before {animation:eg-ignite .39s ease-in both}
-        #entryGate.entering:not([data-still]) .eg-exposure:after {animation:eg-white .39s ease-in both}
-        @keyframes eg-bolt {0%,8%{opacity:0}32%,56%{opacity:1}100%{opacity:0}}
-        @keyframes eg-ignite {0%{opacity:0;transform:scale(.13,.01)}38%{opacity:.6;transform:scale(.65,.12)}75%{opacity:.9;transform:scale(.93,.65)}100%{opacity:1;transform:scale(1)}}
-        @keyframes eg-white {0%,58%{opacity:0}100%{opacity:1}}
+        /* The original radial entry, lit by the gold of the eclipse. */
+        .eg-exposure {position:absolute;left:50%;top:50%;pointer-events:none;z-index:4;
+            width:clamp(58vmin,46vmax,115vmin);aspect-ratio:1;opacity:0;mix-blend-mode:screen;
+            background:radial-gradient(closest-side,#fff3ca 0%,#ffdb8eef 9%,#f8b25299 31%,#da882942 55%,#c47a2117 75%,transparent 100%)}
+        #entryGate.entering:not([data-still]) .eg-exposure {animation:eg-bloom 1.15s cubic-bezier(.22,1,.36,1) forwards}
+        @keyframes eg-bloom {
+            0% {opacity:0;transform:translate(-50%,-50%) scale(.2)}
+            30% {opacity:1}
+            100% {opacity:0;transform:translate(-50%,-50%) scale(2.7)}
+        }
         .eg-pref {position:absolute;bottom:calc(7% + env(safe-area-inset-bottom)/2);display:grid;justify-items:center;
             color:#efe3d2;animation:eg-rise 1s .35s var(--spring) backwards}
         #entryGate #entrySeqToggle {min-height:48px;display:flex;align-items:center;gap:15px;
@@ -692,21 +690,15 @@
         @keyframes eg-rise {from {opacity:0;transform:translateY(12px)}}
         @keyframes eg-sheen {0%,15%{transform:translateX(-70%)}55%,100%{transform:translateX(70%)}}
         @keyframes eg-orbit {to {transform:rotate(360deg)}}
-        /* A press compresses the seal, then the corona passes around the viewer. */
-        .eg-wave {width:var(--disc);height:var(--disc);opacity:0;border-radius:50%;
-            background:radial-gradient(closest-side,transparent 58%,#eb9f4326 84%,#ffdd9e 98%,#fff5cd);
-            box-shadow:0 0 42px 9px #ffaa506b,inset 0 0 30px #f4c67969}
         #entryGate.entering {pointer-events:none}
         #entryGate.entering .eg-brand,#entryGate.entering .eg-pref,#entryGate.entering #egMotion {animation:eg-exit .34s ease-in both}
-        #entryGate.entering .eg-inside {animation:eg-unlock .54s cubic-bezier(.58,.01,.3,1) both}
+        #entryGate.entering .eg-inside {animation:eg-unlock .42s ease-out both}
         #entryGate.entering .eg-bezel {animation:eg-draw .7s ease-in forwards}
         #entryGate.entering .eg-sky {animation:eg-through .55s cubic-bezier(.63,.03,.35,1) forwards}
-        #entryGate.entering .eg-wave {animation:eg-flare .49s .04s cubic-bezier(.64,.02,.36,1) both}
         @keyframes eg-exit {to {opacity:0;filter:blur(4px)}}
-        @keyframes eg-unlock {32%{filter:brightness(1.3)}52%{opacity:1}100%{opacity:0;filter:blur(4px)}}
+        @keyframes eg-unlock {to{opacity:0;filter:blur(5px)}}
         @keyframes eg-draw {35%{border-color:#ffdf91}to{opacity:0}}
-        @keyframes eg-through {64%{filter:brightness(1.8)}100%{opacity:0}}
-        @keyframes eg-flare {0%{opacity:0;transform:scale(.66)}37%{opacity:.7}100%{opacity:0;transform:scale(1.25)}}
+        @keyframes eg-through {to{filter:brightness(1.23) blur(2px)}}
         #entryGate[data-still] .eg-bezel:before,#entryGate[data-still] .eg-mark:after {animation-play-state:paused}
         #entryGate[data-reduced] *,#entryGate[data-reduced] *:before,#entryGate[data-reduced] *:after {animation:none!important;transition:none!important}
         #entryGate[data-reduced] {transition:opacity .2s,visibility .2s}
@@ -718,7 +710,8 @@
          .eg-pref {bottom:4%}
          #entrySeqState {top:86%;font-size:10px}
          #entryGate #entrySeqToggle {font-size:10px}
-         .eg-label {font-size:3.85cqw}
+         #entryGate .eg-case {height:clamp(32px,17cqw,44px);width:74%}
+         .eg-label {font-size:min(4.5cqw,12px)}
         }
         @media (max-width:380px) {
          #entryGate #entrySeqToggle {font-size:10px;gap:10px}
@@ -14143,8 +14136,8 @@
         } catch (e) { /* storage blocked */ }
     </script>
     <script defer src="/assets/void-passage.js?v=20261119-artists"></script>
-    <link rel="stylesheet" href="/assets/films/cinema.css">
-    <script defer src="/assets/films/cinema.js"></script>
+    <link rel="stylesheet" href="/assets/films/cinema.css?v=double20">
+    <script defer src="/assets/films/cinema.js?v=double20"></script>
 </head>
 <body class="gate-open">
     <script>
@@ -14263,12 +14256,10 @@
     <div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateBrand">
         <div class="eg-universe" aria-hidden="true">
             <div class="eg-sky">
-                <video id="entryGateVideo" loop muted playsinline disablepictureinpicture disableremoteplayback preload="none"></video>
+                <video id="entryGateVideo" loop muted autoplay playsinline disablepictureinpicture disableremoteplayback preload="none"></video>
             </div>
-            <div class="eg-wave"></div>
+
         </div>
-        <canvas class="eg-radiance" aria-hidden="true"></canvas>
-        <canvas class="eg-bolts" aria-hidden="true"></canvas>
         <div class="eg-exposure" aria-hidden="true"></div>
         <div class="eg-brand" id="gateBrand">
             <span class="eg-access">Eternal Void</span>
@@ -14304,18 +14295,18 @@
             </svg><span class="eg-title-flare" aria-hidden="true"></span></span>
             <span class="eg-fleur" aria-hidden="true"><i></i></span>
         </div>
-        <button type="button" class="eg-center" id="enterVoidButton">
+        <div class="eg-center">
             <span class="eg-bezel" aria-hidden="true"></span>
             <span class="eg-illumination" aria-hidden="true"></span>
             <span class="eg-inside">
                 <span class="eg-mark" aria-hidden="true"></span>
-                <span class="eg-case">
-                    <canvas class="eg-current" width="300" height="128" aria-hidden="true"></canvas>
+                <button type="button" class="eg-case" id="enterVoidButton">
                     <span class="eg-label">Enter the Void</span>
-                </span>
+                    <span class="panel-frame" aria-hidden="true"></span>
+                </button>
                 <span class="eg-fleur" aria-hidden="true"><i></i></span>
             </span>
-        </button>
+        </div>
         <div id="entrySeq" class="eg-pref">
             <button type="button" id="entrySeqToggle" role="switch" aria-checked="true" aria-labelledby="egName" aria-describedby="entrySeqState">
                 <span id="egName">Entry gate</span>
@@ -14710,22 +14701,6 @@
                         </button>
                     </div>
                 </header>
-                <figure class="ev-cinema ev-shop" data-film="fallen" aria-label="The Fallen">
-                <div class="ev-screen">
-                    <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="The Fallen" poster="/assets/films/fallen-16x9.webp"></video>
-                    <button class="ev-play" type="button" aria-label="Play film">
-                        <span class="ev-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path class="ev-turn" d="M22 1.8A16.5 16.5 0 1 1 12.6 2.4L8 1.2M12.6 2.4L10 7.5"/><path class="ev-triangle" d="M15 11.6l9.8 6.4-9.8 6.4z"/><path class="ev-bars" d="M14.4 12v12m7.2-12v12"/></svg><span>Play film</span></span>
-                    </button>
-                    <a class="ev-signup" href="/newsletter" aria-label="Get notified" hidden></a>
-                    <span class="ev-timeline" aria-hidden="true"></span>
-                </div>
-                <figcaption class="ev-caption">
-                    <span>The Fallen</span><span class="ev-rule"></span>
-                    <button type="button" class="ev-restart" aria-label="Replay film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6a9 9 0 1 1-2.6 8M6 1v5H1"/></svg></button>
-                    <time>00:24</time>
-                    <button class="ev-expand" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-                </figcaption>
-            </figure>
                 <div class="products-grid is-solo">
                     <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Endzustand Tee" data-product-price="240" data-fit="slightly-oversized">
                         <div class="product-image">
@@ -14740,6 +14715,13 @@
                             <span class="product-price">€240</span>
                         </div>
                     </div>
+                </div>
+                <div class="ev-teaser" data-chapter-film="fallen">
+                    <button class="ev-watch" type="button" aria-haspopup="dialog" aria-label="Play films · The Fallen" data-title="The Fallen">
+                        <img loading="lazy" decoding="async" alt="" width="1280" height="720" src="/assets/films/fallen-original.webp">
+                        <span><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor"/><path d="M13 10.5 21 16 13 21.5Z" fill="currentColor"/></svg><span>Play films</span></span>
+                    </button>
+                    <a href="/chapters/the-fallen/">View chapter <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
 
@@ -14761,22 +14743,6 @@
                         </button>
                     </div>
                 </header>
-                <figure class="ev-cinema ev-shop" data-film="sigil" aria-label="The Sigil">
-                <div class="ev-screen">
-                    <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="The Sigil" poster="/assets/films/sigil-16x9.webp"></video>
-                    <button class="ev-play" type="button" aria-label="Play film">
-                        <span class="ev-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path class="ev-turn" d="M22 1.8A16.5 16.5 0 1 1 12.6 2.4L8 1.2M12.6 2.4L10 7.5"/><path class="ev-triangle" d="M15 11.6l9.8 6.4-9.8 6.4z"/><path class="ev-bars" d="M14.4 12v12m7.2-12v12"/></svg><span>Play film</span></span>
-                    </button>
-                    <a class="ev-signup" href="/newsletter" aria-label="Get notified" hidden></a>
-                    <span class="ev-timeline" aria-hidden="true"></span>
-                </div>
-                <figcaption class="ev-caption">
-                    <span>The Sigil</span><span class="ev-rule"></span>
-                    <button type="button" class="ev-restart" aria-label="Replay film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6a9 9 0 1 1-2.6 8M6 1v5H1"/></svg></button>
-                    <time>00:24</time>
-                    <button class="ev-expand" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-                </figcaption>
-            </figure>
                 <div class="products-grid is-solo">
                     <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Levitate Tee" data-product-price="240" data-fit="slightly-oversized">
                         <div class="product-image">
@@ -14791,6 +14757,13 @@
                             <span class="product-price">€240</span>
                         </div>
                     </div>
+                </div>
+                <div class="ev-teaser" data-chapter-film="sigil">
+                    <button class="ev-watch" type="button" aria-haspopup="dialog" aria-label="Play films · The Sigil" data-title="The Sigil">
+                        <img loading="lazy" decoding="async" alt="" width="1280" height="720" src="/assets/films/sigil-original.webp">
+                        <span><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor"/><path d="M13 10.5 21 16 13 21.5Z" fill="currentColor"/></svg><span>Play films</span></span>
+                    </button>
+                    <a href="/chapters/the-sigil/">View chapter <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
 
@@ -14817,22 +14790,6 @@
                     </div>
                     <p class="collection-chapter-status"><span class="ccs-mark" aria-hidden="true"></span><span data-i18n="comingSoon">Coming Soon</span></p>
                 </header>
-                <figure class="ev-cinema ev-shop" data-film="eternal" aria-label="The Eternal">
-                <div class="ev-screen">
-                    <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="The Eternal" poster="/assets/films/eternal-16x9.webp"></video>
-                    <button class="ev-play" type="button" aria-label="Play film">
-                        <span class="ev-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path class="ev-turn" d="M22 1.8A16.5 16.5 0 1 1 12.6 2.4L8 1.2M12.6 2.4L10 7.5"/><path class="ev-triangle" d="M15 11.6l9.8 6.4-9.8 6.4z"/><path class="ev-bars" d="M14.4 12v12m7.2-12v12"/></svg><span>Play film</span></span>
-                    </button>
-                    <a class="ev-signup" href="/newsletter" aria-label="Get notified" hidden></a>
-                    <span class="ev-timeline" aria-hidden="true"></span>
-                </div>
-                <figcaption class="ev-caption">
-                    <span>The Eternal</span><span class="ev-rule"></span>
-                    <button type="button" class="ev-restart" aria-label="Replay film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6a9 9 0 1 1-2.6 8M6 1v5H1"/></svg></button>
-                    <time>00:24</time>
-                    <button class="ev-expand" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-                </figcaption>
-            </figure>
                 <div class="products-grid is-trio">
                     <div class="product-card fade-in-up" style="--delay: 120ms;" data-product-name="Insigne Ivoire" data-product-price="270" data-unreleased="true" data-fit="regular">
                         <div class="product-image">
@@ -14873,6 +14830,13 @@
                             <span class="product-price">€270</span>
                         </div>
                     </div>
+                </div>
+                <div class="ev-teaser" data-chapter-film="eternal">
+                    <button class="ev-watch" type="button" aria-haspopup="dialog" aria-label="Play films · The Eternal" data-title="The Eternal">
+                        <img loading="lazy" decoding="async" alt="" width="1280" height="720" src="/assets/films/eternal-original.webp">
+                        <span><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor"/><path d="M13 10.5 21 16 13 21.5Z" fill="currentColor"/></svg><span>Play films</span></span>
+                    </button>
+                    <a href="/chapters/the-eternal/">View chapter <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
         </div>
@@ -16957,8 +16921,8 @@
                 de: ['Eingang','An','Aus','Beim nächsten Besuch anzeigen','Beim nächsten Besuch überspringen','Animation pausieren','Animation starten','Void betreten'],
                 it: ['Ingresso','Sì','No','Mostra alle prossime visite','Salta alle prossime visite','Pausa animazione','Avvia animazione','Entra nel Void']
             };
-            let active = preference.get(), paused = !!navigator.connection?.saveData, override = false;
-            let source, feedback, lost = false;
+            let active = preference.get(), paused = false, override = false;
+            let source, feedback, retry, generation = 0, blocked = false;
             function paint() {
                 const t = words[root.lang.slice(0,2)] || words.en;
                 gate.querySelector('#egName').textContent = t[0];
@@ -16967,6 +16931,7 @@
                 state.textContent = t[active ? 3 : 4];
                 motion.setAttribute('aria-label', t[gate.hasAttribute('data-still') ? 6 : 5]);
                 motion.title = motion.getAttribute('aria-label');
+                motion.toggleAttribute('data-paused',gate.hasAttribute('data-still'));
                 gate.querySelector('.eg-label').textContent = t[7];
                 gate.querySelector('.eg-label').style.fontSize = t[7].length > 15 ? 'min(3.45cqw,.78rem)' : '';
             }
@@ -16980,310 +16945,63 @@
             const quiet = () => reduced.matches || root.classList.contains('reduce-motion');
             const open = () => document.body.classList.contains('gate-open');
             const url = () => '/assets/threshold/eclipse'+(tall.matches ? '-mobile' : '')+'.mp4';
+            const wantsMotion = () => !paused && !blocked && (!quiet() || override);
+            const canPlay = () => open() && !gate.inert && !document.hidden && wantsMotion();
             function sync() {
-                if (!open()) return;
-                const still = paused || (quiet() && !override);
+                if (!open() || gate.inert) return;
+                clearTimeout(retry);
+                const ticket = ++generation;
                 gate.toggleAttribute('data-reduced', quiet());
-                gate.toggleAttribute('data-still', still);
-                if (source && source !== url()) {
-                    film.pause();
-                    film.removeAttribute('src');
-                    film.load();
-                    gate.removeAttribute('data-playing');
-                    source = null;
-                    lost = false;
-                }
-                motion.hidden = lost;
+                gate.toggleAttribute('data-still', !wantsMotion());
+                motion.hidden = false;
                 paint();
-                if (still || document.hidden || lost) { film.pause(); return }
-                if (!source) {
+                if (!canPlay()) { film.pause(); return }
+                if (source !== url() || film.error) {
                     source = url();
-                    film.muted = true;
+                    gate.removeAttribute('data-playing');
+                    film.muted = film.defaultMuted = film.loop = film.playsInline = true;
                     film.src = source;
                 }
+                if (!film.paused) return;
                 film.play().catch(error => {
-                    if (error.name === 'AbortError' || !open() || lost) return;
-                    paused = true;
-                    gate.setAttribute('data-still','');
-                    paint();
+                    if (ticket !== generation || !canPlay()) return;
+                    if (error.name === 'AbortError') { resume(); return }
+                    blocked = true;
+                    sync();
                 });
             }
+            function resume() {
+                clearTimeout(retry);
+                if (canPlay()) retry = setTimeout(sync, 240);
+            }
             film.addEventListener('playing', () => {
-                if (!open() || document.hidden) { film.pause(); return }
+                if (!canPlay()) { film.pause(); return }
                 gate.setAttribute('data-playing','');
             });
             film.addEventListener('error', () => {
-                if (!film.getAttribute('src')) return;
-                lost = true;
+                if (!film.error || !open()) return;
+                blocked = true;
                 gate.removeAttribute('data-playing');
-                motion.hidden = true;
-            });
-            motion.addEventListener('click', () => {
-                paused = !gate.hasAttribute('data-still');
-                override = !paused;
                 sync();
             });
-            // One clock for the edge lighting, drifting dust and the opening burst.
-            // No full-screen frame loop while the pointer is away, the page is hidden or motion is disabled.
-            const canvas = gate.querySelector('.eg-radiance');
-            const ctx = canvas.getContext('2d');
-            let keyFocus=false, over=false, press=false, level=0, energy=0, last=0;
-            let tick=0, ignition=0, launchAt=0, width=0, height=0, radius=0, px=0, py=0, time=0;
-            const tau=Math.PI*2;
-            const clamp = x => Math.max(0,Math.min(1,x));
-            const ramp = x => { x=clamp(x); return x*x*(3-2*x) };
-            const particles=Array.from({length:660},(_,i)=>({
-                a:Math.random()*tau, d:Math.random(), size:Math.pow(Math.random(),3),
-                speed:.07+Math.random()*.15, turn:Math.random()-.5, side:i%2?1:-1
-            }));
-            function resizeLight(){
-                if (!ctx || (!open() && !launchAt)) return;
-                width=gate.clientWidth; height=gate.clientHeight;
-                radius=enter.offsetWidth/2;
-                const scale=Math.min(1.6,window.devicePixelRatio || 1,1800/Math.max(1,width));
-                canvas.width=Math.ceil(width*scale);canvas.height=Math.ceil(height*scale);
-                ctx.setTransform(scale,0,0,scale,scale*width/2,scale*height/2);
-                ctx.globalCompositeOperation='lighter';
-            }
-            function glow(x,y,r,h,alpha,tint){
-                ctx.save();
-                ctx.translate(x,y);
-                ctx.scale(r,h);
-                const g=ctx.createRadialGradient(0,0,0,0,0,1);
-                g.addColorStop(0,tint || '#fff8d8');
-                g.addColorStop(.13,'#ffb54d9c');
-                g.addColorStop(.45,'#eb792c34');
-                g.addColorStop(1,'#da641300');
-                ctx.fillStyle=g;ctx.globalAlpha=clamp(alpha);ctx.fillRect(-1,-1,2,2);
-                ctx.restore();
-            }
-            function star(x,y,r,alpha){
-                glow(x,y,r*.54,r*.52,alpha);
-                glow(x,y,r*1.65,1.3,alpha);
-                glow(x,y,1.15,r*.57,alpha*.8);
-            }
-            function paintLight(now){
-                tick=0;
-                ctx.clearRect(-width/2-2,-height/2-2,width+4,height+4);
-                const firing=launchAt>0;
-                const age=firing ? (now-launchAt)/1000 : 0;
-                if (document.hidden || quiet() || gate.hasAttribute('data-still') ||
-                    (!firing&&!open()) || age>.88) return;
-                const dt=Math.max(.001,Math.min((now-last)/1000,.067));last=now;time+=dt;
-                level=clamp(level+dt*(energy?1.24:-1.64));
-                if (!energy && level<=0 && !firing) return;
-                const flare=ramp(level), beat=(now-ignition)/1000;
-                const swell=Math.exp(-Math.pow((beat-.5)*4,2));
-                const power=firing?ramp(age*7):flare;
-                const burst=firing?ramp((age-.05)*1.4):0;
-                const R=radius*(1+.012*flare);
-                const reach=Math.max(R*.6,width*.56-R);
-                ctx.save();
-                ctx.translate(px*2,py*2);
-                // Gold filaments fan out in two asymmetric, continuously moving plumes.
-                for (const sign of [-1,1]) {
-                    ctx.save();ctx.scale(sign,1);
-                    const offset=sign*.47;
-                    const cy=R*(.275+.035*Math.sin(time*1.24+offset));
-                    const x0=R*.96;
-                    const len=reach*ramp((level+.1)*.92);
-                    if(len>1) {
-                        glow(x0+len*.24,cy-.12*R,len*.95,R*.41,.24*power,'#ed923b');
-                        const ink=ctx.createLinearGradient(x0,0,x0+len,0);
-                        ink.addColorStop(0,'#ffefb5');ink.addColorStop(.36,'#ffb85a');
-                        ink.addColorStop(.84,'#db671929');ink.addColorStop(1,'#fb832400');
-                        ctx.strokeStyle=ink;
-                        for(let i=0;i<34;i++){
-                            const n=i/33;
-                            const sway=Math.sin(time*1.04+n*4+offset);
-                            const arch=R*(.48-n)*(1.12+.32*sway);
-                            ctx.globalAlpha=power*(i%9===0?.69:.05+.08*(1+sway));
-                            ctx.lineWidth=i%8===0?.92:.46;
-                            ctx.beginPath();ctx.moveTo(x0-3,cy);
-                            ctx.bezierCurveTo(x0+.24*len,cy+arch*.48+R*.15*sway,
-                                x0+len*.44,cy-arch*.76+R*.27*Math.cos(n*4+.81*time+offset),
-                                x0+len,cy+arch*1.81-R*(.8+.41*sway));
-                            ctx.stroke();
-                        }
-                        star(x0,cy,R*(.28+swell*.34),power*.93);
-                        glow(x0,cy,reach*1.6,2,power*.77);
-                    }
-                    ctx.restore();
-                }
-                // The first wave runs along the horizon. Slower trails keep moving at rest.
-                for(let i=0;i<particles.length;i++){
-                    const s=particles[i], a0=s.a;
-                    const wave=i<265;
-                    const f=wave ? clamp((beat-.045)*(.45+s.speed*2.35)) : (s.d+time*s.speed)%1;
-                    const distance=wave ? f*(.3+s.d*1.86) : f*(.32+s.size*1.22);
-                    const drift=f*(s.turn+.23);
-                    const a=a0+drift+time*.055;
-                    const r=R*(.99+distance+burst*(1.3+s.d*3));
-                    const gain=wave ? ramp(f*6)*ramp((1-f)*2.1)*level : power*Math.sin(f*Math.PI);
-                    if(gain<.012) continue;
-                    const stroke=wave ? R*(.012+.16*s.size)*(1-f) : .6+s.size*2.5;
-                    const head=stroke+burst*R*(.07+s.size*.38);
-                    const c=Math.cos(a),b=Math.sin(a);
-                    ctx.globalAlpha=clamp(gain*(.28+.72*s.size));
-                    ctx.strokeStyle=s.size>.52?'#ffeabb':'#f6a543';
-                    ctx.lineWidth=.48+1.23*s.size;
-                    ctx.beginPath();ctx.moveTo(c*r,b*r);
-                    ctx.lineTo(c*(r-head)+b*head*drift,b*(r-head)-c*head*drift);ctx.stroke();
-                    if(s.size>.95)glow(c*r,b*r,5,5,gain*.46);
-                }
-                // Pinpricks cross the moving bezel and catch the edge of the seal.
-                for(let k=0;k<2;k++){
-                    const a=time*.74+Math.PI*k-.83;
-                    star(Math.cos(a)*R,Math.sin(a)*R,R*.31,power*.87);
-                }
-                if (beat<1.6 && energy) {
-                    const x=(ramp((beat-.1)/1.18)-.5);
-                    star(x*R*.68,-.28*R,R*.3,.85*Math.sin(clamp((beat-.1)/1.18)*Math.PI));
-                }
-                if(firing){
-                    const flash=Math.exp(-Math.pow((age-.36)*6,2));
-                    glow(0,0,R*1.75,R*1.75,flash*.93);
-                    glow(0,0,width*.7,6,flash);
-                }
-                ctx.restore();
-                tick=requestAnimationFrame(paintLight);
-            }
-            function wake(){
-                if(!open())return;
-                const active=over || keyFocus || press;
-                if(active&&!energy)ignition=performance.now();
-                energy=active?1:0;
-                gate.toggleAttribute('data-awake',active);
-                if(ctx && !tick && (active||level>0) && !document.hidden && !quiet() && !gate.hasAttribute('data-still')){
-                    if(!width)resizeLight();
-                    last=performance.now();tick=requestAnimationFrame(paintLight);
-                }
-            }
-            enter.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){over=true;wake()}});
-            enter.addEventListener('pointerdown',()=>{press=true;wake()});
-            enter.addEventListener('pointerup',()=>{press=false;wake()});
-            enter.addEventListener('pointercancel',()=>{over=press=false;wake()});
-            enter.addEventListener('focus',()=>{keyFocus=enter.matches(':focus-visible');wake()});
-            enter.addEventListener('blur',()=>{keyFocus=false;wake()});
-            enter.addEventListener('pointermove', e => {
-                if (e.pointerType !== 'mouse' || gate.hasAttribute('data-still') || quiet()) return;
-                const r=enter.getBoundingClientRect();
-                px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;
+            film.addEventListener('pause', resume);
+            film.addEventListener('ended', resume);
+            window.addEventListener('pageshow',sync);
+            motion.addEventListener('click', () => {
+                paused = wantsMotion();
+                override = !paused;
+                blocked = false;
+                sync();
             });
-            enter.addEventListener('pointerleave', () => {
-                px=py=0;over=press=false;
-                wake();
-            });
-            enter.addEventListener('click',()=>{
-                if(launchAt||quiet()||gate.hasAttribute('data-still'))return;
-                press=true;launchAt=performance.now();wake();discharge();
-            },true);
-            window.addEventListener('resize',()=>{if(width && open())resizeLight()});
-            document.addEventListener('visibilitychange',wake);
-            new MutationObserver(wake).observe(gate,{attributes:true,attributeFilter:['data-still','data-reduced']});
-            // Small, local light field. Advection carries streaks along both edges of the plate.
-            const mist=enter.querySelector('.eg-current'), field=mist.getContext('2d');
-            if(field){
-                const w=mist.width,h=mist.height, frame=field.createImageData(w,h);
-                const grain=Float32Array.from({length:16384},()=>Math.random());
-                const edge=new Float32Array(w*h), shine=new Float32Array(w*h);
-                for(let j=0,k=0;j<h;j++) for(let i=0;i<w;i++,k++){
-                    const x=Math.abs((i+.5)/w-.5)*2.8, y=Math.abs((j+.5)/h-.5)*5.58;
-                    const width=Math.max(x,y);
-                    edge[k]=Math.abs(width-1);
-                    shine[k]=ramp((1.39-x)*3.1)*ramp((2.22-y)*.9)*
-                        (.13+.87*ramp((y-.32)*1.75)+.68*ramp((x-.73)*5));
-                }
-                function noise(x,y) {
-                    const u=Math.floor(x),v=Math.floor(y);
-                    let a=x-u,b=y-v;a*=a*(3-2*a);b*=b*(3-2*b);
-                    const i=u&127,l=(u+1)&127,j=(v&127)<<7,m=((v+1)&127)<<7;
-                    return (grain[j+i]*(1-a)+grain[j+l]*a)*(1-b)+(grain[m+i]*(1-a)+grain[m+l]*a)*b;
-                }
-                const motes=Array.from({length:54},()=>[Math.random(),Math.random(),Math.random(),Math.random()]);
-                let t=0,kick=0,stamp=0,scheduled=0;
-                function pulse(now){
-                    scheduled=0;
-                    if(!open() || quiet() || document.hidden || gate.hasAttribute('data-still'))return;
-                    scheduled=requestAnimationFrame(pulse);
-                    const dt=Math.min(.09,(now-stamp)/1000);
-                    if(dt<(energy || kick>.1 ? .031:.05))return;
-                    stamp=now;
-                    kick+=(energy-kick)*(1-Math.exp(-dt*5.2));
-                    t+=dt*(.56+.8*kick);
-                    const strength=(.54+kick*.96)*(.92+.09*Math.sin(t*5)+.047*Math.sin(t*13.7));
-                    for(let j=0,k=0;j<h;j++){
-                        const y=(j+.5)/h*4, drift=t*(y<2?1:-1);
-                        for(let i=0;i<w;i++,k++){
-                            if(!shine[k])continue;
-                            const x=i/w*8;
-                            const warp=noise(x*1.35+drift*.75, y+t*.19)-.5;
-                            const f=noise(x*2+warp*2-drift,y*2.9+warp*2.1+t*.48);
-                            const q=noise(x*4.3+f*2+drift,y*5.2+warp*4-t);
-                            const d=Math.abs(edge[k]-.12*warp-.25*(f-.41)-.105*(q-.42));
-                            const smoke=(f*.65+q*.5+.28*noise(x*8.6+f*3,y*10+q*4+t));
-                            const a=strength*shine[k]*smoke*smoke*(.46/(1+d*4)+.94/(1+d*d*780));
-                            const p=k*4;
-                            frame.data[p]=255;frame.data[p+1]=133+Math.min(96,a*65);
-                            frame.data[p+2]=36+Math.min(145,a*60);frame.data[p+3]=255*Math.min(.92,a);
-                        }
-                    }
-                    field.putImageData(frame,0,0);
-                    for(const [x,y,z,s] of motes){
-                        const v=(z+t*(.15+s*.16))%1;
-                        field.fillStyle='rgba(255,225,164,'+(Math.sin(Math.PI*v)*(.52+kick*.4))+')';
-                        field.fillRect(w*(.14+.72*x+.016*Math.sin(t*2+y*32)),h*(.5+(y>.46?1:-1)*(.152+.24*v*v)),.45+s*.86,.55+s*.89);
-                    }
-                }
-                function running(){
-                    if(!scheduled && open() && !document.hidden && !quiet() && !gate.hasAttribute('data-still'))
-                        scheduled=requestAnimationFrame(pulse);
-                }
-                document.addEventListener('visibilitychange',running);
-                new MutationObserver(running).observe(gate,{attributes:true,attributeFilter:['data-still','data-reduced']});
-                running();
-            }
-
-            // One branching discharge fired from the two ends of the outline on activation.
-            function discharge(){
-                const strike=gate.querySelector('.eg-bolts'), pen=strike.getContext('2d');
-                if(!pen)return;
-                const w=gate.clientWidth,h=gate.clientHeight;
-                const scale=Math.min(1.7,devicePixelRatio || 1,2000/Math.max(w,h));
-                strike.width=Math.ceil(w*scale);strike.height=Math.ceil(h*scale);
-                pen.scale(scale,scale);
-                pen.lineCap='round';pen.lineJoin='round';pen.globalCompositeOperation='lighter';
-                const r=enter.getBoundingClientRect().width/2;
-                const rect=enter.querySelector('.eg-case').getBoundingClientRect();
-                const y=rect.top+rect.height*.5;
-                const trunks=new Path2D(), veins=new Path2D();
-                function crack(path,x,y,X,Y,rough,depth){
-                    if(!depth){path.lineTo(X,Y);return}
-                    const a=(x+X)/2+(Math.random()-.5)*rough;
-                    const b=(y+Y)/2+(Math.random()-.5)*rough;
-                    crack(path,x,y,a,b,rough*.59,depth-1);
-                    crack(path,a,b,X,Y,rough*.59,depth-1);
-                    if(depth===4 && path===trunks && Math.random()>.35){
-                        veins.moveTo(a,b);
-                        crack(veins,a,b,a+(X-x)*1.3+(Math.random()-.5)*r*.45,b+(Math.random()-.5)*r*.83,r*.19,4);
-                    }
-                }
-                for(const side of [-1,1]){
-                    const x=side<0 ? rect.left : rect.right;
-                    for(const direction of [-1,1]){
-                        const a=x+side*(.35+Math.random()*.15)*r;
-                        const b=y+direction*r*(direction<0?.85:.46);
-                        trunks.moveTo(x,y);
-                        crack(trunks,x,y,a,b,r*.34,6);
-                        crack(trunks,a,b,a+side*w*.48,b+direction*h*.38,Math.min(w,h)*.26,7);
-                        veins.moveTo(a,b);
-                        crack(veins,a,b,w/2+side*r*.18,h/2+direction*r,r*.43,6);
-                    }
-                }
-                for(const [path,size,color] of [[trunks,19,'#ff760b13'],[trunks,8,'#ff9b2638'],[veins,2,'#ff942952'],[veins,.65,'#ffe2a8cc'],[trunks,3,'#ffad498c'],[trunks,1.3,'#fffada']]){
-                    pen.strokeStyle=color;pen.lineWidth=size;pen.stroke(path);
-                }
-            }
+            // Keep the hit area on the actual button. Touch and keyboard share its lit state.
+            let over=false, press=false, keyboard=false;
+            function light() { gate.toggleAttribute('data-awake', over || press || keyboard) }
+            enter.addEventListener('pointerenter',e=>{ over=e.pointerType!=='touch'; light() });
+            enter.addEventListener('pointerleave',()=>{ over=press=false; light() });
+            enter.addEventListener('pointerdown',()=>{ press=true; light() });
+            for (const event of ['pointerup','pointercancel']) enter.addEventListener(event,()=>{ press=false; light() });
+            enter.addEventListener('focus',()=>{ keyboard=enter.matches(':focus-visible'); light() });
+            enter.addEventListener('blur',()=>{ keyboard=false; light() });
             document.addEventListener('keydown', e => {
                 if (!open() || e.key !== 'Tab') return;
                 const items = [enter, toggle, motion].filter(el=>!el.hidden);
@@ -17456,14 +17174,14 @@
             // Dissolve from the single flash into the settled homepage.
             window.setTimeout(() => {
                 entryGate.classList.add('hidden');
-            }, 410);
+            }, 470);
 
             // Remove the gate from the layout once the transition has fully played.
             window.setTimeout(() => {
                 if (entryGateVideo) entryGateVideo.pause();
                 entryGate.style.display = 'none';
                 finishEntry();
-            }, 1000);
+            }, 1100);
 
             // Once inside, present the member sign-in (unless already signed in).
             if (typeof window.voidAuthOnEnter === 'function') window.voidAuthOnEnter();

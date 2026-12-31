@@ -23,14 +23,6 @@
 .ev-caption button:hover{color:white}
 .ev-caption .ev-expand{margin-right:-9px}
 .ev-caption .ev-restart{margin-right:-6px}
-.ev-shop{max-width:855px;margin-top:clamp(2rem,4vw,3.8rem)}
-.ev-cinema.ev-shop + .products-grid{margin-top:clamp(1rem,2.1vw,2.5rem)}
-@media(min-width:950px){
- .collection-chapter:not(.is-preview):has(>.ev-shop){display:grid;grid-template-columns:minmax(0,725px) 286px;align-items:center;justify-content:center;gap:clamp(2rem,4vw,4rem)}
- .collection-chapter:has(>.ev-shop)>:is(.collection-chapter-head,.collection-chapter-divider){grid-column:1/-1}
- .collection-chapter:not(.is-preview):has(>.ev-shop)>.collection-chapter-divider{margin-bottom:0}
- .collection-chapter:not(.is-preview)>.ev-shop,.collection-chapter:not(.is-preview)>.ev-shop + .products-grid{margin-top:0}
-}
 .ev-edition.wrap{padding-top:clamp(2.4rem,5vw,4.2rem)}
 .ev-opening,.ev-essay{text-align:center}
 .ev-opening h1,.ev-opening p,.ev-essay p{margin-inline:auto}
@@ -65,3 +57,84 @@
 html.ev-open{overflow:hidden}
 dialog.ev-dialog[open]{inset:0;box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;background:#020202;border:none;padding:0;margin:0}
 .ev-dialog::backdrop{background:black}
+/* Season One. The garments set the scale. Films stay dormant until opened. */
+.ev-teaser{width:min(100%,224px);text-align:center;align-self:center;justify-self:center;position:relative;font:500 11px/1.35 Jost,Arial,sans-serif}
+.ev-teaser .ev-watch{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:16/9;padding:0;margin:0;background:#070707;cursor:pointer;border:1px solid #c7a96c55;color:#fff4db;font:inherit;transition:border-color .4s,box-shadow .45s}
+.ev-watch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.73;transition:opacity .55s}
+.ev-watch>span{display:flex;align-items:center;justify-content:center;gap:10px;position:absolute;inset:0;background:linear-gradient(180deg,#0002,#0008 58%,#000b);text-shadow:0 1px 5px #000;letter-spacing:.15em;font-size:10px;text-transform:uppercase}
+.ev-watch svg{width:31px;height:31px;color:#ffe4ad;filter:drop-shadow(0 1px 6px #000)}
+.ev-teaser .ev-watch:hover,.ev-teaser .ev-watch:focus-visible{border-color:#e4c283;box-shadow:0 0 25px #db9b3b20}
+.ev-watch:hover img,.ev-watch:focus-visible img{opacity:1}
+.ev-teaser a,.ev-teaser a:visited{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:44px;text-transform:uppercase;letter-spacing:.16em;color:#d8c08a;text-decoration:none;font-size:10px}
+.ev-teaser a span{font-size:15px;transition:transform .35s}
+.ev-teaser a:hover span{transform:translate(2px,-2px)}
+.collection-chapter:has(>.ev-teaser){display:grid;align-items:center;justify-content:center;grid-template-columns:minmax(0,365px) minmax(0,224px);column-gap:clamp(28px,5vw,86px)}
+.collection-chapter:has(>.ev-teaser)>:is(.collection-chapter-head,.collection-chapter-divider){grid-column:1/-1}
+.collection-chapter:has(>.ev-teaser)>.products-grid.is-solo{grid-template-columns:100%}
+.collection-chapter>.ev-teaser{margin-top:clamp(2.8rem,5vw,4.4rem)}
+.collection-chapter.is-preview:has(>.ev-teaser){grid-template-columns:minmax(0,960px) minmax(0,200px);column-gap:3vw}
+.collection-chapter:has(>.ev-teaser)>.products-grid.is-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seo-grid .seo-card .ev-teaser{margin-top:18px;display:flex;gap:14px;align-items:center;width:100%;justify-content:flex-start;flex-wrap:wrap}
+.seo-card .ev-watch{width:min(170px,100%);height:64px}
+.seo-card .ev-watch svg{width:23px}
+.seo-card .ev-teaser a{color:var(--void-gold-soft)}
+@media(max-width:1130px){
+ .collection-chapter.is-preview:has(>.ev-teaser){grid-template-columns:minmax(0,930px)}
+ .collection-chapter.is-preview>.ev-teaser{margin-top:2rem}
+}
+@media(max-width:700px){
+ .collection-chapter:has(>.ev-teaser){grid-template-columns:minmax(0,340px)}
+ .collection-chapter>.ev-teaser,.collection-chapter.is-preview>.ev-teaser{margin-top:20px;display:flex;width:min(100%,340px);align-items:center;justify-content:space-between;gap:10px}
+ .collection-chapter .ev-watch{width:49%;height:64px}
+ .collection-chapter .ev-watch>span{gap:6px;letter-spacing:.08em;font-size:9px}
+ .collection-chapter .ev-watch svg{width:22px}
+ .collection-chapter .ev-teaser a{flex:1;letter-spacing:.09em;gap:5px}
+ .collection-chapter:has(>.ev-teaser)>.products-grid.is-trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .collection-chapter:has(>.ev-teaser)>.products-grid.is-trio>.product-card:nth-child(3){width:calc(50% - var(--pg-gap-x)/2);grid-column:1/-1;justify-self:center}
+}
+.ev-edition .ev-original{max-width:min(100%,1020px,117svh)}
+.ev-original .ev-screen,.ev-max.ev-original .ev-screen{aspect-ratio:16/9}
+.ev-max.ev-original :is(.ev-screen,.ev-caption){width:min(100%,(100dvh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9)}
+.ev-edition .ev-pieces,.ev-edition .ev-campaign{text-align:center;margin:clamp(3rem,7vw,5.75rem) auto 0}
+.ev-edition h2.void-eyebrow{font:500 11px/1.6 Jost,sans-serif;letter-spacing:.24em;margin:0 auto 1.65rem;display:flex;align-items:center;justify-content:center;gap:1.1rem;color:#d8c08a}
+.ev-edition h2.void-eyebrow:before,.ev-edition h2.void-eyebrow:after{content:"";width:min(12vw,94px);height:1px;background:linear-gradient(90deg,transparent,#c7a96c88)}
+.ev-edition h2.void-eyebrow:after{transform:rotate(180deg)}
+.ev-pieces>div{display:flex;gap:1.5rem;justify-content:center}
+.ev-pieces a{display:block;width:min(100%,490px);background:radial-gradient(ellipse at 50% 20%,#2c2926,#0b0b0c 83%);border:1px solid #c7a96c30;transition:border-color .35s}
+.ev-pieces a:hover{border-color:#d8c08a99}
+.ev-pieces img{display:block;width:100%;height:auto}
+.ev-pieces a span{display:block;letter-spacing:.11em;text-transform:uppercase;font-size:12px;padding:1rem}
+.ev-continue{border-top:1px solid #dec18d36;margin-top:3rem;padding-top:1.8rem;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;letter-spacing:.14em;text-transform:uppercase;font:500 11px/1.6 Jost,sans-serif}
+@media(max-width:700px){.ev-pieces>div{flex-direction:column;align-items:center}.ev-edition .ev-caption{font-size:9px;letter-spacing:.11em}}
+/* The player is mounted in a native modal, never in the shirt's layout. */
+dialog.ev-screening[open]{display:grid;place-items:center;background:rgba(4,4,4,.94);color:#ecd4a0;overscroll-behavior:contain}
+.ev-screening .ev-reel{--allow:calc(100dvh - 132px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(94vw,calc(var(--allow)*16/9),1520px);font:500 11px/1.2 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.ev-screening.ev-tall .ev-reel{width:min(96vw,calc(var(--allow)*9/16))}
+.ev-reel header,.ev-reel footer{display:flex;align-items:center;justify-content:space-between;min-height:52px;color:#ead1a0}
+.ev-reel button{cursor:pointer;color:inherit;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:uppercase;min-height:44px}
+.ev-reel .ev-close{font:300 27px/1 Arial;width:44px;text-align:right}
+.ev-stage{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 10px 60px #0009}
+.ev-tall .ev-stage{aspect-ratio:9/16}
+.ev-stage video,.ev-stage .ev-toggle{display:block;position:absolute;inset:0;width:100%;height:100%}
+.ev-stage .ev-toggle{color:#fff3dc;display:grid;place-items:center;background:#0007;transition:opacity .25s}
+.ev-toggle span{border:1px solid #e8c88d;background:#070605bb;padding:1rem 1.4rem}
+.ev-running .ev-toggle:not(:focus-visible){opacity:0}
+@media(hover:hover){.ev-running .ev-toggle:hover{opacity:1;background:linear-gradient(transparent 65%,#0009);align-items:end;justify-items:start;padding:14px}}
+.ev-progress{position:absolute;inset:auto 0 0;height:2px;background:#d9b677;transform:scaleX(var(--pos,0));transform-origin:left;pointer-events:none}
+.ev-reel footer{gap:12px}
+.ev-reel footer button{font-size:clamp(9px,1vw,11px);letter-spacing:.12em;color:#beb9b2}
+.ev-reel footer button[aria-pressed=true]{color:#ffe7b0;border-bottom:1px solid #c7a96c}
+.ev-reel button:focus-visible,.ev-watch:focus-visible{outline:2px solid #ebcd91;outline-offset:2px}
+@media(max-width:580px){.ev-reel footer button{letter-spacing:.065em}}
+@media(prefers-reduced-motion:no-preference){.ev-reel{animation:ev-light-in .34s ease-out both}@keyframes ev-light-in{from{opacity:0;filter:blur(4px)}}}
+.void-page-head .void-page-nav{min-width:0;max-width:100%;flex-wrap:wrap;row-gap:12px}
+@media(min-width:701px) and (max-width:768px){
+ .collection-chapter:has(>.ev-teaser)>.products-grid.is-trio>.product-card:nth-child(3){grid-column:auto;width:100%}
+}
+@media(max-width:540px){
+ .void-page-head .void-page-nav{display:grid;grid-template-columns:auto auto;column-gap:1.75rem;text-align:left}
+ .ev-edition .ev-essay p:first-child{font-size:1.28rem}
+}
+dialog.ev-screening[open]{position:fixed;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ev-tall .ev-signup:not([hidden]){inset:40% 4% 37%}
+.ev-reel .ev-signup:focus-visible{outline:2px solid #e8c994}
