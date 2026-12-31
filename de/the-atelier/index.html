@@ -29,17 +29,21 @@
     <link rel="stylesheet" href="/assets/void-scrollbar.css?v=20261120-scrollbar">
     
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Eternal Void","url":"https://eternalvoid.co/","description":"Eternal Void ist ein Designlabel mit Sitz in Ungarn. Limitierte Produktion, schwere Stoffe und Signature-Stickerei."}</script>
+    <link rel="stylesheet" href="/assets/void-mobile.css?v=24">
+    <script defer src="/assets/void-mobile.js?v=24"></script>
 </head>
 <body>
     <header class="void-page-head">
+        <button hidden class="ev-page-toggle" type="button" aria-expanded="false" aria-controls="evPageLinks evPageLanguages" data-open="Menü" data-close="Schließen">Menü</button>
         <a class="void-page-logo" href="/">VOID<sup class="brand-copyright">©</sup></a>
-        <nav class="void-page-nav" aria-label="Primary">
+        <a class="ev-account" href="/account.html">Konto</a>
+        <nav id="evPageLinks" class="void-page-nav" aria-label="Primary">
             <a href="/#shop">Kollektion</a>
             <a href="/de/size-guide">Maße ansehen</a>
             <a href="/seo-hub.html">Guides</a>
             <a href="/newsletter">Kontakt</a>
         </nav>
-        <nav class="void-lang" aria-label="Language">
+        <nav id="evPageLanguages" class="void-lang" aria-label="Language">
             <a href="/the-atelier" hreflang="en">EN</a><a href="/fr/the-atelier" hreflang="fr">FR</a><a href="/it/the-atelier" hreflang="it">IT</a><a href="/de/the-atelier" hreflang="de" aria-current="true">DE</a>
         </nav>
     </header>

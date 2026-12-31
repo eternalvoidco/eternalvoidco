@@ -12298,9 +12298,7 @@
             }
         }
 
-        /* Phones: the right-hand nav folds entirely into the drawer, leaving the
-           left rail (COLLECTION + the MENU trigger) and the centred wordmark.
-           Placed after the smaller-width blocks so it wins on source order. */
+        /* The compact navigation stylesheet keeps Account beside the wordmark. */
         @media (max-width: 600px) {
             :root {
                 --drawer-w: min(88vw, 320px);
@@ -12319,7 +12317,7 @@
                 overflow: visible;
             }
 
-            .nav-right {
+            .nav-right .language-selector {
                 display: none;
             }
 
@@ -14218,6 +14216,7 @@
     <script defer src="/assets/void-passage.js?v=20261119-artists"></script>
     <link rel="stylesheet" href="/assets/films/cinema.css?v=double21">
     <script defer src="/assets/films/cinema.js?v=double21"></script>
+    <link rel="stylesheet" href="/assets/void-mobile.css?v=24">
 </head>
 <body class="gate-open">
     <script>
@@ -14531,7 +14530,7 @@
                  programme name never translates, and the link opens through
                  the passage rather than loading a page. -->
             <li class="nav-for-artists"><a href="/for-artists" data-passage data-lang-static>EV for Artists</a></li>
-            <li><button type="button" class="nav-preorder-trigger" data-dock="profile" data-i18n="navAccount">Account</button></li>
+            <li><button type="button" class="nav-preorder-trigger ev-account" data-dock="profile" aria-haspopup="dialog" data-i18n="navAccount">Account</button></li>
             <li class="language-selector" id="languageSelector">
                 <button type="button" class="language-selector-button" id="languageSelectorButton" aria-haspopup="listbox" aria-expanded="false">EN</button>
                 <div class="language-selector-list" id="languageSelectorList" role="listbox" aria-label="Select language" data-i18n-aria-label="selectLanguage">
@@ -14550,6 +14549,7 @@
     <aside class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle" aria-hidden="true">
         <span class="mobile-menu-lumen" aria-hidden="true"></span>
         <p class="mobile-menu-eyebrow mobile-menu-item" id="mobileMenuTitle" style="--mm-i: 0;" data-i18n="navMenu">Menu</p>
+        <button type="button" class="ev-menu-member mobile-menu-item" style="--mm-i: 0" data-dock="profile" aria-haspopup="dialog" data-i18n="navAccount">Account</button>
         <ul class="mobile-menu-links">
             <li class="mm-group mobile-menu-item" style="--mm-i: 1;">
                 <button type="button" class="mm-cat" aria-expanded="false" aria-controls="mmSubTshirts" data-i18n="catTshirts">T-Shirts</button>
@@ -14616,7 +14616,7 @@
             <li class="mobile-menu-item" style="--mm-i: 12;"><a class="mm-house" href="/newsletter" data-i18n="navContact">Contact</a></li>
             <li class="mobile-menu-item" style="--mm-i: 13;"><a class="mm-house" href="/size-guide" data-size-guide-trigger data-i18n="navSizeFit">Size &amp; Fit</a></li>
             <li class="mobile-menu-item" style="--mm-i: 14;"><button type="button" class="mm-house" data-preorder-trigger data-i18n="privateAccess">Private Access</button></li>
-            <li class="mobile-menu-item" style="--mm-i: 15;"><button type="button" class="mm-house" data-dock="profile" data-i18n="navAccount">Account</button></li>
+            <li class="mobile-menu-item ev-services-account" style="--mm-i: 15;"><button type="button" class="mm-house" data-dock="profile" data-i18n="navAccount">Account</button></li>
             <li class="mobile-menu-item" style="--mm-i: 16;"><button type="button" class="mm-house" data-dock="settings" data-i18n="settingsLabel">Settings</button></li>
         </ul>
         <!-- Two settings, stated separately: which country, and whether its
@@ -19279,6 +19279,7 @@
                     // journey starts from a mark taken this frame — correct
                     // across breakpoints, languages and font loading alike.
                     measureMenuTravel();
+                    mobileMenu.scrollTop = 0;
                     body.classList.remove('mobile-menu-closing');
                     body.classList.add('mobile-menu-open');
                 } else if (body.classList.contains('mobile-menu-open')) {
@@ -19312,7 +19313,8 @@
             // The trigger stays in the tab cycle rather than being sealed out of
             // it, so CLOSE is reachable from the last entry as well as Escape.
             const menuFocusables = () => [navMenuToggle].concat(
-                Array.prototype.slice.call(mobileMenu.querySelectorAll('a[href], button:not([disabled])'))
+                Array.from(mobileMenu.querySelectorAll('a[href], button:not([disabled])'))
+                    .filter(el => el.getClientRects().length && !el.closest('[inert], [hidden]'))
             );
 
             navMenuToggle.addEventListener('click', () => {
@@ -25620,6 +25622,7 @@
                 if (!overlay.classList.contains('active')) {
                     modalReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
                 }
+                overlay.querySelector('.void-auth-panel').scrollTop = 0;
                 overlay.classList.add('active');
                 overlay.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('void-auth-open');
@@ -25627,7 +25630,9 @@
                 errorEl.textContent = '';
                 window.clearTimeout(modalFocusTimer);
                 modalFocusTimer = window.setTimeout(() => {
-                    if (overlay.classList.contains('active')) { try { input.focus(); } catch (e) {} }
+                    if (!overlay.classList.contains('active') || overlay.contains(document.activeElement)) return;
+                    const target = window.matchMedia('(pointer: coarse)').matches ? closeBtn : input;
+                    target.focus({preventScroll:true});
                 }, 420);
             }
             function closeModal() {
@@ -26409,7 +26414,8 @@
                         window.scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' });
                     }
                 } else if (action === 'profile') {
-                    if (typeof window.voidProfilePrefill === 'function') window.voidProfilePrefill();
+                    const compact = window.matchMedia('(max-width: 768px), (max-width: 1024px) and (pointer: coarse)').matches;
+                    if (typeof window.voidProfilePrefill === 'function') window.voidProfilePrefill(false, compact);
                     // Opened from the mobile menu, which closes behind the dialog:
                     // focus goes back to the menu button that stays on screen.
                     if (btn.closest('#mobileMenu')) {
@@ -26508,10 +26514,8 @@
                     const letter = ((src.trim()[0]) || 'V').toUpperCase();
                     if (initEl) initEl.textContent = letter;
                     btn.classList.add('is-signed-in');
-                    btn.setAttribute('aria-label', 'Profile — ' + (id.email || id.name || 'signed in'));
                 } else {
                     btn.classList.remove('is-signed-in');
-                    btn.setAttribute('aria-label', 'Profile');
                 }
             }
             window.voidUpdateDockAvatar = updateDockAvatar;
@@ -26645,7 +26649,7 @@
                 saveBtn.textContent = tr(saveBtn.disabled ? 'pfSaving' : 'pfSave');
             };
 
-            async function prefill(startEditing = false) {
+            async function prefill(startEditing = false, directSignIn = false) {
                 const request = ++version;
                 display(null);
                 signinNote.hidden = signinBtn.hidden = whoEl.hidden = true;
@@ -26653,6 +26657,11 @@
                 let id = null;
                 try { id = await window.voidGetIdentity(startEditing); } catch (_) {}
                 if (request !== version) return;
+                if (directSignIn && !id?.accountId && window.voidAuthOpen) {
+                    closeProfile();
+                    window.voidAuthOpen();
+                    return;
+                }
                 display(id?.accountId ? id : null);
                 if (!lastIdentity) return;
                 if (startEditing) { showEditor(true); return; }

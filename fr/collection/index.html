@@ -31,17 +31,21 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Saison Une","url":"https://eternalvoid.co/fr/shop","description":"T-shirts de la Saison Une Eternal Void : Endzustand, Levitate et la trilogie Insigne, avec coupe, couleur et prix indiqué."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://eternalvoid.co/"},{"@type":"ListItem","position":2,"name":"Collection","item":"https://eternalvoid.co/fr/shop"}]}]}</script>
     <link rel="stylesheet" href="/assets/films/cinema.css?v=double21">
     <script defer src="/assets/films/cinema.js?v=double21"></script>
+    <link rel="stylesheet" href="/assets/void-mobile.css?v=24">
+    <script defer src="/assets/void-mobile.js?v=24"></script>
 </head>
 <body>
     <header class="void-page-head">
+        <button hidden class="ev-page-toggle" type="button" aria-expanded="false" aria-controls="evPageLinks evPageLanguages" data-open="Menu" data-close="Fermer">Menu</button>
         <a class="void-page-logo" href="/">VOID<sup class="brand-copyright">©</sup></a>
-        <nav class="void-page-nav" aria-label="Primary">
+        <a class="ev-account" href="/account.html">Compte</a>
+        <nav id="evPageLinks" class="void-page-nav" aria-label="Primary">
             <a href="/#shop">Collection</a>
             <a href="/fr/size-guide">Voir les mesures</a>
             <a href="/seo-hub.html">Guides</a>
             <a href="/newsletter">Contact</a>
         </nav>
-        <nav class="void-lang" aria-label="Language">
+        <nav id="evPageLanguages" class="void-lang" aria-label="Language">
             <a href="/shop" hreflang="en">EN</a><a href="/fr/shop" hreflang="fr" aria-current="true">FR</a><a href="/it/shop" hreflang="it">IT</a><a href="/de/shop" hreflang="de">DE</a>
         </nav>
     </header>

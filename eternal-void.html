@@ -32,11 +32,15 @@
       "sameAs": ["https://www.instagram.com/eternalvoid_official"]
     }
     </script>
+    <link rel="stylesheet" href="/assets/void-mobile.css?v=24">
+    <script defer src="/assets/void-mobile.js?v=24"></script>
 </head>
 <body>
     <header class="void-page-head">
+        <button hidden class="ev-page-toggle" type="button" aria-expanded="false" aria-controls="evPageLinks" data-open="Menu" data-close="Close">Menu</button>
         <a class="void-page-logo" href="/">VOID<sup class="brand-copyright">©</sup></a>
-        <nav class="void-page-nav" aria-label="Primary">
+        <a class="ev-account" href="/account.html">Account</a>
+        <nav id="evPageLinks" class="void-page-nav" aria-label="Primary">
             <a href="/#shop">Collection</a>
             <a href="/seo-hub.html">Guides</a>
             <a href="/newsletter">Contact</a>

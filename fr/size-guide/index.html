@@ -29,17 +29,21 @@
     <link rel="stylesheet" href="/assets/void-scrollbar.css?v=20261120-scrollbar">
     
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Tailles et coupe","url":"https://eternalvoid.co/fr/size-guide"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://eternalvoid.co/"},{"@type":"ListItem","position":2,"name":"Tailles et coupe","item":"https://eternalvoid.co/fr/size-guide"}]}]}</script>
+    <link rel="stylesheet" href="/assets/void-mobile.css?v=24">
+    <script defer src="/assets/void-mobile.js?v=24"></script>
 </head>
 <body>
     <header class="void-page-head">
+        <button hidden class="ev-page-toggle" type="button" aria-expanded="false" aria-controls="evPageLinks evPageLanguages" data-open="Menu" data-close="Fermer">Menu</button>
         <a class="void-page-logo" href="/">VOID<sup class="brand-copyright">©</sup></a>
-        <nav class="void-page-nav" aria-label="Primary">
+        <a class="ev-account" href="/account.html">Compte</a>
+        <nav id="evPageLinks" class="void-page-nav" aria-label="Primary">
             <a href="/#shop">Collection</a>
             <a href="/fr/size-guide">Voir les mesures</a>
             <a href="/seo-hub.html">Guides</a>
             <a href="/newsletter">Contact</a>
         </nav>
-        <nav class="void-lang" aria-label="Language">
+        <nav id="evPageLanguages" class="void-lang" aria-label="Language">
             <a href="/size-guide" hreflang="en">EN</a><a href="/fr/size-guide" hreflang="fr" aria-current="true">FR</a><a href="/it/size-guide" hreflang="it">IT</a><a href="/de/size-guide" hreflang="de">DE</a>
         </nav>
     </header>
