@@ -120,7 +120,6 @@ dialog.ev-screening[open]{display:grid;place-items:center;background:rgba(4,4,4,
 .ev-toggle span{border:1px solid #e8c88d;background:#070605bb;padding:1rem 1.4rem}
 .ev-running .ev-toggle:not(:focus-visible){opacity:0}
 @media(hover:hover){.ev-running .ev-toggle:hover{opacity:1;background:linear-gradient(transparent 65%,#0009);align-items:end;justify-items:start;padding:14px}}
-.ev-progress{position:absolute;inset:auto 0 0;height:2px;background:#d9b677;transform:scaleX(var(--pos,0));transform-origin:left;pointer-events:none}
 .ev-reel footer{gap:12px}
 .ev-reel footer button{font-size:clamp(9px,1vw,11px);letter-spacing:.12em;color:#beb9b2}
 .ev-reel footer button[aria-pressed=true]{color:#ffe7b0;border-bottom:1px solid #c7a96c}
@@ -138,3 +137,50 @@ dialog.ev-screening[open]{display:grid;place-items:center;background:rgba(4,4,4,
 dialog.ev-screening[open]{position:fixed;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .ev-tall .ev-signup:not([hidden]){inset:40% 4% 37%}
 .ev-reel .ev-signup:focus-visible{outline:2px solid #e8c994}
+
+/* Chapter film controls */
+.ev-stage .ev-swap,.ev-screen .ev-swap{
+  position:absolute;z-index:2;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;box-sizing:border-box;width:clamp(44px,4vw,56px);height:clamp(44px,4vw,56px);
+  color:#ead1a0;border:1px solid #e8c88d99;background:#0706059c;
+  box-shadow:0 3px 22px #0003;transition:background .22s,border-color .22s,color .22s;
+}
+.ev-swap[data-side=right]{right:clamp(9px,2.1%,32px)}
+.ev-swap[data-side=left]{left:clamp(9px,2.1%,32px)}
+.ev-swap[data-side=left] svg{transform:rotate(180deg)}
+.ev-stage .ev-swap svg,.ev-screen .ev-swap svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.ev-swap:focus-visible{outline:2px solid #ffe7b0;outline-offset:3px}
+@media(hover:hover){
+  .ev-stage .ev-swap:hover,.ev-screen .ev-swap:hover{background:#070605eb;border-color:#e8c88d;color:#ffe7b0}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ev-swap svg{transition:translate .24s}
+  .ev-swap[data-side=right]:hover svg{translate:3px 0}
+  .ev-swap[data-side=left]:hover svg{translate:-3px 0}
+}
+.ev-seek{--at:0%;position:absolute;z-index:3;inset:auto 0 0;height:24px;display:block;direction:ltr}
+.ev-seek::before,.ev-seek::after{content:"";position:absolute;bottom:0;pointer-events:none}
+.ev-seek::before{inset:auto 0 0;height:2px;background:linear-gradient(to right,#d9b677 var(--at),#ead1a047 var(--at))}
+.ev-seek::after{width:10px;height:10px;left:clamp(0px,calc(var(--at) - 5px),100% - 10px);border-radius:50%;background:#ffe7b0;box-shadow:0 0 8px #d9b67788;opacity:0}
+.ev-seek:is(:hover,:focus-within)::before{height:5px}
+.ev-seek:is(:hover,:focus-within)::after{opacity:1}
+.ev-seek input[type=range]{appearance:none;display:block;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0;touch-action:none;margin:0;padding:0;border:0}
+.ev-seek input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:1px}
+.ev-seek input::-moz-range-thumb{width:1px;height:1px;border:none}
+.ev-seek:has(:focus-visible){outline:1px solid #e8c88d;outline-offset:-1px}
+.ev-peek{--half:clamp(54px,8vw,88px);position:absolute;left:clamp(var(--half) + 5px,var(--where),100% - var(--half) - 5px);bottom:19px;
+  transform:translateX(-50%);pointer-events:none;box-sizing:border-box;width:calc(2 * var(--half));padding:3px;
+  border:1px solid #c7a96ca6;background:#070605f5;box-shadow:0 4px 24px #0009;text-align:center;
+  font:500 11px/21px Jost,Arial,sans-serif;letter-spacing:.1em;color:#ffe7b0;font-variant-numeric:tabular-nums}
+.ev-peek.ev-vertical{--half:clamp(37px,5vw,52px)}
+.ev-peek canvas:not([hidden]){display:block;width:100%;height:auto}
+.ev-peek[hidden],.ev-peek canvas[hidden]{display:none!important}
+@media(pointer:coarse){.ev-seek{height:30px}.ev-seek::before{height:3px}.ev-peek{bottom:33px}}
+.ev-tall .ev-stage .ev-swap{top:12%}
+@media(max-width:680px) and (orientation:portrait){
+  .ev-feature:not(.ev-original) .ev-screen .ev-swap{top:12%}
+}
+@media(orientation:portrait){
+  .ev-max:not(.ev-original) .ev-screen .ev-swap{top:12%}
+}
+.ev-cinema:has(.ev-seek) .ev-mark{padding-bottom:max(30px,4%)}

@@ -17,6 +17,130 @@
     fr:['Voir les films','Voir le chapitre','Original','Campagne','Fermer','Mettre en pause','Revoir le film','Lire le film'],
     it:['Guarda i film','Vedi il capitolo','Originale','Campagna','Chiudi','Pausa film','Rivedi il film','Guarda il film']
   };
+  function filmArrow(screen, swap) {
+    const arrow = document.createElement('button');
+    arrow.type = 'button';
+    arrow.className = 'ev-swap';
+    arrow.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+    arrow.onclick = swap;
+    screen.append(arrow);
+    return original => {
+      const msg = editions[document.documentElement.lang.slice(0,2)] || editions.en;
+      arrow.dataset.side = original ? 'right' : 'left';
+      arrow.title = original ? msg[3]+' 2027' : msg[2];
+      arrow.setAttribute('aria-label', arrow.title);
+    };
+  }
+
+  // Decode the hovered time independently. Keep only the most recent request while seeking.
+  function filmTimeline(screen, video, resume) {
+    const track = screen.querySelector('.ev-progress,.ev-timeline');
+    track.className = 'ev-seek';
+    track.removeAttribute('aria-hidden');
+    track.innerHTML = '<input type="range" min="0" max="1" step="0.001" value="0" disabled>'+
+      '<span class="ev-peek" aria-hidden="true" hidden><canvas></canvas><span></span></span>';
+    const input = track.querySelector('input'), bubble = track.querySelector('.ev-peek');
+    const canvas = bubble.firstChild, stamp = bubble.lastChild;
+    const clock = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+    const duration = () => Number.isFinite(video.duration) ? video.duration : 0;
+    const time = ratio => Math.max(0,Math.min(duration()-.001,ratio*duration()));
+    let sample, target=0, dragging=false, timer;
+    function progress() {
+      const length = duration();
+      input.disabled = !length;
+      if (!dragging) input.value = length ? video.currentTime/length : 0;
+      track.style.setProperty('--at', (+input.value*100)+'%');
+      input.setAttribute('aria-valuetext',clock(+input.value*length)+' / '+clock(length));
+    }
+    function release() {
+      clearTimeout(timer);
+      if (!sample) return;
+      sample.onloadedmetadata=sample.onseeked=sample.onloadeddata=null;
+      sample.removeAttribute('src');
+      sample.load();
+      sample=null;
+    }
+    function hide() {
+      bubble.hidden=true;
+      dragging=false;
+      clearTimeout(timer);
+      timer=setTimeout(release,3500);
+    }
+    function reset() {
+      hide();release();
+      input.disabled=true;
+      track.style.setProperty('--at','0%');
+      canvas.hidden=true;
+    }
+    function draw() {
+      if (!sample || !sample.readyState || sample.seeking || bubble.hidden) return;
+      if (Math.abs(sample.currentTime-target)>.001) {
+        sample.currentTime=target;
+        return;
+      }
+      if (sample.readyState<2) return;
+      canvas.getContext('2d').drawImage(sample,0,0,canvas.width,canvas.height);
+      canvas.hidden=false;
+    }
+    function preview(ratio) {
+      if (input.disabled) return;
+      clearTimeout(timer);
+      target=time(ratio);
+      stamp.textContent=clock(target);
+      bubble.style.setProperty('--where',100*ratio+'%');
+      bubble.hidden=false;
+      if (!sample) {
+        canvas.hidden=true;
+        const wide=video.videoWidth>=video.videoHeight;
+        canvas.width=wide?320:144;
+        canvas.height=wide?180:256;
+        bubble.classList.toggle('ev-vertical',!wide);
+        sample=document.createElement('video');
+        sample.muted=sample.playsInline=true;
+        sample.onloadedmetadata=sample.onloadeddata=sample.onseeked=draw;
+        sample.src=video.currentSrc;
+      }
+      draw();
+    }
+    function pointer(e) {
+      const rect=input.getBoundingClientRect();
+      preview(Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)));
+    }
+    function commit(){
+      if (input.disabled) return;
+      video.currentTime=time(+input.value);
+      progress();resume();
+    }
+    input.onpointerdown=e=>{dragging=true;input.setPointerCapture(e.pointerId);pointer(e)};
+    input.onpointermove=pointer;
+    input.onpointerleave=()=>{if(!dragging)hide()};
+    input.onpointercancel=input.onblur=hide;
+    input.onpointerup=e=>{
+      dragging=false;
+      commit();
+      if(e.pointerType!=='mouse'||!input.matches(':hover'))hide();
+    };
+    input.oninput=()=>{
+      preview(+input.value);
+      if(!dragging)commit();
+      else progress();
+    };
+    input.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+      e.preventDefault();
+      input.value=+input.value+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)/duration();
+      preview(+input.value);commit();
+    };
+    video.addEventListener('emptied',reset);
+    video.addEventListener('loadedmetadata',()=>{
+      const labels={en:'Seek',de:'Filmposition',fr:'Position de lecture',it:'Posizione di riproduzione'};
+      input.setAttribute('aria-label',labels[document.documentElement.lang.slice(0,2)]||labels.en);
+      progress();
+    });
+    video.addEventListener('timeupdate',progress);
+    return reset;
+  }
+
   function openFilms(button,key,msg) {
     if (modalPlayer) return;
     const dialog=document.createElement('dialog');
@@ -63,7 +187,12 @@
       video.muted=true;
       video.play().catch(()=>{if(ticket===sequence && dialog.open)render()});
     }
+    const screen=dialog.querySelector('.ev-stage');
+    const direction=filmArrow(screen,()=>select(1-index));
+    const resetTimeline=filmTimeline(screen,video,playFilm);
     function select(i,keep=false) {
+      resetTimeline();
+      direction(i===0);
       const at=keep?video.currentTime:0,run=!keep||!video.paused;
       index=i;notify.hidden=true;
       edition=i===0?'original':vertical.matches?'9x16':'16x9';
@@ -72,7 +201,6 @@
       const path='/assets/films/'+key+'-'+edition;
       video.poster=path+'.webp';
       video.src=path+'.mp4';
-      dialog.style.setProperty('--pos','0');
       video.onloadedmetadata=()=>{if(at)video.currentTime=at};
       if(run)playFilm();
       render();
@@ -88,7 +216,6 @@
     exit.onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
     video.ontimeupdate=()=>{
-      dialog.style.setProperty('--pos',String(video.currentTime/video.duration||0));
       notify.hidden=!(index===1 && video.currentTime>=20.81 && video.currentTime<video.duration-.44 && !video.paused);
     };
     video.onplaying=video.onpause=video.onerror=render;
@@ -96,6 +223,7 @@
     vertical.addEventListener('change',orient);
     document.addEventListener('visibilitychange',visibility);
     dialog.onclose=()=>{
+      resetTimeline();
       vertical.removeEventListener('change',orient);
       document.removeEventListener('visibilitychange',visibility);
       video.pause();video.removeAttribute('src');video.load();
@@ -240,7 +368,30 @@
     observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
     reduce.addEventListener('change',prefs);
     document.addEventListener('visibilitychange',sync);
-    players.push({sync});
+    players.push({sync, key, original, screen, show(full) {
+      if(full) expand.click();
+      else screen.scrollIntoView({block:'center',behavior:manual()?'instant':'smooth'});
+      screen.querySelector('.ev-swap').focus({preventScroll:true});
+      if(state==='ended') rewind();
+      else {human=true;userPaused=false;start()}
+    }, leave() {
+      const full=!!dialog;
+      userPaused=true;
+      clearTimeout(timer);
+      video.pause();
+      close();
+      return full;
+    }});
+    if (key !== 'neant') filmTimeline(screen,video,()=>{
+      human=true;userPaused=false;whenReady=0;
+      start();
+    });
     choose();ui();
+  }
+  for(const player of players) {
+    const other=players.find(p=>p.key===player.key && p.original!==player.original);
+    if (!other) continue;
+    const direction=filmArrow(player.screen,()=>other.show(player.leave()));
+    direction(player.original);
   }
 })();

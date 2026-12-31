@@ -12781,7 +12781,13 @@
             color: rgba(245, 242, 236, 0.6);
         }
 
-        .void-auth-toggle-line .void-auth-link { font-size: 0.78rem; }
+        .void-auth-toggle-line .void-auth-link {
+            margin-left: .35rem;
+            font-size: .78rem;
+            font-weight: 500;
+            border-bottom-color: rgba(199, 169, 108, .6);
+        }
+        .void-auth-toggle-line .void-auth-link:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
         .void-auth-setup {
             margin: 0.9rem 0 0;
@@ -14136,8 +14142,8 @@
         } catch (e) { /* storage blocked */ }
     </script>
     <script defer src="/assets/void-passage.js?v=20261119-artists"></script>
-    <link rel="stylesheet" href="/assets/films/cinema.css?v=double20">
-    <script defer src="/assets/films/cinema.js?v=double20"></script>
+    <link rel="stylesheet" href="/assets/films/cinema.css?v=double21">
+    <script defer src="/assets/films/cinema.js?v=double21"></script>
 </head>
 <body class="gate-open">
     <script>
@@ -15785,7 +15791,7 @@
                 <p class="void-auth-error" id="voidAuthError" role="alert" aria-live="polite"></p>
                 <p class="void-auth-toggle-line">
                     <span id="voidAuthToggleText">New to VOID?</span>
-                    <button type="button" class="void-auth-link" id="voidAuthModeToggle">Create an account</button>
+                    <button type="button" class="void-auth-link" id="voidAuthModeToggle">Register</button>
                 </p>
                 
             </form>
@@ -22000,8 +22006,6 @@
                 if (pdNotify) pdNotify.hidden = false;
                 const delivery = document.querySelector('[data-i18n="pdDelivery"]');
                 if (delivery) delivery.closest('.pd-accordion').hidden = true;
-                const signupToggle = document.getElementById('voidAuthModeToggle');
-                if (signupToggle) signupToggle.hidden = true;
                 const profileForm = document.getElementById('voidProfileForm');
                 if (profileForm) profileForm.hidden = true;
                 return;
@@ -25591,15 +25595,27 @@
             });
 
             // Sign in / create account mode toggle
+            const authSub = document.getElementById('voidAuthSub');
+            const signinSubtitle = authSub.textContent;
+            const submitLabel = () => mode === 'signup' ? 'Create Account' : 'Sign In';
             function setMode(m) {
                 mode = m;
-                if (submitBtn) submitBtn.textContent = (m === 'signup') ? 'Create Account' : 'Sign In';
-                if (toggleText) toggleText.textContent = (m === 'signup') ? 'Already a member?' : 'New to VOID?';
-                if (modeToggle) modeToggle.textContent = (m === 'signup') ? 'Sign in' : 'Create an account';
-                if (passInput) passInput.setAttribute('autocomplete', m === 'signup' ? 'new-password' : 'current-password');
+                const registering = mode === 'signup';
+                submitBtn.textContent = submitLabel();
+                toggleText.textContent = registering ? 'Already a member?' : 'New to VOID?';
+                modeToggle.textContent = registering ? 'Sign in' : 'Register';
+                authSub.textContent = registering ? 'Create your account to join the Inner Circle.' : signinSubtitle;
+                forgotBtn.hidden = registering;
+                passInput.autocomplete = registering ? 'new-password' : 'current-password';
+                passInput.value = '';
+                passInput.placeholder = registering ? 'At least 8 characters' : '••••••••';
                 errorEl.textContent = '';
+                errorEl.style.color = '';
             }
-            if (modeToggle) modeToggle.addEventListener('click', () => setMode(mode === 'signin' ? 'signup' : 'signin'));
+            modeToggle.addEventListener('click', () => {
+                setMode(mode === 'signin' ? 'signup' : 'signin');
+                input.focus();
+            });
 
             // Reveal the "not connected yet" note only when Supabase isn't configured.
             ensureSupabase().then((c) => { if (setupNote) setupNote.hidden = !!c; });
@@ -25641,15 +25657,21 @@
                 if (!EMAIL_RE.test(email)) { errorEl.textContent = 'Please enter a valid email address.'; input.focus(); return; }
                 errorEl.textContent = '';
                 const stayed = !!remember.checked;
-
+                const requestedMode = mode;
                 const client = await ensureSupabase();
+                if (requestedMode !== mode || submitBtn.disabled) return;
+                if (!client && mode === 'signup') {
+                    errorEl.textContent = 'Registration is temporarily unavailable. Please try again.';
+                    return;
+                }
                 if (client) {
+                    if (mode === 'signup' && password.length < 8) { errorEl.textContent = 'Use at least 8 characters for your password.'; passInput.focus(); return; }
                     if (!password || password.length < 6) { errorEl.textContent = 'Enter a password (at least 6 characters).'; if (passInput) passInput.focus(); return; }
+                    modeToggle.disabled = true;
                     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = (mode === 'signup') ? 'Creating…' : 'Signing in…'; }
                     try {
                         const c = client;
                         if (mode === 'signup') {
-                            if (!storefrontSalesOpen()) { errorEl.textContent = t('comingSoon'); return; }
                             const { data, error } = await c.auth.signUp({
                                 email: email,
                                 password: password,
@@ -25676,8 +25698,8 @@
                             ? 'Please confirm your email first — check your inbox for the verification link.'
                             : msg;
                     } finally {
-                        if (submitBtn) submitBtn.disabled = false;
-                        setMode(mode);
+                        modeToggle.disabled = submitBtn.disabled = false;
+                        submitBtn.textContent = submitLabel();
                     }
                     return;
                 }
@@ -27140,8 +27162,6 @@
             holdCommerce();
         }).catch(function () { holdCommerce(); });
         function holdCommerce() {
-            var toggle = document.getElementById('voidAuthModeToggle');
-            if (toggle) toggle.hidden = true;
             var form = document.getElementById('voidProfileForm');
             if (form) form.hidden = true;
             document.querySelectorAll('[data-i18n="pdDelivery"]').forEach(function (el) {
