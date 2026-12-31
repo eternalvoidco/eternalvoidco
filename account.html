@@ -82,6 +82,10 @@
             margin: 1.8rem 0 0.4rem;
             color: var(--void-white);
         }
+        .shipping-title { display:flex; align-items:center; justify-content:space-between; margin:1.6rem 0 .4rem; }
+        .shipping-title h2 { margin:0; }
+        .shipping-title a { padding: .8rem 0 .8rem 1rem; text-decoration:underline; text-underline-offset:.35em; color:var(--void-gold-soft); text-transform:uppercase; font-size:.72rem; letter-spacing:.14em; }
+        .row strong, .who { overflow-wrap:anywhere; }
         .rows { display: flex; flex-direction: column; }
         .row {
             display: flex; align-items: center; justify-content: space-between; gap: 1rem;
@@ -160,17 +164,11 @@
                 <div class="row"><span>Member since</span><strong id="acSince">—</strong></div>
             </div>
 
-            <h2 class="sub" id="shippingHead" hidden>Shipping details</h2>
-            <div class="rows" id="shipping" hidden></div>
-            <p class="muted" id="shippingHeld">Shipping details are not collected while the collection is closed.</p>
-            <script>
-                fetch('/api/inventory', { cache: 'no-store' }).then(function (res) { return res.json(); }).then(function (data) {
-                    if (!data || data.salesOpen !== true) return;
-                    document.getElementById('shippingHead').hidden = false;
-                    document.getElementById('shipping').hidden = false;
-                    document.getElementById('shippingHeld').hidden = true;
-                }).catch(function () {});
-            </script>
+            <div class="shipping-title">
+                <h2 class="sub" id="shippingHead">Shipping details</h2>
+                <a href="/?edit=details" aria-label="Edit shipping details">Edit</a>
+            </div>
+            <div class="rows" id="shipping"></div>
 
             <div class="actions">
                 <a href="/" class="btn ghost">Back to site</a>
@@ -180,26 +178,30 @@
     </main>
 
     <script type="module">
-        import { getSession, signOut, onAuthChange, displayName } from '/assets/supabase-client.js';
+        import { getSupabase, getSession, signOut, onAuthChange, displayName } from '/assets/supabase-client.js';
 
         const LOGIN_URL = '/?login=required';
         const show = (id) => ['loading', 'error', 'dash'].forEach((x) => { document.getElementById(x).hidden = (x !== id); });
         const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
         function renderShipping(user) {
-            let ship = (user.user_metadata && user.user_metadata.shipping) || null;
-            try { if (!ship) ship = JSON.parse(localStorage.getItem('void-profile') || 'null'); } catch (e) {}
+            const ship = user.user_metadata?.shipping || {};
             const el = document.getElementById('shipping');
-            const has = ship && Object.keys(ship).some((k) => ship[k]);
-            if (!has) { el.innerHTML = '<p class="muted">No shipping details saved yet — add them from the Profile icon on the site.</p>'; return; }
+            const phone = ship.pfPhone ?? user.user_metadata?.phone;
             const row = (label, v) => v ? '<div class="row"><span>' + label + '</span><strong>' + esc(v) + '</strong></div>' : '';
             el.innerHTML =
-                row('Name', ship.pfName) +
+                row('Name', ship.pfName || (displayName(user) !== user.email ? displayName(user) : '')) +
                 row('Address', [ship.pfAddr1, ship.pfAddr2].filter(Boolean).join(', ')) +
                 row('City', ship.pfCity) +
                 row('Postcode', ship.pfPostcode) +
                 row('Country', ship.pfCountry) +
-                row('Phone', ship.pfPhone);
+                row('Phone', phone);
+            if (!ship.pfAddr1 && !ship.pfAddr2 && !ship.pfCity && !ship.pfPostcode && !ship.pfCountry) {
+                const note = document.createElement('p');
+                note.className = 'muted';
+                note.textContent = 'No shipping address saved yet.';
+                el.append(note);
+            }
         }
 
         function renderDash(user) {
@@ -217,8 +219,28 @@
                 if (!session) { location.replace(LOGIN_URL); return; }
                 renderDash(session.user);
                 show('dash');
-                // If the user signs out (here or in another tab), send them to login.
-                onAuthChange((event, s) => { if (!s) location.replace(LOGIN_URL); });
+                let current = session.user.id;
+                let revision = 0;
+                await onAuthChange((event, s) => {
+                    if (!s || s.user.id !== current) {
+                        revision++;
+                        show('loading');
+                        location.replace(LOGIN_URL);
+                    } else if (event === 'USER_UPDATED' || event === 'SIGNED_IN') {
+                        revision++;
+                        renderDash(s.user);
+                    }
+                });
+                async function refresh() {
+                    const request = ++revision;
+                    try {
+                        const client = await getSupabase();
+                        const { data } = await client.auth.getUser();
+                        if (request === revision && data.user?.id === current) renderDash(data.user);
+                    } catch (_) {}
+                }
+                refresh();
+                window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
             } catch (e) {
                 document.getElementById('errMsg').textContent = (e && e.message) ? e.message : 'We couldn’t verify your session.';
                 show('error');

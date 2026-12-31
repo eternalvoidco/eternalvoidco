@@ -13026,6 +13026,80 @@
             font-feature-settings: 'kern' 1, 'liga' 1;
             color: var(--void-white);
         }
+        body:has(#voidProfile.active) .void-auth-toast { display: none; }
+        .void-folio .void-folio-saved { margin: 0 0 14px; color: var(--void-gold-soft); font: 400 .94rem/1.45 'Jost', sans-serif; }
+        .void-folio-saved:empty { display: none; }
+        .void-folio [hidden] { display: none !important; }
+        .void-folio-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 18px;
+            flex-wrap: wrap;
+            margin-bottom: clamp(18px, 3.2vh, 32px);
+        }
+        .void-folio-heading .void-folio-title { padding: 0; margin: 0; }
+        .void-folio-edit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: transparent;
+            color: var(--void-gold-soft);
+            font: 500 .72rem/1.3 'Jost', sans-serif;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            padding: 0 16px;
+            min-height: 40px;
+            border: 1px solid rgba(199, 169, 108, .48);
+            cursor: pointer;
+            transition: border-color .2s, color .2s, background .2s;
+        }
+        .void-folio-edit:hover, .void-folio-edit:focus-visible {
+            color: var(--void-gold-bright);
+            background: rgba(199, 169, 108, .08);
+            border-color: currentColor;
+        }
+        .void-folio-edit:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+        .void-folio-edit:disabled { opacity: .6; cursor: wait; }
+        .void-folio-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+            column-gap: clamp(22px, 3vw, 48px);
+            margin: 0;
+        }
+        .void-folio-summary > div {
+            border-top: 1px solid var(--folio-line);
+            padding: clamp(17px, 2.8vh, 30px) 0;
+            min-width: 0;
+        }
+        .void-folio-summary dt {
+            font: 400 .72rem/1.45 'Jost', sans-serif;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+            color: var(--folio-label);
+            margin: 0 0 9px;
+        }
+        .void-folio-summary dd {
+            color: var(--void-white);
+            font: 400 clamp(1rem, 1.24vw, 1.24rem)/1.52 'Jost', sans-serif;
+            margin: 0;
+            letter-spacing: .012em;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .void-folio-summary .is-empty { color: rgba(245,242,236,.58); font-size: .96rem; }
+        .void-folio-sheet .void-folio-note { margin: 0 0 14px; max-width: 34em; }
+        @media (max-width: 720px) {
+            .void-folio-heading { margin-bottom: 18px; }
+            .void-folio-heading .void-folio-title { font-size: clamp(1.7rem, 8.6vw, 2.6rem); letter-spacing: .035em; }
+            .void-folio-edit { padding: 0 11px; min-height: 44px; }
+            .void-folio-summary > div { padding: 14px 0; }
+            .void-folio-summary dt { margin-bottom: 5px; }
+        }
+        @media (min-width: 721px) and (max-height: 730px) {
+            .void-folio-heading { padding-right: 32px; }
+        }
         .void-folio .void-profile-form { margin: 0; }
         .void-folio .void-pf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 2.3vh, 24px); margin: 0; }
         .void-folio .void-pf-pair {
@@ -15871,18 +15945,31 @@
                     <p class="void-folio-name" id="voidFolioName" hidden></p>
                     <p class="void-folio-method" id="voidFolioMethod" hidden></p>
                     <p class="void-folio-guest" id="voidProfileWho" data-i18n="pfGuestNote">Save your shipping details for a faster, private checkout.</p>
-                    <p class="void-folio-note" id="voidProfileSignin" data-i18n="pfSigninNote">Sign in to save these details to your account across devices.</p>
                     <div class="void-folio-actions">
                         <a class="void-folio-action" id="voidProfileAccountLink" href="/account.html" hidden><span data-i18n="pfViewAccount">View full account</span> <span class="void-folio-arrow" aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="void-folio-action" id="voidPcardBtn" hidden data-i18n="pfSignOut">Sign out</button>
-                        <button type="button" class="void-folio-action" id="voidProfileSigninBtn" data-i18n="pfSignIn">Sign in</button>
                     </div>
                 </div>
             </aside>
 
             <section class="void-folio-sheet">
-                <h2 class="void-folio-title" id="voidProfileTitle" data-i18n="pfTitle">Your details</h2>
-                <form class="void-profile-form" id="voidProfileForm" novalidate>
+                <div class="void-folio-heading">
+                    <h2 class="void-folio-title" id="voidProfileTitle" data-i18n="pfTitle">Your details</h2>
+                    <button class="void-folio-edit" type="button" id="voidProfileEdit" aria-controls="voidProfileForm" aria-expanded="false" hidden>
+                        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></svg>
+                        <span data-i18n="prefsEdit">Edit</span>
+                    </button>
+                </div>
+                <p class="void-folio-note" id="voidProfileSignin" data-i18n="pfSigninNote" hidden>Sign in to save these details to your account across devices.</p>
+                <button type="button" class="void-folio-edit" id="voidProfileSigninBtn" data-i18n="pfSignIn" hidden>Sign in</button>
+                <p class="void-folio-saved" role="status" id="voidProfileSaved"></p>
+                <dl class="void-folio-summary" id="voidProfileSummary" hidden>
+                    <div><dt data-i18n="pfFullName">Full name</dt><dd id="folioFullName"></dd></div>
+                    <div><dt data-i18n="pfEmail">Email address</dt><dd id="folioEmail"></dd></div>
+                    <div><dt data-i18n="pfDelivery">Shipping address</dt><dd id="folioAddress"></dd></div>
+                    <div><dt data-i18n="pfTel">Phone</dt><dd id="folioPhone"></dd></div>
+                </dl>
+                <form class="void-profile-form" id="voidProfileForm" novalidate hidden>
                     <div class="void-pf-grid">
                         <div class="void-pf-field void-pf-full">
                             <label for="pfName" data-i18n="pfFullName">Full name</label>
@@ -16285,6 +16372,7 @@
         });
         // Your details (the account folio).
         Object.assign(translations.en, {
+            pfEmail: 'Email address', pfDelivery: 'Shipping address', pfTel: 'Phone', pfMissing: 'Not added',
             pfTitle: 'Your details', pfFullName: 'Full name', pfAddress1: 'Address line 1', pfAddress2: 'Address line 2 (optional)',
             pfCity: 'City', pfPostcode: 'Postcode', pfCountry: 'Country', pfCountryPlaceholder: 'Type to search…', pfPhone: 'Phone (optional)', pfAddress1Placeholder: 'Street address', pfAddress2Placeholder: 'Apartment, suite, etc.', pfPhonePlaceholder: 'Add phone number',
             pfSave: 'Save details', pfSaving: 'Saving…', pfViewAccount: 'View full account', pfSignOut: 'Sign out', pfSignIn: 'Sign in',
@@ -16298,6 +16386,7 @@
             pfSignedOutTitle: 'Signed out', pfSignedOutBody: 'You have been signed out on this device.'
         });
         Object.assign(translations.fr, {
+            pfEmail: 'Adresse e-mail', pfDelivery: 'Adresse de livraison', pfTel: 'Téléphone', pfMissing: 'Non renseigné',
             pfTitle: 'Vos coordonnées', pfFullName: 'Nom complet', pfAddress1: 'Adresse, ligne 1', pfAddress2: 'Adresse, ligne 2 (facultatif)',
             pfCity: 'Ville', pfPostcode: 'Code postal', pfCountry: 'Pays', pfCountryPlaceholder: 'Rechercher un pays…', pfPhone: 'Téléphone (facultatif)', pfAddress1Placeholder: 'Numéro et rue', pfAddress2Placeholder: 'Appartement, bâtiment, etc.', pfPhonePlaceholder: 'Ajouter un numéro',
             pfSave: 'Enregistrer', pfSaving: 'Enregistrement…', pfViewAccount: 'Voir le compte complet', pfSignOut: 'Se déconnecter', pfSignIn: 'Se connecter',
@@ -16311,6 +16400,7 @@
             pfSignedOutTitle: 'Déconnecté', pfSignedOutBody: 'Vous avez été déconnecté sur cet appareil.'
         });
         Object.assign(translations.it, {
+            pfEmail: 'E-mail', pfDelivery: 'Indirizzo di spedizione', pfTel: 'Telefono', pfMissing: 'Non inserito',
             pfTitle: 'I tuoi dati', pfFullName: 'Nome e cognome', pfAddress1: 'Indirizzo, riga 1', pfAddress2: 'Indirizzo, riga 2 (facoltativo)',
             pfCity: 'Città', pfPostcode: 'CAP', pfCountry: 'Paese', pfCountryPlaceholder: 'Cerca un paese…', pfPhone: 'Telefono (facoltativo)', pfAddress1Placeholder: 'Via e numero civico', pfAddress2Placeholder: 'Interno, scala, ecc.', pfPhonePlaceholder: 'Aggiungi un numero',
             pfSave: 'Salva i dati', pfSaving: 'Salvataggio…', pfViewAccount: 'Vedi l’account completo', pfSignOut: 'Esci', pfSignIn: 'Accedi',
@@ -16324,6 +16414,7 @@
             pfSignedOutTitle: 'Disconnesso', pfSignedOutBody: 'Sei stato disconnesso da questo dispositivo.'
         });
         Object.assign(translations.de, {
+            pfEmail: 'E-Mail-Adresse', pfDelivery: 'Lieferadresse', pfTel: 'Telefon', pfMissing: 'Keine Angabe',
             pfTitle: 'Ihre Angaben', pfFullName: 'Vollständiger Name', pfAddress1: 'Adresszeile 1', pfAddress2: 'Adresszeile 2 (optional)',
             pfCity: 'Stadt', pfPostcode: 'Postleitzahl', pfCountry: 'Land', pfCountryPlaceholder: 'Land suchen…', pfPhone: 'Telefon (optional)', pfAddress1Placeholder: 'Straße und Hausnummer', pfAddress2Placeholder: 'Wohnung, Etage usw.', pfPhonePlaceholder: 'Nummer hinzufügen',
             pfSave: 'Angaben speichern', pfSaving: 'Wird gespeichert…', pfViewAccount: 'Vollständiges Konto ansehen', pfSignOut: 'Abmelden', pfSignIn: 'Anmelden',
@@ -22006,8 +22097,6 @@
                 if (pdNotify) pdNotify.hidden = false;
                 const delivery = document.querySelector('[data-i18n="pdDelivery"]');
                 if (delivery) delivery.closest('.pd-accordion').hidden = true;
-                const profileForm = document.getElementById('voidProfileForm');
-                if (profileForm) profileForm.hidden = true;
                 return;
             }
             const product = pdState && pdState.card && !isUnreleasedProduct(pdState.card) ? stockForName(pdState.name) : null;
@@ -25449,15 +25538,23 @@
             }
 
             // Public identity lookup (used by the Profile + Settings screens).
-            async function getIdentity() {
+            async function getIdentity(refresh = false) {
                 {
                     try {
                         const c = await ensureSupabase();
                         const { data } = c ? await c.auth.getSession() : { data: null };
                         if (data && data.session) {
-                            const u = data.session.user;
+                            let u = data.session.user;
+                            if (refresh) {
+                                try {
+                                    const result = await c.auth.getUser();
+                                    if (result.data?.user) u = result.data.user;
+                                } catch (_) {}
+                            }
                             const m = u.user_metadata || {};
                             return {
+                                accountId: u.id,
+                                contactPhone: m.phone || '',
                                 name: nameFromUser(u),
                                 email: u.email || '',
                                 source: 'account',
@@ -25730,17 +25827,19 @@
             window.voidSignOut = signOut;
             window.voidAuthOpen = openModal;
             // Save shipping details onto the signed-in account (when connected).
-            window.voidUpdateProfileMeta = async function (data) {
-                // Reports whether the account took the update, so the folio can say
-                // when details were kept on this device only. No backend: nothing to sync.
+            window.voidUpdateProfileMeta = async function (details, owner) {
                 try {
                     const c = await ensureSupabase();
-                    if (!c) return { ok: true, synced: false };
-                    const { data: session } = await c.auth.getSession();
-                    if (!session || !session.session) return { ok: true, synced: false };
-                    const { error } = await c.auth.updateUser({ data: { shipping: data } });
-                    return error ? { ok: false, error: error.message } : { ok: true, synced: true };
-                } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+                    if (!c || !owner) return { ok:false };
+                    const { data } = await c.auth.getSession();
+                    const user = data.session?.user;
+                    if (user?.id !== owner) return { ok:false };
+                    const shipping = { ...user.user_metadata?.shipping, ...details };
+                    const result = await c.auth.updateUser({ data: { shipping } });
+                    const updated = result.data?.user;
+                    if (result.error || updated?.id !== owner || !updated.user_metadata?.shipping) return { ok:false };
+                    return { ok:true, shipping:updated.user_metadata.shipping };
+                } catch (_) { return { ok:false }; }
             };
             // Save a contact phone number onto the account metadata (no SMS/verify).
             window.voidUpdatePhone = async function (phone) {
@@ -25793,6 +25892,9 @@
             ensureSupabase().then((c) => {
                 if (!c) return;
                 c.auth.onAuthStateChange((event, session) => {
+                    if (['SIGNED_OUT', 'SIGNED_IN', 'USER_UPDATED'].includes(event)) {
+                        window.dispatchEvent(new CustomEvent('void-account-change', { detail:session?.user?.id || null }));
+                    }
                     if (event === 'SIGNED_IN' && session && !greetedThisLoad) {
                         greetedThisLoad = true; markGreeted(); closeModal();
                         try { if (location.hash.indexOf('access_token') !== -1) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -26394,10 +26496,6 @@
             const whoEl = document.getElementById('voidProfileWho');
             const signinNote = document.getElementById('voidProfileSignin');
             const signinBtn = document.getElementById('voidProfileSigninBtn');
-            const PKEY = 'void-profile';
-
-            function loadStored() { try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { return {}; } }
-
             // Show the member's initial on the Profile dock icon when signed in.
             async function updateDockAvatar() {
                 const btn = document.querySelector('[data-dock="profile"]');
@@ -26465,9 +26563,7 @@
                 else { phoneEl.removeAttribute('aria-invalid'); phoneMsg.removeAttribute('role'); }
             }
 
-            // The identity block on the cloth: the real display name, the real
-            // sign-in method, and the two account actions. Signed out, it keeps
-            // the previous guidance and offers Sign in instead.
+            // The account identity stays separate from the editable delivery name.
             function renderIdentity(id) {
                 lastIdentity = id;
                 const signed = !!id;
@@ -26485,35 +26581,124 @@
                 if (pcBtn) pcBtn.hidden = !signed;
                 if (modalEl) modalEl.classList.toggle('is-guest', !signed);
             }
-            window.voidProfileRefresh = function () { renderIdentity(lastIdentity); if (saveBtn && !saveBtn.disabled) saveBtn.textContent = tr('pfSave'); };
+            const summary = document.getElementById('voidProfileSummary');
+            const confirmation = document.getElementById('voidProfileSaved');
+            const edit = document.getElementById('voidProfileEdit');
+            const sheet = modalEl.querySelector('.void-folio-sheet');
+            const fields = FIELDS.map(key => document.getElementById(key));
+            let version = 0;
+            let saved = {};
+            let editing = false;
 
-            async function prefill() {
-                let id = null;
-                try { id = (typeof window.voidGetIdentity === 'function') ? await window.voidGetIdentity() : null; } catch (e) {}
-                // Only show saved details while signed in. When signed out, every
-                // field is emptied so no previous member's details linger. The
-                // device copy leads; an account copy (saved from another device)
-                // fills in when this device has none.
-                let data = id ? loadStored() : {};
-                if (id && !Object.keys(data).some((k) => data[k]) && id.shipping && typeof id.shipping === 'object') data = id.shipping;
-                FIELDS.forEach((fid) => { const el = document.getElementById(fid); if (el) el.value = (data[fid] != null ? data[fid] : ''); });
-                renderIdentity(id);
-                setStatus('', '');
-                setPhoneError('');
-                if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = tr('pfSave'); saveBtn.removeAttribute('aria-busy'); }
-                if (id && id.name && id.name !== id.email) {
-                    const nameEl = document.getElementById('pfName');
-                    if (nameEl && !nameEl.value) nameEl.value = id.name;
+            function renderSummary() {
+                const addr = [saved.pfAddr1, saved.pfAddr2,
+                    [saved.pfPostcode, saved.pfCity].filter(Boolean).join(' '),
+                    saved.pfCountry].filter(Boolean).join('\n');
+                function show(key, value) {
+                    const el = document.getElementById(key);
+                    el.textContent = value || tr('pfMissing');
+                    el.classList.toggle('is-empty', !value);
                 }
-                updateDockAvatar();
+                show('folioFullName', saved.pfName);
+                show('folioEmail', lastIdentity?.email);
+                show('folioAddress', addr);
+                show('folioPhone', saved.pfPhone);
+            }
+
+            function setBusy(busy) {
+                edit.disabled = saveBtn.disabled = busy;
+                fields.forEach(field => { field.disabled = busy; });
+                saveBtn.setAttribute('aria-busy', String(busy));
+                saveBtn.textContent = tr(busy ? 'pfSaving' : 'pfSave');
+            }
+
+            function showEditor(open) {
+                confirmation.textContent = '';
+                editing = open && !!lastIdentity;
+                edit.hidden = !lastIdentity;
+                summary.hidden = !lastIdentity || editing;
+                form.hidden = !editing;
+                edit.setAttribute('aria-expanded', String(editing));
+                edit.querySelector('svg').toggleAttribute('hidden', editing);
+                const label = edit.querySelector('span');
+                label.dataset.i18n = editing ? 'prefsCancel' : 'prefsEdit';
+                label.textContent = tr(label.dataset.i18n);
+                setPhoneError('');
+                setStatus('', '');
+                fields.forEach(field => { field.value = editing ? saved[field.id] || '' : ''; });
+                sheet.scrollTop = 0;
+            }
+
+            function display(id) {
+                renderIdentity(id);
+                const source = id?.shipping || {};
+                saved = Object.fromEntries(FIELDS.map(key => [key, String(source[key] ?? '').trim()]));
+                if (!saved.pfName && id?.name && id.name !== id.email) saved.pfName = id.name;
+                if (source.pfPhone == null && id?.contactPhone) saved.pfPhone = id.contactPhone;
+                renderSummary();
+                setBusy(false);
+                showEditor(false);
+            }
+            window.voidProfileRefresh = function () {
+                renderIdentity(lastIdentity);
+                renderSummary();
+                saveBtn.textContent = tr(saveBtn.disabled ? 'pfSaving' : 'pfSave');
+            };
+
+            async function prefill(startEditing = false) {
+                const request = ++version;
+                display(null);
+                signinNote.hidden = signinBtn.hidden = whoEl.hidden = true;
+                modalEl.querySelector('.void-folio').scrollTop = 0;
+                let id = null;
+                try { id = await window.voidGetIdentity(startEditing); } catch (_) {}
+                if (request !== version) return;
+                display(id?.accountId ? id : null);
+                if (!lastIdentity) return;
+                if (startEditing) { showEditor(true); return; }
+                // Refresh a cached session after edits on another device, without replacing an open draft.
+                try {
+                    const fresh = await window.voidGetIdentity(true);
+                    if (request !== version) return;
+                    if (fresh?.accountId !== id.accountId) { closeProfile(); return; }
+                    if (!editing) display(fresh);
+                } catch (_) {}
             }
             window.voidProfilePrefill = prefill;
+            edit.addEventListener('click', () => {
+                if (!lastIdentity || edit.disabled) return;
+                showEditor(!editing);
+                if (editing && matchMedia('(pointer: fine)').matches) fields[0].focus({preventScroll:true});
+            });
+            modalEl.addEventListener('void-modal-close', () => {
+                version++;
+                display(null);
+            });
+            window.addEventListener('void-account-change', event => {
+                if (!modalEl.classList.contains('active')) return;
+                if (event.detail && !lastIdentity) { prefill(); return; }
+                if (event.detail !== lastIdentity?.accountId) { closeProfile(); return; }
+                if (!editing) prefill();
+            });
+            if (new URLSearchParams(location.search).get('edit') === 'details') {
+                const url = new URL(location.href);
+                url.searchParams.delete('edit');
+                history.replaceState(history.state, '', url);
+                const openEditor = () => {
+                    if (document.body.classList.contains('gate-open')) return;
+                    gateObserver.disconnect();
+                    prefill(true);
+                    window.voidModalOpen(modalEl);
+                };
+                const gateObserver = new MutationObserver(openEditor);
+                gateObserver.observe(document.body, { attributes:true, attributeFilter:['class'] });
+                openEditor();
+            }
 
             if (pcBtn) pcBtn.addEventListener('click', async () => {
                 if (typeof window.voidSignOut === 'function') { try { await window.voidSignOut(); } catch (e) {} }
                 if (typeof window.voidToast === 'function') window.voidToast(tr('pfSignedOutTitle'), tr('pfSignedOutBody'));
-                closeProfile();
-                prefill();
+                if (modalEl.classList.contains('active')) closeProfile();
             });
 
             if (signinBtn) signinBtn.addEventListener('click', () => {
@@ -26534,8 +26719,7 @@
 
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                if (!storefrontSalesOpen()) return;
-                if (saveBtn && saveBtn.disabled) return;
+                if (!editing || !lastIdentity?.accountId || saveBtn.disabled) return;
                 const data = {};
                 FIELDS.forEach((id) => { const el = document.getElementById(id); if (el) data[id] = el.value.trim(); });
                 // Optional fields stay optional; a phone number, when given, has
@@ -26547,20 +26731,20 @@
                 }
                 setPhoneError('');
                 setStatus('', '');
-                if (saveBtn) { saveBtn.disabled = true; saveBtn.setAttribute('aria-busy', 'true'); saveBtn.textContent = tr('pfSaving'); }
-                let stored = true, synced = true;
-                try { localStorage.setItem(PKEY, JSON.stringify(data)); } catch (err) { stored = false; }
-                try {
-                    if (typeof window.voidUpdateProfileMeta === 'function') {
-                        const res = await window.voidUpdateProfileMeta(data);
-                        if (res && res.ok === false) synced = false;
-                    }
-                } catch (err) { synced = false; }
-                if (saveBtn) { saveBtn.disabled = false; saveBtn.removeAttribute('aria-busy'); saveBtn.textContent = tr('pfSave'); }
-                if (!stored && !synced) { setStatus(tr('pfSaveFailed'), 'error'); return; }
-                if (!synced && lastIdentity && lastIdentity.source === 'account') { setStatus(tr('pfSavedLocal'), 'error'); return; }
-                if (typeof window.voidToast === 'function') window.voidToast(tr('pfSavedTitle'), tr('pfSavedBody'));
-                closeProfile();
+                setBusy(true);
+                const request = ++version;
+                const id = lastIdentity;
+                const result = await window.voidUpdateProfileMeta(data, id.accountId);
+                if (request !== version) return;
+                setBusy(false);
+                if (!result.ok) {
+                    setStatus(tr('pfSaveFailed'), 'error');
+                    return;
+                }
+                display({ ...id, shipping: result.shipping });
+                edit.focus({preventScroll:true});
+                confirmation.textContent = '✓  ' + tr('pfSavedTitle');
+                modalEl.querySelector('.void-folio').scrollTop = 0;
             });
 
             // ── Country type-ahead: reuses the pre-order country list and applies
@@ -27162,8 +27346,6 @@
             holdCommerce();
         }).catch(function () { holdCommerce(); });
         function holdCommerce() {
-            var form = document.getElementById('voidProfileForm');
-            if (form) form.hidden = true;
             document.querySelectorAll('[data-i18n="pdDelivery"]').forEach(function (el) {
                 var accordion = el.closest('.pd-accordion');
                 if (accordion) accordion.hidden = true;
